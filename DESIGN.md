@@ -250,9 +250,10 @@ logic is in the inline `<script>`.
   - `.plan-head` (focus target after a change), `.plan-block`s: "Not found"
     (`.plan-list`, `.plan-miss`, "Did you mean" `.staple-alt`s that rewrite
     that line and plan again), "In no precon we track" (each opens the
-    finder dialog), "Staples in more than 25 precons" (left out unless
-    ticked; ticking loads every list that holds it), "Your decks already
-    give".
+    finder dialog), "Staples in more than 25 precon lists" (left out unless
+    ticked; ticking loads every list that holds it; a premium edition
+    counts with its regular deck as one list, `listCount`), "Your decks
+    already give".
   - `.plan-table` (a real table with a caption; under 720 px each row
     becomes a block of labelled figures from `data-label`): Precon
     (`.plan-deck` opens its card list, `.plan-set`, `.plan-names`), Covers
@@ -290,7 +291,10 @@ logic is in the inline `<script>`.
 - Deal of the Day and the feed render once, after `prices_history.json` has
   loaded or failed; until then they show a `.pending` placeholder.
 - `.since-strip` (`.since-top` / `.since-head` / `.since-dismiss` /
-  `.since-list` / `.since-open` / `.since-num` (`.now`, `.good`) /
+  `.since-list` / `.since-open` (its `.since-name` carries the underline; a
+  colon after the name sits inside the button, with the edition badge in a
+  nowrap `.since-tail`, so it never starts a line) /
+  `.since-num` (`.now`, `.good`) /
   `.since-more` / `.since-note`): "Since your last visit on Nov 1", up to 6
   changes for watched or owned decks and owned boxes since the previous
   visit (a price target reached, a new low over the recorded range, a move

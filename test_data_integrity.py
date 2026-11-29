@@ -268,7 +268,9 @@ COLLECTOR_MARK = "collectorsedition"  # norm("Collector's Edition")
 EDITION_SUFFIX = {"collector": COLLECTOR_SUFFIX, "game": " Game Edition"}
 EDITION_MARK = {"collector": COLLECTOR_MARK, "game": "gameedition"}  # norm of the suffix
 # scrape_prices.VENDOR_MIN_COVERAGE: a vendor's crack total and sell figure
-# are null when it prices fewer than this share of the deck's card copies.
+# are null when it prices fewer than this share of the deck's card copies,
+# where an unpriced nonfoil basic land copy counts as priced (see
+# free_basics).
 VENDOR_MIN_COVERAGE = 0.90
 
 
@@ -293,6 +295,16 @@ def covers(priced: int, card_count: int) -> bool:
     return card_count > 0 and priced > 0 and priced * 100 >= round(VENDOR_MIN_COVERAGE * 100) * card_count
 
 
+def free_basics(rows: list, prices: list, vendor: int) -> int:
+    """Copies of a card list's nonfoil basic land rows with no price at one
+    vendor (0 TCGplayer, 1 Card Kingdom). The coverage rule counts them as
+    priced (scrape_prices.VENDOR_MIN_COVERAGE): worth cents, their missing
+    price cannot make a total read cheap, while one row holds up to 17."""
+    return sum(r["qty"] for r, p in zip(rows, prices)
+               if p[vendor] is None and r.get("finish") == "nonfoil"
+               and str(r.get("type") or "").startswith("Basic"))
+
+
 def catalog_sets() -> set:
     return {d["set"] for d in load("decks.json")}
 
@@ -307,6 +319,43 @@ def _box_only_sets(path: Path) -> frozenset:
         if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "BOX_ONLY_SETS" for t in node.targets):
             return frozenset(ast.literal_eval(node.value))
     return frozenset()
+
+
+def _scraper_functions(*names: str) -> dict:
+    """Pure functions of scrape_prices.py ({name: function}), compiled from
+    its source alone like _box_only_sets reads BOX_ONLY_SETS, so no import
+    runs. Only for functions that use nothing else of the module."""
+    src = ROOT / "scrape_prices.py"
+    src = src if src.is_file() else Path(__file__).parent / "scrape_prices.py"
+    tree = ast.parse(src.read_text(encoding="utf-8"))
+    found = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names]
+    assert {f.name for f in found} == set(names), f"scrape_prices.py lacks {set(names) - {f.name for f in found}}"
+    space: dict = {}
+    exec(compile(ast.Module(body=found, type_ignores=[]), str(src), "exec"), space)
+    return {k: space[k] for k in names}
+
+
+def test_scraper_finish_and_link_rules():
+    """Two rules the card files cannot show, since they keep neither the
+    printing's finishes nor its other TCGplayer products. A Collector's
+    Edition row reads only its own finish (finish_order with `only`): a
+    fallback read the nonfoil price of a surge foil card. A row priced in
+    foil links to the printing's alternative foil product when MTGJSON has
+    one (card_tcg_id): TCGplayer lists a surge or ripple foil apart, and
+    MTGJSON's foil price is that product's; etched links to the etched
+    product; anything else, a box entry included, to the regular one."""
+    f = _scraper_functions("finish_order", "card_tcg_id")
+    order, link = f["finish_order"], f["card_tcg_id"]
+    assert order(True, False) == ("foil", "etched", "normal")
+    assert order(True, False, True) == ("foil",)
+    assert order(False, True, True) == ("etched",)
+    assert order(False, False) == ("normal", "foil", "etched")
+    ids = {"_tcg_ids": ("100", "200", "300")}
+    assert link(ids, False, True) == "300", "a foil row must link to the alternative foil product"
+    assert link(ids, False) == "100" and link(ids, False, False) == "100"
+    assert link(ids, True, True) == "200"
+    assert link({"_tcg_ids": ("100", None, None)}, False, True) == "100"
+    assert link({"tcg_id": "400"}, False, True) == "400", "reused details keep the id chosen back then"
 
 
 def box_sets() -> set:
@@ -700,12 +749,16 @@ def test_crack_shape():
 
 
 # Premium edition crack entries one vendor does not cover (no total under
-# the vendor coverage rule), as a share of the edition entries. On
-# 2026-11-14, 6 of the 21: Card Kingdom priced 2 of the 100 surge foil cards
-# of each Warhammer 40,000 Collector's Edition and 80 of Creative Energy's,
-# TCGplayer 89 of Klingon Fury's (released the day before). Every edition
-# entry had at least one vendor covering it.
-MAX_EDITION_ONE_VENDOR_SHARE = 0.5
+# the vendor coverage rule), as a share of the edition entries. On the
+# 2026-11-14 files, 10 of the 21: Card Kingdom priced 2 of the 100 surge
+# foil cards of each Warhammer 40,000 Collector's Edition, 76 of Creative
+# Energy's and 88 of Eldrazi Incursion's, and TCGplayer 51 to 68 of each Star
+# Trek Collector's Edition (released the day before, while most of their
+# surge foils had no market price yet). The four Warhammer ones lack Card
+# Kingdom every day, and each new premium release can add its decks for its
+# first days, so the cap leaves room for one such release; a vendor lost for
+# every edition still fails it.
+MAX_EDITION_ONE_VENDOR_SHARE = 0.75
 
 
 def test_crack_content():
@@ -716,8 +769,11 @@ def test_crack_content():
     entries have no card missing. Every entry met all of these on
     2026-10-08. A premium edition prints cards a vendor may not price yet
     (all surge foil, new extended art), so its entries are counted apart:
-    each has at least one vendor total, and at most
-    MAX_EDITION_ONE_VENDOR_SHARE of them lack the other."""
+    all but a few (MAX_CRACK_PARTIAL, or 3%) have at least one vendor total,
+    since a new release can lack both in its first days (the Warhammer
+    40,000 ones never get Card Kingdom prices, so a short TCGplayer day
+    leaves them with none), and at most MAX_EDITION_ONE_VENDOR_SHARE of them
+    lack the other."""
     crack = load("prices.json").get("crack", {})
     if not crack:
         return
@@ -737,7 +793,10 @@ def test_crack_content():
         bad = sorted(did for did, c in editions.items() if broken(c))
         assert len(bad) <= allowed, f"{len(bad)} of {len(editions)} edition crack entries {what}, e.g. {bad[:5]}"
     none = sorted(did for did, c in editions.items() if crack_best(c) is None)
-    assert not none, f"premium edition crack entries with no vendor total: {none}"
+    assert len(none) <= allowed_misses(len(editions)), \
+        f"{len(none)} of {len(editions)} premium edition crack entries have no vendor total: {none[:6]}"
+    if none:
+        print(f"  note premium edition crack entries with no vendor total today: {none}")
     one = sorted(did for did, c in editions.items() if not crack_full(c))
     assert len(one) <= MAX_EDITION_ONE_VENDOR_SHARE * len(editions), \
         f"{len(one)} of {len(editions)} premium edition crack entries lack a vendor total, e.g. {one[:6]}"
@@ -1310,7 +1369,13 @@ def test_card_files_decks():
     the crack value: card count, both vendor totals, missing cards. The
     outlier guard holds where the finish of both prices is known (see
     _deck_outliers), and the crack profile counts the file's new cards and
-    Game Changers."""
+    Game Changers. The list is the deck's own: it holds the deck's commander
+    and alternate commanders from decks.json (a list priced off another
+    deck of the same set does not). A Collector's Edition list comes from a
+    Collector's Edition decklist and every row is in a foil finish, since
+    the deck holds every card in surge or ripple foil (a nonfoil row means
+    a nonfoil price, see scrape_prices.finish_order); a regular deck's list
+    never comes from a Collector's Edition decklist."""
     prices = load("prices.json")
     crack = prices.get("crack", {})
     folder = ROOT / "cards" / "decks"
@@ -1318,6 +1383,7 @@ def test_card_files_decks():
     pointed = set()
     box_prices = _box_finish_prices()
     old_profiles = written_before_field("crack profile", any("profile" in c for c in crack.values()))
+    decks = decks_by_id()
     for did, cr in crack.items():
         rel = cr.get("cards_file")
         if rel is None:
@@ -1327,6 +1393,20 @@ def test_card_files_decks():
         doc = _card_file(rel)
         _file_keys(rel, doc, DECK_FILE_KEYS)
         assert doc["deck_id"] == did, f"{rel}: deck_id {doc['deck_id']!r}"
+        deck = decks.get(did) or {}
+        # Card names as the page and decks.json give them: a two faced
+        # card's full name and its front face's.
+        names = {r.get("name") for r in doc["cards"]} | {str(r.get("name")).split(" // ")[0] for r in doc["cards"]}
+        wanted = [deck.get("commander")] + list(deck.get("altCommanders") or [])
+        absent = [c for c in wanted if c and c not in names]
+        assert not absent, f"{rel}: lacks the deck's commanders {absent} (source {doc.get('source')!r})"
+        ce_source = COLLECTOR_MARK in norm(str(doc.get("source") or ""))
+        if is_collector(deck):
+            assert ce_source, f"{rel}: a Collector's Edition priced off {doc.get('source')!r}, not its own decklist"
+            nonfoil = [r.get("name") for r in doc["cards"] if r.get("finish") == "nonfoil"]
+            assert not nonfoil, f"{rel}: {len(nonfoil)} nonfoil rows in an all foil deck, e.g. {nonfoil[:3]}"
+        else:
+            assert not ce_source, f"{rel}: priced off the Collector's Edition decklist {doc.get('source')!r}"
         if not cr.get("carried_from"):
             assert doc["updated_at"] == prices["updated_at"], f"{rel}: written by another run"
         boards = [r.get("board") for r in doc["cards"]]
@@ -1359,8 +1439,10 @@ def test_card_files_decks():
             # VENDOR_MIN_COVERAGE of the copies (not checked on a carried
             # entry, which an older run may have written).
             if not cr.get("carried_from"):
-                assert (cr.get(key) is not None) == covers(n, qty), \
-                    (f"{rel}: {key} prices {n} of {qty} copies but the crack total is {cr.get(key)} "
+                free = free_basics(doc["cards"], doc["prices"], 0 if key == "tcg" else 1)
+                assert (cr.get(key) is not None) == covers(n + free, qty), \
+                    (f"{rel}: {key} prices {n} of {qty} copies ({free} unpriced nonfoil basic lands "
+                     f"count as priced) but the crack total is {cr.get(key)} "
                      f"(a total only at {VENDOR_MIN_COVERAGE:.0%} or more)")
         _deck_outliers(rel, doc, cr, box_prices)
         _deck_profile(rel, doc, cr, prices["updated_at"], old_profiles)
@@ -2108,31 +2190,57 @@ def test_crack_vs_price():
     _check_median("singles CK/TCG", vendor_ratios, 1.0, 2.2)
 
 
-# A Collector's Edition against its regular deck, same vendor. On 2026-11-14
-# (all 20) the sealed price ran 1.86 to 4.45 times the regular deck's at
-# TCGplayer and 1.50 to 3.75 at Card Kingdom, and the TCGplayer singles
-# total 2.05 to 5.76 times; the bands keep about 1.5 to 2 times headroom.
-# An edition priced off the regular SKU or the regular decklist reads 1.0.
+# A Collector's Edition against its regular deck, same vendor. In the
+# weekly TCGplayer history of history_long.json since each release, the
+# sealed price ran 1.20 to 5.08 times the regular deck's (the Warhammer
+# 40,000 ones at 1.20 to 1.24 from March to July 2026); on 2026-11-14 (all
+# 20) it ran 1.86 to 4.45 at TCGplayer and 1.50 to 3.75 at Card Kingdom,
+# and the TCGplayer singles total 2.05 to 5.76 times. An edition priced off
+# the regular SKU or the regular decklist reads 1.0. The bottom of the
+# sealed band is only 17% under a real value, so one vendor at or under it
+# is a note and the test fails when every vendor that prices both is
+# there: a single wrong match is caught by the listing marks
+# (test_no_wrong_product_matches).
 COLLECTOR_SEALED_BAND = (1.0, 9.0)    # exclusive at the bottom
 COLLECTOR_SINGLES_BAND = (1.3, 12.0)
+
+
+def _sealed_vs_regular(edition: str, band: tuple, inclusive_low: bool) -> None:
+    """Sealed price of each `edition` entry over its regular deck's, per
+    vendor that prices both: above band[1] fails; under band[0] (at it too,
+    unless `inclusive_low`) fails when every such vendor is under it, and
+    is a note when only some are."""
+    decks = decks_by_id()
+    lo, hi = band
+    low: dict = {}
+    for vendor in ("tcgplayer", "cardkingdom"):
+        p = priced(vendor)
+        for did, price in p.items():
+            d = decks.get(did)
+            if (d or {}).get("edition") != edition or d.get("regularId") not in p:
+                continue
+            r = price / p[d["regularId"]]
+            assert r <= hi, (f"{vendor}/{did} ${price:.2f} is {r:.2f} times its regular deck "
+                             f"(${p[d['regularId']]:.2f}), over {hi}")
+            low.setdefault(did, []).append((vendor, r, r < lo or (r == lo and not inclusive_low)))
+    for did, seen in sorted(low.items()):
+        under = [f"{v} {r:.2f}" for v, r, bad in seen if bad]
+        if not under:
+            continue
+        msg = f"{did} is {', '.join(under)} times its regular deck, under {lo}"
+        assert len(under) < len(seen), msg + " at every vendor that prices both"
+        print(f"  note {msg} at one vendor only (the other agrees with the band)")
 
 
 def test_collector_vs_regular():
     """A Collector's Edition costs more than its regular deck at the same
     vendor, sealed and as singles (all foil printings), within the measured
-    bands above, so a match onto the regular product or decklist fails."""
+    bands above, so a match onto the regular product or decklist fails.
+    Sealed, a price at or under the regular deck's fails only when every
+    vendor pricing both shows it (_sealed_vs_regular)."""
     decks = decks_by_id()
     crack = load("prices.json").get("crack", {})
-    for vendor in ("tcgplayer", "cardkingdom"):
-        p = priced(vendor)
-        for did, price in p.items():
-            d = decks.get(did)
-            if not is_collector(d) or d.get("regularId") not in p:
-                continue
-            r = price / p[d["regularId"]]
-            lo, hi = COLLECTOR_SEALED_BAND
-            assert lo < r <= hi, (f"{vendor}/{did} ${price:.2f} is {r:.2f} times its regular deck "
-                                  f"(${p[d['regularId']]:.2f}), outside {lo} to {hi}")
+    _sealed_vs_regular("collector", COLLECTOR_SEALED_BAND, inclusive_low=False)
     for did, c in crack.items():
         d = decks.get(did)
         reg = crack.get((d or {}).get("regularId")) if is_collector(d) else None
@@ -2150,7 +2258,8 @@ def test_collector_vs_regular():
 # Kingdom's 1.47 on 2026-11-14. Its preorder listings ran up to 3.30. A
 # case of four lands near 7. Matching onto the regular SKU is caught by the
 # listing marks (test_no_wrong_product_matches), since the two can trade
-# close together.
+# close together. Under the bottom of the band at one vendor alone is a
+# note, as for the Collector's Editions (_sealed_vs_regular).
 GAME_SEALED_BAND = (0.8, 4.0)
 
 
@@ -2162,15 +2271,7 @@ def test_game_edition_vs_regular():
     the regular deck's whenever neither is carried from an older run."""
     decks = decks_by_id()
     games = {did: d for did, d in decks.items() if (d or {}).get("edition") == "game"}
-    for vendor in ("tcgplayer", "cardkingdom"):
-        p = priced(vendor)
-        for did, d in games.items():
-            if did not in p or d["regularId"] not in p:
-                continue
-            r = p[did] / p[d["regularId"]]
-            lo, hi = GAME_SEALED_BAND
-            assert lo <= r <= hi, (f"{vendor}/{did} ${p[did]:.2f} is {r:.2f} times its regular deck "
-                                   f"(${p[d['regularId']]:.2f}), outside {lo} to {hi}")
+    _sealed_vs_regular("game", GAME_SEALED_BAND, inclusive_low=True)
     crack = load("prices.json").get("crack", {})
     for did, d in games.items():
         c, reg = crack.get(did), crack.get(d["regularId"])
@@ -2453,25 +2554,30 @@ def gate_coverage():
     prices = load("prices.json")
     n, released = len(load("decks.json")), released_count()
     # A premium edition adds no card name to the index (same decklist as its
-    # regular deck), so the index floor counts regular decks only.
+    # regular deck), so the index floor counts regular decks only, and so
+    # does the crack floor (see `full`).
     released_regular = released_count(regular_only=True)
     wanted_sets = boxed_sets()
     tcg, ck = len(priced("tcgplayer")), len(priced("cardkingdom"))
     crack = prices.get("crack", {})
-    full = sum(1 for c in crack.values() if crack_full(c))
+    decks = decks_by_id()
+    # The crack floor too: a premium edition often lacks one vendor's total
+    # by nature (the Warhammer 40,000 ones at Card Kingdom), and
+    # test_crack_content bounds those entries on their own.
+    full = sum(1 for did, c in crack.items() if crack_full(c) and not is_edition(decks.get(did)))
     boxes = set(prices.get("boxes", {})) & box_sets()
     assert (ROOT / "cards_index.json").exists(), "cards_index.json missing"
     index = len(load("cards_index.json").get("cards", {}))
     if any(r.get("cards_file") for rows in prices.get("boxes", {}).values() for r in rows):
         assert (ROOT / "box_index.json").exists(), "box_index.json missing although box rows point at card lists"
-    print(f"  coverage: {tcg} TCG, {ck} CK, {full}/{len(crack)} crack fully priced, "
+    print(f"  coverage: {tcg} TCG, {ck} CK, {full} regular crack entries fully priced of {len(crack)}, "
           f"{len(boxes)}/{len(wanted_sets)} box sets ({len(box_sets())} tracked), {index} index cards "
           f"({n} decks, {released} released, in {len(catalog_sets())} sets)")
     floors = (
         (tcg, math.floor(MIN_TCG_SHARE * n), "TCG prices", f"{n} decks", "TCGCSV matching likely broke"),
         (ck, math.floor(MIN_CK_SHARE * n), "Card Kingdom prices", f"{n} decks", "CK pricing likely broke"),
-        (full, math.floor(MIN_CRACK_SHARE * released), "fully priced crack entries",
-         f"{released} released decks", "singles pricing likely broke"),
+        (full, math.floor(MIN_CRACK_SHARE * released_regular), "fully priced regular crack entries",
+         f"{released_regular} released regular decks", "singles pricing likely broke"),
         (len(boxes), math.floor(MIN_BOX_SET_SHARE * len(wanted_sets)), "box sets",
          f"{len(wanted_sets)} sets that have had boxes", "box pricing likely broke"),
         (index, MIN_INDEX_CARDS_PER_DECK * released_regular, "cards in index",

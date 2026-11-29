@@ -68,13 +68,18 @@ this repository.
 
 ## Wizards of the Coast
 
-Product names, release dates, MSRPs and face commanders in `decks.json`,
+Product names, release dates and face commanders in `decks.json`,
 including those of the Collector's Editions and the Limit Break Game
 Edition, are taken by hand from Wizards of the Coast's product pages,
-buyers guides, decklist articles and WPN product records; an edition for
-which Wizards published no MSRP has none. The keyword definitions in
-`keywords.json` are short summaries written for this site from the Magic:
-The Gathering Comprehensive Rules (effective 2026-11-06). The Game Changer
+buyers guides, decklist articles and WPN product records. So are the MSRPs
+of the decks from Foundations (2024-11-15) on and of every premium
+edition; an edition for which Wizards published no MSRP has none. The
+MSRPs of earlier regular decks are the catalog's long standing figures,
+not yet traced to Wizards sources (see the MSRPs note under
+[The deck catalog](DATA-SOURCES.md#the-deck-catalog-decksjson)).
+The keyword definitions in `keywords.json` are short summaries written for
+this site from the Magic: The Gathering Comprehensive Rules (effective
+2026-11-06). The Game Changer
 flags on cards and decks follow Wizards of the Coast's Commander Game
 Changers list, as MTGJSON publishes it.
 

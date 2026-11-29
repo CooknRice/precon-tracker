@@ -205,23 +205,35 @@ run, about 150 requests; caching it is deferred (see the log).
   decks match on the 2026-11-14 files.
 - **Crack value** (`prices.json` `crack`): the sum of every card's Near Mint
   price, per vendor. Each card is priced in the finish the precon holds (foil
-  or etched), falling back to another finish only when that one has no price,
-  and the CK buylist is read in the same finish as the CK retail price.
+  or etched), falling back to another finish only when that one has no price
+  (a printing that exists in one finish only), and the CK buylist is read in
+  the same finish as the CK retail price. A Collector's Edition card whose
+  printing also exists in that finish never falls back: a new surge foil
+  with no price yet would otherwise count at its nonfoil price, cents for a
+  card that sells for dollars, so it counts as unpriced at that vendor.
   `card_count`, `priced` and `missing` count card copies (a 100 card deck
   reports 100).
   - **Vendor coverage rule**: a vendor's total (`tcg`, `cardkingdom`) and
     its sell figure (`sell_tcg`, `sell_cardkingdom`) are null when that
     vendor prices fewer than 90% of the deck's card copies
-    (`VENDOR_MIN_COVERAGE`). A partial sum reads as a cheap deck: MTGJSON
-    maps Card Kingdom prices to only 2 of the 100 surge foil cards of each
+    (`VENDOR_MIN_COVERAGE`), where a nonfoil basic land copy with no price
+    counts as priced: it is worth cents, while one basic land row holds up
+    to 17 copies (eldrazi-unbound sat at exactly 90 of 100 at Card Kingdom
+    on 2026-11-28 because its 8 Wastes had no price). A partial sum reads
+    as a cheap deck: MTGJSON maps Card Kingdom prices to only 2 of the 100
+    surge foil cards of each
     Warhammer 40,000 Collector's Edition, which made Tyranid Swarm
     Collector's Edition ($551.71 of singles at TCGplayer) show $27.48 at
     Card Kingdom. The card list's `totals` repeat the crack entry, so they
-    are null too, while its rows keep every price MTGJSON has. On the
-    2026-11-14 files every regular deck is at 96% or more for both vendors,
-    so no regular deck changed; six Collector's Editions lose one total: the
-    four Warhammer 40,000 ones and Creative Energy (80%) at Card Kingdom,
-    and Klingon Fury (89%, released the day before) at TCGplayer.
+    are null too, while its rows keep every price MTGJSON has. Counted this
+    way, every regular deck was at 93% or more for both vendors on each of
+    the 16 committed days from 2026-11-14 to 2026-11-28 (90% counting every
+    copy), so no regular deck loses a total. On the 2026-11-14 files ten
+    Collector's Editions lose one total: the four Warhammer 40,000 ones (2%),
+    Creative Energy (76%) and Eldrazi Incursion (88%) at Card Kingdom, and
+    the four Star Trek ones (51% to 68%, released the day before, while
+    most of their surge foils had no TCGplayer market price yet) at
+    TCGplayer.
   - On the page, **buy** is the cheaper of the two retail totals and **sell**
     is the real Card Kingdom buylist. `sell_tcg` (70% of TCGplayer retail) is
     only ever shown as a labelled estimate.
@@ -295,7 +307,8 @@ pack of that box can hold, with the chance of pulling it. The scraper writes
 the lists every run from the same MTGJSON files and price lookups the crack
 value and the box EV use, so they add up to those numbers.
 
-- **Files**: `cards/decks/<deck id>.json` (121 today) and
+- **Files**: `cards/decks/<deck id>.json` (one per priced deck, 142 on the
+  2026-11-14 files) and
   `cards/boxes/<set code>.json` (34 today, 70 box types). `prices.json` points
   at them: `crack[<deck>].cards_file`, and `cards_file` plus `cards_kind` on a
   box row. Each file lists the card details one per line, then a parallel
@@ -308,6 +321,12 @@ value and the box EV use, so they add up to those numbers.
   copy. The rows add up to the deck's crack totals to the cent. In about 15
   rows the Card Kingdom price is for another finish than TCGplayer's (Card
   Kingdom does not sell that finish), exactly as the crack value counts it.
+  A row's TCGplayer link (`tcg_id`) is the product of the finish it is
+  priced in: the etched product for an etched row; for a foil row the
+  separate surge or ripple foil product when MTGJSON names one
+  (`tcgplayerAlternativeFoilProductId`, whose market price MTGJSON's foil
+  price is), else the regular product. Box lists link the regular product
+  (the etched one for a card only on etched sheets).
   Oversized planes and schemes (13 decks have 10 each) are in neither the
   crack value nor the list.
 - **Box lists and odds**: from MTGJSON's booster model for the same box type
@@ -512,7 +531,8 @@ value and the box EV use, so they add up to those numbers.
   MTGJSON contents, a count in the name must equal our deck count, or the
   price must fall within 0.5 to 1.3 times the members' total.
   `contents_source` says which test passed (`mtgjson`, `name` or `price`); all
-  33 bundles are `mtgjson` today.
+  38 bundles (the 5 Collector's Edition ones included) are `mtgjson` on the
+  2026-11-14 files.
 - **Collector's Edition bundles**: each set with Collector's Editions also
   has a case or display of them (Warhammer 40,000 272322, Modern Horizons 3
   541202, FINAL FANTASY 618912, Marvel Super Heroes 675636, Star Trek
@@ -623,7 +643,10 @@ publishes them.
 
 ## The deck catalog (`decks.json`)
 
-Hand maintained, newest release first, 121 decks in 35 sets on 2026-10-30.
+Hand maintained, newest release first, except that each premium edition
+follows its regular deck (so limit-break-game-edition, 2025-12-05, sits
+after limit-break-collectors-edition, 2025-06-13); 142 decks in 35 sets on
+2026-11-28.
 Fields:
 
 | Field | Meaning |
@@ -702,18 +725,29 @@ pricelist and TCGplayer (TCGCSV): no other set in the catalog has one.
   products, and every regular deck's output stayed the same when they were
   added (checked on the same cached inputs).
 - **Singles totals** follow the vendor coverage rule (see [MTGJSON](#mtgjson)):
-  a vendor that prices under 90% of the cards gets no total, which today
-  leaves six Collector's Editions with one vendor's singles value.
+  a vendor that prices under 90% of the cards gets no total, which on the
+  2026-11-14 files leaves ten Collector's Editions with one vendor's
+  singles value. Their cards are counted only in the deck's foil finish,
+  never at a nonfoil price.
 - **Tests**: `edition` and `regularId` come as a pair; `regularId` names a
   regular deck of the same set; at most one edition of each kind per deck;
   the id and name carry the edition's suffix; colors and commanders are the
   regular deck's; each listing carries its own edition's mark and no other.
   Price checks measured on regular decks (the medians) count regular decks
   only, and the editions get bands of their own, set from measured data:
-  a Collector's Edition costs 1 to 9 times its regular deck sealed and 1.3
-  to 12 times as TCGplayer singles; the Game Edition stays within 0.8 to 4
-  times the regular deck sealed (1.11 to 1.97 at TCGplayer since release),
-  and its crack entry must equal the regular deck's.
+  a Collector's Edition costs 1 to 9 times its regular deck sealed (1.20 to
+  5.08 in the weekly TCGplayer history since release) and 1.3 to 12 times as
+  TCGplayer singles; the Game Edition stays within 0.8 to 4 times the
+  regular deck sealed (1.11 to 1.97 at TCGplayer since release), and its
+  crack entry must equal the regular deck's. Sealed, a price under the
+  bottom of its band fails only when every vendor that prices both shows
+  it; one vendor alone is a note, since a wrong match is caught by the
+  listing marks. A deck's card list must hold its commander and alternate
+  commanders from `decks.json`; a Collector's Edition list must come from
+  a Collector's Edition decklist with every row foil, and a regular deck's
+  never from one. A foil row links to TCGplayer's separate surge or ripple
+  foil product when MTGJSON names one (`tcgplayerAlternativeFoilProductId`),
+  since that is the product whose price it shows.
 - **Weekly history**: their `history_long.json` series were backfilled from
   the stored archives (see [Long price history](#long-price-history-history_longjson)).
 
@@ -894,7 +928,7 @@ history: its pricelist only ever gives today's prices.
   previous run's values are kept for what it missed, marked `carried_from`,
   for at most 3 days. Carried box rows never enter history, and
   `cards_index.json` is not shrunk on such a day.
-- **Degraded run**: below 40% of the catalog with a TCGplayer price (49 of 121
+- **Degraded run**: below 40% of the catalog with a TCGplayer price (57 of 142
   decks), the scraper refuses to overwrite a good `prices.json` or touch
   history. The floor is a share, so shrinking the catalog never blocks later
   runs.
@@ -924,11 +958,13 @@ history: its pricelist only ever gives today's prices.
   adding a point still saves the file.
 - **Coverage floors scale with the catalog**, so adding or removing decks never
   blocks the scheduled runs: TCGplayer and Card Kingdom prices on at least 84%
-  of decks, fully priced crack entries on at least 90% of released decks
-  (release date on or before the run), box rows for at least 75% of the
+  of decks, fully priced regular crack entries on at least 90% of released
+  regular decks (release date on or before the run; premium editions often
+  lack one vendor's total by nature and have their own check), box rows for
+  at least 75% of the
   tracked sets that have had boxes (a box series in history or a row this run,
   so Commander only sets never count), and at least 25 `cards_index` cards per
-  released deck. The tests read
+  released regular deck. The tests read
   `BOX_ONLY_SETS` from the scraper, so box only rows and the `booster` kind
   pass.
 - **Big moves**: the gate fails if more than 3 decks or boxes (or 3%) move
@@ -950,8 +986,9 @@ history: its pricelist only ever gives today's prices.
   a crack total exactly when its vendor prices at least 90% of the card
   list's copies, never a sell figure without its total, and card list
   `totals` equal to the crack entry; at most 3 regular crack entries (or
-  3%) not fully priced, while each premium edition has at least one vendor
-  total and at most half of them lack the other (6 of 21 on 2026-11-14).
+  3%) not fully priced, while at most 3 premium editions (or 3%) have no
+  vendor total at all (a new release in its first days) and at most 75%
+  of them lack one vendor's (10 of 21 on the 2026-11-14 files).
 - Checks on the newer data: no card list holds a TCGplayer price the outlier
   guard should have left out (box lists always, since both prices of a pair
   are in one finish; deck rows where an `outliers` entry or a box list of the

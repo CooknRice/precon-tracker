@@ -1077,14 +1077,23 @@ TCG_SELL_RATE = 0.70
 # least this share of the deck's card copies; below it they are null. A
 # partial total reads as a cheap deck: MTGJSON maps Card Kingdom prices to
 # only 2 of the 100 surge foil cards of each Warhammer 40,000 Collector's
-# Edition, which made a $552 deck show $27 of singles. Every regular deck
-# was at 0.96 or more for both vendors on 2026-11-14.
+# Edition, which made a $552 deck show $27 of singles. A nonfoil basic
+# land copy counts as covered with or without a price: it is worth cents, so
+# its missing price cannot make a total read cheap, while one basic land row
+# holds up to 17 copies (eldrazi-unbound sat at exactly 90 of 100 on
+# 2026-11-28 because CK had no price for its 8 Wastes). Counted this way,
+# every regular deck was at 0.93 or more for both vendors on each of the 16
+# committed days from 2026-11-14 to 2026-11-28 (0.90 counting every copy).
+# Leaving basic lands out of both sides instead would have put wretched-ranks
+# at 0.896 on 2026-11-18: the missing cards are then a larger share.
 VENDOR_MIN_COVERAGE = 0.90
 
 
 def vendor_covers(priced: int, card_count: int) -> bool:
     """Does a vendor that prices `priced` of `card_count` card copies cover
-    the deck (VENDOR_MIN_COVERAGE)? Exact for whole copies, no float edge."""
+    the deck (VENDOR_MIN_COVERAGE)? `priced` includes the unpriced nonfoil
+    basic land copies (see VENDOR_MIN_COVERAGE). Exact for whole copies, no
+    float edge."""
     return card_count > 0 and priced > 0 and priced * 100 >= round(VENDOR_MIN_COVERAGE * 100) * card_count
 
 # Manual deck_id -> MTGJSON fileName overrides for decks whose names don't
@@ -1209,7 +1218,7 @@ def _latest_price(byday) -> float | None:
     return _finite(byday[max(keys)])
 
 
-def finish_order(is_foil: bool = False, is_etched: bool = False) -> tuple:
+def finish_order(is_foil: bool = False, is_etched: bool = False, only: bool = False) -> tuple:
     """MTGJSON price finishes to try for one printing, best match first.
 
     A foil entry or booster sheet reads the foil price, an etched one the
@@ -1217,12 +1226,17 @@ def finish_order(is_foil: bool = False, is_etched: bool = False) -> tuple:
     commanders of 2021 to 2024 precons, the etched sheets of Commander
     Masters or Assassin's Creed collector boosters), and MTGJSON then has no
     price under the asked finish, so the other finishes follow as fallbacks:
-    a printing with a single finish can only be that finish."""
+    a printing with a single finish can only be that finish. With `only`,
+    the asked finish alone: a Collector's Edition row whose printing lists
+    that finish (see fetch_crack_values), where a fallback would read the
+    nonfoil price of a card the deck holds in surge foil."""
     if is_etched:
-        return ("etched", "foil", "normal")
-    if is_foil:
-        return ("foil", "etched", "normal")
-    return ("normal", "foil", "etched")
+        order = ("etched", "foil", "normal")
+    elif is_foil:
+        order = ("foil", "etched", "normal")
+    else:
+        order = ("normal", "foil", "etched")
+    return order[:1] if only else order
 
 
 def price_in_finish(by_finish, order: tuple) -> tuple:
@@ -1319,7 +1333,8 @@ def fetch_crack_values(decks: list, session: requests.Session,
     card_count, priced and missing count cards (copies), not decklist rows:
     a deck with 32 Plains in 2 rows counts 32. A vendor's total and sell
     figure are None when it prices fewer than VENDOR_MIN_COVERAGE of the
-    copies (vendor_covers); priced and missing still count every copy.
+    copies (vendor_covers, where an unpriced nonfoil basic land copy counts
+    as priced); priced and missing still count every copy.
     Returns { deck_id: {tcg, cardkingdom, card_count, priced, missing} }.
     Every priced deck also gets its card list (fetch_crack_values.card_docs,
     see deck_cards_doc), built from the same decklist rows and price lookups.
@@ -1361,6 +1376,14 @@ def fetch_crack_values(decks: list, session: requests.Session,
         body = dj.get("data", {})
         cards = []
         rows = []
+        # A Collector's Edition holds every card in its premium finish, and
+        # most of its cards are printings with a nonfoil finish too: while
+        # TCGplayer has no market price for a new surge foil yet (the Star
+        # Trek editions the day after release), the fallback read the nonfoil
+        # price, cents for a card listed at dollars, and counted it toward the
+        # vendor coverage rule. Such a row reads the deck's finish alone, so a
+        # copy with no price in it counts as unpriced at that vendor.
+        collector = deck_edition(d) == COLLECTOR
         for board in ("commander", "mainBoard"):
             for c in body.get(board) or []:
                 u = c.get("uuid")
@@ -1369,7 +1392,9 @@ def fetch_crack_values(decks: list, session: requests.Session,
                 # Skip basic lands from the reverse index / chase list — they're
                 # noise ("which precon has Forest?" is not a useful query).
                 is_basic = (c.get("type") or "").startswith("Basic")
-                fins = finish_order(bool(c.get("isFoil")), bool(c.get("isEtched")))
+                foil, etched = bool(c.get("isFoil")), bool(c.get("isEtched"))
+                asked = "etched" if etched else "foil" if foil else "nonfoil"
+                fins = finish_order(foil, etched, collector and asked in _strs(c.get("finishes")))
                 if u:
                     cards.append((u, cnt, nm, is_basic, fins))
                     need_uuids.add((u, fins))
@@ -1423,6 +1448,7 @@ def fetch_crack_values(decks: list, session: requests.Session,
         tcg_buy = ck_buy = 0.0
         tcg_sell_est = ck_sell = 0.0
         tcg_n = ck_n = missing = 0
+        tcg_free = ck_free = 0  # unpriced nonfoil basic land copies (vendor_covers)
         contributors = []   # (unit_tcg_price, name) for top-cards ranking
         seen_names = set()  # dedupe for the reverse index (per deck)
         for u, cnt, nm, is_basic, fins in cards:
@@ -1442,6 +1468,9 @@ def fetch_crack_values(decks: list, session: requests.Session,
                 ck_sell += ck_bl * cnt  # cards CK won't buy simply add $0
             if tcg_r is None and ck_r is None:
                 missing += cnt
+            if is_basic and finish_by_uuid.get((u, fins)) == "nonfoil":
+                tcg_free += cnt if tcg_r is None else 0
+                ck_free += cnt if ck_r is None else 0
             # Chase-card tracking: TCG retail is the yardstick, but fall back to
             # CK retail for cards TCGPlayer doesn't price so CK-only chases show.
             if nm and not is_basic:
@@ -1462,7 +1491,8 @@ def fetch_crack_values(decks: list, session: requests.Session,
             card_count = sum(cnt for _, cnt, _, _, _ in cards)
             # A vendor that prices too few of the copies gets no total and no
             # sell figure, rather than a partial sum that reads as cheap.
-            tcg_ok, ck_ok = vendor_covers(tcg_n, card_count), vendor_covers(ck_n, card_count)
+            tcg_ok = vendor_covers(tcg_n + tcg_free, card_count)
+            ck_ok = vendor_covers(ck_n + ck_free, card_count)
             for vendor, n, ok in (("TCGplayer", tcg_n, tcg_ok), ("Card Kingdom", ck_n, ck_ok)):
                 if n and not ok:
                     print(f"  crack: [{did}] {vendor} prices {n} of {card_count} cards, under "
@@ -2222,7 +2252,8 @@ def fetch_ck_sealed(session: requests.Session) -> dict:
 
 def _pick_ck(cands: list) -> dict | None:
     """Choose the best CK SKU among candidates: regular printing over premium
-    (Collector's/Game Edition), in-stock over out-of-stock, then cheapest retail.
+    (gift or starter kit; a Collector's or Game Edition SKU reaches only its
+    own edition's entry), in stock over out of stock, then cheapest retail.
     Deterministic regardless of the API's list order. (A premium edition
     entry passes only SKUs of its own edition, see match_ck_decks.)"""
     if not cands:
@@ -2248,8 +2279,8 @@ def match_ck_decks(decks: list, ck_decks: list) -> dict:
     'no-match'. A premium edition entry is matched by its regular deck's
     name among the SKUs CK names that edition only ('Star Trek Collector's
     Edition Commander Deck - Klingon Fury', 'Final Fantasy Commander Deck -
-    Limit Break - Game Edition'); a regular deck is matched as before, its
-    regular SKU first."""
+    Limit Break - Game Edition'); a regular deck never takes such a SKU,
+    and among the rest its regular SKU comes first."""
     out = {}
     deck_by_id = {d["id"]: d for d in decks}
     for d in decks:
@@ -2262,6 +2293,12 @@ def match_ck_decks(decks: list, ck_decks: list) -> dict:
                  and (dn == c["name_norm"] or dn in c["name_norm"] or c["name_norm"] in dn)]
         if edition:
             cands = [c for c in cands if c.get("premium") and is_edition_listing(c.get("raw") or "", edition)]
+        else:
+            # A Collector's or Game Edition SKU is the product of its own
+            # catalog entry, so a regular deck whose regular SKU is gone
+            # reads no match (as on TCGplayer), never the premium price.
+            cands = [c for c in cands
+                     if not any(is_edition_listing(c.get("raw") or "", e) for e in EDITION_MARK)]
 
         def set_ok(c):
             if c.get("edition"):
@@ -2654,7 +2691,8 @@ def card_details(card: dict, by_uuid: dict | None = None) -> dict:
     when the card has a second image face), text (this face's oracle text),
     faces, keywords and gc (True for a Game Changer, MTGJSON isGameChanger;
     left out otherwise). Also `finishes`, the printing's finishes, and
-    `_tcg_ids`, its (regular, etched) TCGplayer product ids (card_tcg_id).
+    `_tcg_ids`, its (regular, etched, alternative foil) TCGplayer product
+    ids (card_tcg_id).
     A multi face card gets `faces` ([{name, type, mana, text}], front first)
     and the keywords of every face when `by_uuid` (the cards of its set by
     uuid) holds its other faces. Otherwise `faces` is left out and `_faces`
@@ -2701,18 +2739,29 @@ def card_details(card: dict, by_uuid: dict | None = None) -> dict:
         out["gc"] = True
     out["finishes"] = [f for f in FINISHES if f in _strs(card.get("finishes"))]
     out["_tcg_ids"] = (_digits(ids.get("tcgplayerProductId")),
-                       _digits(ids.get("tcgplayerEtchedProductId")))
+                       _digits(ids.get("tcgplayerEtchedProductId")),
+                       _digits(ids.get("tcgplayerAlternativeFoilProductId")))
     return out
 
 
-def card_tcg_id(details: dict, etched: bool) -> str | None:
+def card_tcg_id(details: dict, etched: bool, foil: bool = False) -> str | None:
     """TCGplayer product id for a card's link: the etched product when the
-    entry is etched and MTGJSON has one, else the regular product; None when
-    unknown. Details reused from a card file carry the id chosen back then."""
+    entry is etched and MTGJSON has one; for a deck row priced in foil
+    (`foil`), the alternative foil product when MTGJSON has one; else the
+    regular product; None when unknown. TCGplayer lists a surge or ripple
+    foil as a product of its own (MTGJSON tcgplayerAlternativeFoilProductId),
+    and MTGJSON's foil price of such a printing is that product's market
+    price, while the regular product is the nonfoil card: a Collector's
+    Edition row showing the surge foil price linked to the nonfoil listing.
+    Box card lists keep the regular product, since one box entry lists every
+    finish its sheets hold. Details reused from a card file carry the id
+    chosen back then."""
     if "_tcg_ids" not in details:
         return details.get("tcg_id")
-    regular, etched_id = details["_tcg_ids"]
-    return etched_id if etched and etched_id else regular
+    regular, etched_id, alt_foil = details["_tcg_ids"]
+    if etched and etched_id:
+        return etched_id
+    return alt_foil if foil and alt_foil else regular
 
 
 def remember_set_cards(code: str, sdata: dict, only: set | None = None) -> None:
@@ -2811,7 +2860,7 @@ def deck_cards_doc(deck: dict, source: str, rows: list, cards: list,
     for i, (row, (u, _cnt, _nm, _basic, fins)) in enumerate(zip(rows, cards)):
         tcg, ck, _ck_buy = price_by_uuid.get((u, fins), (None, None, None))
         finish = finish_by_uuid.get((u, fins)) or FINISH_NAMES[fins[0]]
-        out.append(dict(row, finish=finish, tcg_id=card_tcg_id(row, finish == "etched")))
+        out.append(dict(row, finish=finish, tcg_id=card_tcg_id(row, finish == "etched", finish == "foil")))
         prices.append([_cents(tcg), _cents(ck)])
         o = (outlier_by_uuid or {}).get((u, fins))
         if o:

@@ -11,7 +11,7 @@
      exact text between its opening and closing tags), or the browser refuses
      to run the app. A remote prices URL (LIVE_PRICES_REMOTE_URL) would also
      need adding to connect-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NfJFSScwT46iUtTQYqoY1AWmQgDHGwCX/PU6DRiTGxg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vr8tLg7WobsjRUMfer9lDJgZSJTpj1cu027i+vCgoc8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>MTG Tracker · Commander Precon, Sealed Box & Bundle Prices</title>
 <meta name="description" content="Daily prices for Magic: The Gathering Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom, with price history and buy signals.">
@@ -2046,11 +2046,12 @@ main:focus { outline: none; }
 .since-more { margin-top: 8px; padding: 6px 12px; }
 .since-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
 .since-list li { font-size: 13px; line-height: 1.5; color: var(--ink-soft); overflow-wrap: anywhere; }
-.since-open {
-  all: unset; cursor: pointer; font-weight: 600; color: var(--ink-strong);
-  text-decoration: underline; text-decoration-color: var(--paper-line); text-underline-offset: 3px;
-}
-.since-open:hover { color: var(--gold-bright); text-decoration-color: currentColor; }
+.since-open { all: unset; cursor: pointer; font-weight: 600; color: var(--ink-strong); }
+/* The underline is on the name only, not on a colon kept inside the button. */
+.since-name { text-decoration: underline; text-decoration-color: var(--paper-line); text-underline-offset: 3px; }
+.since-open:hover { color: var(--gold-bright); }
+.since-open:hover .since-name { text-decoration-color: currentColor; }
+.since-tail { white-space: nowrap; }
 .since-num { font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); }
 .since-num.now { color: var(--burgundy); font-weight: 600; }
 .since-num.now.good { color: var(--sage-text); }
@@ -3391,14 +3392,18 @@ a.fd-price:hover { text-decoration: underline; }
 
   // ---------- Filtering ----------
   function filterDecks() {
-    const q = searchInput.value.trim().toLowerCase();
+    // Apostrophes (straight and curly) are ignored on both sides, so
+    // "collectors edition" finds "Collector's Edition".
+    const noApos = s => s.replace(/['’]/g, "");
+    const q = noApos(searchInput.value.trim().toLowerCase());
     const year = yearFilter.value;
     const type = typeFilter.value;
     const edition = editionFilter.value;
 
     return PRECONS.filter(d => {
       if (q) {
-        const hay = `${d.name} ${d.set} ${d.commander || ""} ${d.partner || ""} ${d.altCommanders.join(" ")} ${d.desc}`.toLowerCase();
+        // "premium" is the Edition filter's own word for these decks.
+        const hay = noApos(`${d.name} ${d.set} ${d.commander || ""} ${d.partner || ""} ${d.altCommanders.join(" ")} ${d.desc}${d.edition ? " premium" : ""}`.toLowerCase());
         if (!hay.includes(q)) return false;
       }
       if (year !== "all" && !d.releaseDate.startsWith(year)) return false;
@@ -3576,6 +3581,10 @@ a.fd-price:hover { text-decoration: underline; }
     let level = "hold";
     if (score >= 3) level = "buy";
     else if (score >= 1) level = "ok";
+    // With no MSRP from Wizards and no history reason, nothing backs a
+    // verdict: show no chip (the card already says the MSRP is unpublished)
+    // until its price history gives one.
+    if (reasons.length === 0 && msrpUnpublished(d)) return null;
     if (reasons.length === 0) {
       // Say where the price actually is, not a blanket "near MSRP".
       const r = d.msrp ? ep / d.msrp : null;
@@ -4129,12 +4138,20 @@ a.fd-price:hover { text-decoration: underline; }
 
     // Header: change of the line over the window, over the real calendar span.
     const end = points[points.length - 1];
-    const first = real[0].price, last = real[real.length - 1].price;
+    // A line that starts in presale is measured from its first price on or
+    // after the release day (the release line on the chart), and says so: a
+    // presale price is not one the deck held once it shipped.
+    const relDay = dayNum(chartExtra.release);
+    const fromRel = relDay != null && real[0].day < relDay
+      ? real.find(p => p.day >= relDay && p !== real[real.length - 1]) || null : null;
+    const base = fromRel || real[0];
+    const first = base.price, last = real[real.length - 1].price;
     const deltaPct = first > 0 ? ((last - first) / first) * 100 : 0;
     const sign = deltaPct >= 0 ? "+" : "";
-    deltaEl.textContent = `${sign}${deltaPct.toFixed(1)}% · ${spanOf(points)}d`
+    const span = fromRel ? spanOf(points.filter(p => p.day >= fromRel.day)) : spanOf(points);
+    deltaEl.textContent = `${sign}${deltaPct.toFixed(1)}%${fromRel ? " since release" : ""} · ${span}d`
       + (end.gap ? ` · no tracked price since ${fmtChartDate(end.date)}` : "");
-    deltaEl.title = "Change of the plotted line over this range";
+    deltaEl.title = fromRel ? "Change of the plotted line since the release day (the presale prices before it are left out)" : "Change of the plotted line over this range";
     deltaEl.className = "chart-delta " + (chartNeutral ? "flat" : deltaPct > 0.5 ? "up" : deltaPct < -0.5 ? "down" : "flat");
 
     // SVG layout (responsive via viewBox)
@@ -4821,29 +4838,64 @@ a.fd-price:hover { text-decoration: underline; }
     return bits.length ? `<div class="edition-links">${bits.join("")}</div>` : "";
   }
   const GAME_EDITION_NOTE = "The promo card and the game code in this box are not in its card list or its singles value.";
+  // The same, short, beside a Game Edition's singles figure where the full
+  // sentence does not fit (portfolio tile, planner cell, compare cell).
+  const GAME_EDITION_SHORT = "promo and game code not counted";
   // Follow a cross link: scroll to the deck's card and focus its heading,
   // or open its card list (else its chart) when the filters hide the card.
   function goToEdition(id) {
     const card = [...grid.querySelectorAll("article[data-id]")].find(c => c.dataset.id === id);
     if (card && !card.hidden) {
       const head = card.querySelector(".card-name");
-      // A card already in full view (often the next one in the row) stays
-      // put; otherwise its top comes to the top of the window.
-      const box = card.getBoundingClientRect();
-      if (box.top < 0 || box.bottom > innerHeight) {
-        const smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-        card.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
-      }
-      // Focusable only while it holds focus, so a click on the name still
-      // opens the card list (the grid handler skips anything with a tabindex).
-      if (head) {
+      // Focusable only while it holds focus; the grid click handler lets a
+      // click on a tabindex -1 name through, so the name still opens the list.
+      const focusHead = () => {
+        if (!head) return;
         head.tabIndex = -1;
         head.addEventListener("blur", () => head.removeAttribute("tabindex"), { once: true });
         head.focus({ preventScroll: true });
-      }
+      };
+      // A card already in full view (often the next one in the row) stays
+      // put; otherwise its top comes to the top of the window.
+      const box = card.getBoundingClientRect();
+      if (box.top >= 0 && box.bottom <= innerHeight) { focusHead(); return; }
+      // Smooth only for a short trip: a long smooth scroll renders the
+      // skipped cards (content-visibility: auto, sized at a 560px guess)
+      // on the way, they grow, and the target moves out from under it.
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const smooth = !reduce && Math.abs(box.top) < innerHeight * 2;
+      card.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+      settleOnCard(card, smooth, focusHead);
       return;
     }
     if (!openDeckCards(id)) openChart(id);
+  }
+
+  // After the first scroll, cards that just rendered may have changed size
+  // and moved the target. Measure again and jump once more (instantly) until
+  // its top sits at its scroll margin, the page can scroll no further, or a
+  // few tries have passed; only then move focus, so focus lands on screen.
+  function settleOnCard(card, smooth, done) {
+    const want = parseFloat(getComputedStyle(card).scrollMarginTop) || 0;
+    let tries = 0;
+    const frames = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
+    const check = () => {
+      const top = card.getBoundingClientRect().top;
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+      if (Math.abs(top - want) > 4 && !(atEnd && top > want) && tries++ < 6) {
+        card.scrollIntoView({ block: "start", behavior: "auto" });
+        frames(check);
+        return;
+      }
+      done();
+    };
+    if (!smooth) { frames(check); return; }
+    // Wait for the smooth scroll to end: scrollend where the browser has it,
+    // with a timer for browsers without it (and in case it never fires).
+    let fired = false;
+    const go = () => { if (fired) return; fired = true; removeEventListener("scrollend", go); clearTimeout(timer); frames(check); };
+    const timer = setTimeout(go, 1200);
+    addEventListener("scrollend", go, { once: true });
   }
 
   // The grid holds EVERY deck, in sort order, and filters only hide cards
@@ -4976,7 +5028,7 @@ a.fd-price:hover { text-decoration: underline; }
   // printings in the products we track, the precons that hold it (today's
   // rows) and the box types that can hold it (box_index.json). Deck files
   // load on demand (all of them only on request for a card in more than
-  // FINDER_AUTO_DECKS decks); box files only on request, as they are large.
+  // FINDER_AUTO_DECKS decklists, see listCount); box files only on request.
   // Never a cost per copy figure: a box is not a way to buy one card.
   let BOX_INDEX = null, boxIndexPromise = null;
   function loadBoxIndex() {
@@ -5050,6 +5102,14 @@ a.fd-price:hover { text-decoration: underline; }
       if (d && !seen.has(d.id)) { seen.add(d.id); out.push(d); }
     }
     return out;
+  }
+  // How many distinct decklists hold a card: a premium edition repeats its
+  // regular deck's list, so it counts only when that deck is not there too.
+  // The FINDER_AUTO_DECKS line is tested against this, so adding editions
+  // does not turn a card into a staple; every deck still gets its row.
+  function listCount(decks) {
+    const ids = new Set(decks.map(d => d.id));
+    return decks.filter(d => !(d.edition && d.regularId && ids.has(d.regularId))).length;
   }
   let deckMap = null, deckMapOf = null;
   function deckById(id) {
@@ -5231,7 +5291,7 @@ a.fd-price:hover { text-decoration: underline; }
       ${alts.length ? `<div class="staple-alts">Did you mean ${alts.map((a, i) => `<button type="button" class="staple-alt" data-fk="alt${i}" data-staple-alt="${escapeHtml(a.name)}">${escapeHtml(a.name)}</button>`).join("")}</div>` : ""}`;
     drawFinder(host);
     const decks = decksWithCard(key);
-    if (decks.length && decks.length <= FINDER_AUTO_DECKS) finderLoad(host, "decks");
+    if (decks.length && listCount(decks) <= FINDER_AUTO_DECKS) finderLoad(host, "decks");
   }
   function stopFinder(host) {
     const st = FINDERS.get(host.id);
@@ -5301,7 +5361,7 @@ a.fd-price:hover { text-decoration: underline; }
         single += `<p class="fd-note">Looking through the lists…</p>`;
       } else if (prints.length) {
         single += `<p class="fd-note">No retail price for this card in the lists loaded.</p>`;
-      } else if (decks.length > FINDER_AUTO_DECKS && !st.allDecks) {
+      } else if (listCount(decks) > FINDER_AUTO_DECKS && !st.allDecks) {
         single += `<p class="fd-note">${decks.length} precons hold this card, so their lists load only when you ask.</p>`;
       } else if (!decks.length && types.length && !st.boxes) {
         single += `<p class="fd-note">No precon we track holds it; its price is in the box lists.</p>`;
@@ -5309,7 +5369,7 @@ a.fd-price:hover { text-decoration: underline; }
         single += `<p class="fd-note">No price for this card in the lists we track.</p>`;
       }
       const acts = [];
-      if (decks.length > FINDER_AUTO_DECKS && !st.allDecks) acts.push(`<button type="button" class="cv-btn" data-fk="decks" data-fd-act="decks">Compare the printings in all ${decks.length} precon lists</button>`);
+      if (listCount(decks) > FINDER_AUTO_DECKS && !st.allDecks) acts.push(`<button type="button" class="cv-btn" data-fk="decks" data-fd-act="decks">Compare the printings in all ${decks.length} precon lists</button>`);
       if (stems.length && !st.boxes && !basic) acts.push(`<button type="button" class="cv-btn" data-fk="boxes" data-fd-act="boxes">Also check ${stems.length === 1 ? "the box list" : `the ${stems.length} box lists`}</button><span class="fd-note">large files, up to about 1.3 MB each</span>`);
       if (acts.length) single += `<div class="fd-acts">${acts.join("")}</div>`;
       host.querySelector(".fd-single").innerHTML = single;
@@ -5493,9 +5553,9 @@ a.fd-price:hover { text-decoration: underline; }
   // it, by value, against the price you can pay for the deck. Each wanted
   // card is valued at its cheapest tracked printing (outlier guarded),
   // counted up to the copies wanted, so one odd printing cannot make a deck
-  // look like a bargain. Cards in more than FINDER_AUTO_DECKS decks are
-  // staples, left out unless included, so one list does not load all 121
-  // deck files. Nothing leaves the browser.
+  // look like a bargain. Cards in more than FINDER_AUTO_DECKS decklists are
+  // staples, left out unless included, so one list does not load every
+  // deck file. Nothing leaves the browser.
   const PLAN_MAX_LINES = 250;
   const PLAN_SHOW = 15;
   const PLAN = { token: 0, include: new Set(), showAll: false, last: null };
@@ -5710,7 +5770,7 @@ a.fd-price:hover { text-decoration: underline; }
     for (const w of list.wants.values()) {
       w.decks = decksWithCard(w.key);
       if (!w.decks.length) noPrecon.push(w);
-      else if (w.decks.length > FINDER_AUTO_DECKS && !PLAN.include.has(w.key)) staples.push(w);
+      else if (listCount(w.decks) > FINDER_AUTO_DECKS && !PLAN.include.has(w.key)) staples.push(w);
       else ranked.push(w);
     }
     // Cards the visitor's own decks give (only when asked): their files are
@@ -5777,11 +5837,13 @@ a.fd-price:hover { text-decoration: underline; }
         for (const e of rowsFor) { const take = Math.min(left, e.qty); if (take) coveredRows.set(e, take); left -= take; }
       }
       if (!copies) continue;
-      let rest = 0;
-      for (const e of file.entries) if (e.tcg != null) rest += (e.qty - (coveredRows.get(e) || 0)) * e.tcg;
+      // No TCGPlayer total for the deck (the coverage rule) means no rest
+      // either, rather than a partial sum.
+      let rest = file.totals && file.totals.tcg == null ? null : 0;
+      if (rest != null) for (const e of file.entries) if (e.tcg != null) rest += (e.qty - (coveredRows.get(e) || 0)) * e.tcg;
       const bv = bestVendorPrice(d);
       const price = bv ? bv.best.price : null;
-      rows.push({ d, copies, value: cents(value), price, vendor: bv ? `${bv.best.vendor} ${bv.best.kind}` : "", diff: price != null ? cents(value - price) : null, rest: cents(rest), names });
+      rows.push({ d, copies, value: cents(value), price, vendor: bv ? `${bv.best.vendor} ${bv.best.kind}` : "", diff: price != null ? cents(value - price) : null, rest: rest == null ? null : cents(rest), names });
     }
     rows.sort((a, b) => (a.diff == null) - (b.diff == null) || (b.diff ?? b.value) - (a.diff ?? a.value) || b.copies - a.copies || a.d.name.localeCompare(b.d.name));
     PLAN.last = { list, noPrecon, staples, ranked, given, active, rows, wantedCopies, failed, skipOwned };
@@ -5820,7 +5882,7 @@ a.fd-price:hover { text-decoration: underline; }
     }
     const stapleRows = [...P.staples, ...P.ranked.filter(w => PLAN.include.has(w.key))];
     if (stapleRows.length) {
-      parts.push(`<div class="plan-block"><h4 class="fd-label">Staples in more than ${FINDER_AUTO_DECKS} precons</h4><p class="fd-note">Left out of the ranking unless you include them, since nearly every deck has them (including one loads every deck list that holds it).</p><div class="plan-chips">`
+      parts.push(`<div class="plan-block"><h4 class="fd-label">Staples in more than ${FINDER_AUTO_DECKS} precon lists</h4><p class="fd-note">Left out of the ranking unless you include them, since nearly every deck has them (including one loads every deck list that holds it).</p><div class="plan-chips">`
         + stapleRows.map(w => `<label class="cv-check"><input type="checkbox" data-fk="st-${w.key}" data-plan-staple="${w.key}"${PLAN.include.has(w.key) ? " checked" : ""}> ${escapeHtml(w.name)} <span class="fd-count">${w.decks.length} precons</span></label>`).join("") + `</div></div>`);
     }
     if (P.given.length) {
@@ -5841,7 +5903,7 @@ a.fd-price:hover { text-decoration: underline; }
               <td data-label="Your cards in it" class="plan-num"><span>${$2(r.value)}</span></td>
               <td data-label="Deck price" class="plan-num"><span>${r.price != null ? `${$2(r.price)}<span class="plan-vendor">${escapeHtml(r.vendor)}</span>` : "no price today"}</span></td>
               <td data-label="Difference" class="plan-num${r.diff != null && r.diff >= 0 ? " plan-more" : ""}"><span>${diff}</span></td>
-              <td data-label="Rest of the deck" class="plan-num"><span>+${$2(r.rest)}<span class="plan-vendor">other singles, TCGPlayer</span></span></td>
+              <td data-label="Rest of the deck" class="plan-num"><span>${r.rest != null ? `+${$2(r.rest)}<span class="plan-vendor">other singles, TCGPlayer${r.d.edition === "game" ? `; ${GAME_EDITION_SHORT}` : ""}</span>` : `n/a<span class="plan-vendor">no TCGPlayer total</span>`}</span></td>
             </tr>`;
           }).join("")}</tbody>
         </table>
@@ -6876,7 +6938,7 @@ a.fd-price:hover { text-decoration: underline; }
       if (v.deck && v.deck.edition === "game") notes.push(GAME_EDITION_NOTE);
       const odd = data.entries.filter(e => e.tcg == null && e.outlier).length;
       if (odd) notes.push(`${odd === 1 ? "1 card's TCGPlayer price is" : `${odd} cards' TCGPlayer prices are`} left out as unreliable (marked n/a*): ${odd === 1 ? "its" : "each"} card says why.`);
-      extra = deckProfileHtml(data.entries);
+      extra = deckProfileHtml(data.entries, tcg);
     } else {
       const kind = data.kinds.get(v.kind);
       // With several box types the selected tab already names the box.
@@ -6911,7 +6973,9 @@ a.fd-price:hover { text-decoration: underline; }
   // cards and reprints. Copies count, as in the totals. Built from the deck
   // file only; nothing here comes from markup in the data.
   const CURVE_TOP = 7;
-  function deckProfileHtml(entries) {
+  // tcgTotal: the deck file's TCGPlayer total; null under the coverage rule,
+  // and then the split shows counts only, never a partial sum.
+  function deckProfileHtml(entries, tcgTotal) {
     const curve = new Array(CURVE_TOP + 1).fill(0);
     const types = new Map(CARD_GROUPS.filter(([k]) => k !== "Commander").map(([k, plural]) => [k, { plural, n: 0 }]));
     let newVal = 0, oldVal = 0, newCopies = 0, priced = 0;
@@ -6940,7 +7004,10 @@ a.fd-price:hover { text-decoration: underline; }
       .map(t => `<li>${t.n === 1 ? t.plural.replace(/ies$/, "y").replace(/s$/, "") : t.plural} <span class="cv-num">${t.n}</span></li>`).join("");
     const total = newVal + oldVal;
     let split;
-    if (!priced || total <= 0) {
+    const reprints = entries.reduce((a, e) => a + (e.isNew ? 0 : e.qty), 0);
+    if (priced && tcgTotal == null) {
+      split = `<p class="cv-pf-text">New cards <span class="cv-num">${newCopies}</span> · reprints <span class="cv-num">${reprints}</span>. No TCGPlayer total to split today.</p>`;
+    } else if (!priced || total <= 0) {
       split = `<p class="cv-pf-text">No TCGPlayer prices to split today.</p>`;
     } else {
       const share = Math.round((newVal / total) * 100);
@@ -6948,7 +7015,7 @@ a.fd-price:hover { text-decoration: underline; }
       split = `<div class="cv-split" aria-hidden="true"><span class="cv-split-new" style="width:${share}%"></span></div>`
         + `<ul class="cv-pf-list">`
         + `<li><span class="cv-key cv-key-new" aria-hidden="true"></span>New cards <span class="cv-num">${newCopies}</span> · <span class="cv-pf-money">${money(newVal)}</span> <span class="cv-num">(${share}%)</span></li>`
-        + `<li><span class="cv-key" aria-hidden="true"></span>Reprints <span class="cv-num">${entries.reduce((a, e) => a + (e.isNew ? 0 : e.qty), 0)}</span> · <span class="cv-pf-money">${money(oldVal)}</span> <span class="cv-num">(${100 - share}%)</span></li>`
+        + `<li><span class="cv-key" aria-hidden="true"></span>Reprints <span class="cv-num">${reprints}</span> · <span class="cv-pf-money">${money(oldVal)}</span> <span class="cv-num">(${100 - share}%)</span></li>`
         + `</ul>`;
     }
     return `<div class="cv-profile">`
@@ -7794,6 +7861,7 @@ a.fd-price:hover { text-decoration: underline; }
     const NA = "n/a";
     const dollars = v => v == null || !isFinite(v) ? NA : `$${v.toFixed(2)}`;
     const muted = t => `<span style="color:var(--ink-muted); font-size:11px;">${t}</span>`;
+    const gameNote = d => d.edition === "game" ? `<br>${muted(GAME_EDITION_SHORT)}` : "";
 
     const headers = decks.map(d => `<th class="deck-h">${deckNameHtml(d)}</th>`).join("");
     const rows = [
@@ -7823,8 +7891,10 @@ a.fd-price:hover { text-decoration: underline; }
         const cls = (powers[i] === maxPower && maxPower >= 0) ? "best" : "";
         return `<span class="${cls}">${d.powerScore != null ? d.powerScore.toFixed(1) + " " + (d.powerBracket || "") : NA}</span>`;
       })],
-      ["Singles · buy (NM)", decks.map(d => { const b = crackBuyValue(d); if (b) { const p = []; if (b.tcg != null) p.push(`TCG $${b.tcg.toFixed(0)}`); if (b.ck != null) p.push(`CK $${b.ck.toFixed(0)}`); return p.join(" · "); } return NA; })],
-      ["Singles · sell", decks.map(d => { const sv = crackSellValue(d); if (sv) { const p = []; if (sv.ck != null) p.push(`CK buylist $${sv.ck.toFixed(0)}`); if (sv.estimate != null) p.push(`TCG est. $${sv.estimate.toFixed(0)}`); return p.join(" · "); } return NA; })],
+      // A Game Edition's singles leave out its promo and game code: say so
+      // beside the figure, not only in the Strategy row.
+      ["Singles · buy (NM)", decks.map(d => { const b = crackBuyValue(d); if (b) { const p = []; if (b.tcg != null) p.push(`TCG $${b.tcg.toFixed(0)}`); if (b.ck != null) p.push(`CK $${b.ck.toFixed(0)}`); return p.join(" · ") + gameNote(d); } return NA; })],
+      ["Singles · sell", decks.map(d => { const sv = crackSellValue(d); if (sv) { const p = []; if (sv.ck != null) p.push(`CK buylist $${sv.ck.toFixed(0)}`); if (sv.estimate != null) p.push(`TCG est. $${sv.estimate.toFixed(0)}`); return p.join(" · ") + gameNote(d); } return NA; })],
       // Card Kingdom's live cash offer for the sealed deck, and its maximum.
       ["CK buys sealed", decks.map(d => {
         const o = ckSealedOffer(d);
@@ -8336,8 +8406,11 @@ a.fd-price:hover { text-decoration: underline; }
       if (bv) { info.unit = bv.best.price; info.unitLabel = `${bv.best.vendor} ${bv.best.kind}`; }
       const c = d ? deckEntry(LIVE_PRICES?.vendors?.cardkingdom, d) : null;
       info.ck = c ? ckCash(c.buy, c.buy_qty, sealed) : null;
-      const cv = d ? getCrackValue(d) : null;
-      info.singlesEach = cv && posNum(cv.tcg) != null ? cv.tcg : null;
+      // An opened deck is worth its singles at the cheaper vendor total
+      // (crackBuyValue): under the coverage rule one vendor may have none.
+      const sb = d ? crackBuyValue(d) : null;
+      info.singlesEach = sb ? sb.value : null;
+      info.singlesVendor = sb ? sb.vendor : "";
       if (item.opened > 0 && info.singlesEach != null) info.singles = info.singlesEach * item.opened;
     } else if (parts.kind === "box") {
       const b = findBox(parts.set, parts.type);
@@ -8484,7 +8557,11 @@ a.fd-price:hover { text-decoration: underline; }
         both.length ? `${bothCost > 0 ? `${sign}${Math.abs(delta / bothCost * 100).toFixed(0)}% · ` : ""}${both.length === infos.length ? "every item" : `${both.length} of ${infos.length} items`}` : "needs a price paid and a value", both.length ? dirn : ""),
     ];
     if (ckItems.length) stats.push(stat("CK cash", $0(ck), "Card Kingdom's live cash offer for sealed copies"));
-    if (opened.length) stats.push(stat("Singles", opened.some(x => x.singles != null) ? $0(singles) : "n/a", "opened decks, TCGPlayer retail"));
+    if (opened.length) {
+      const vendors = [...new Set(opened.filter(x => x.singles != null).map(x => x.singlesVendor))];
+      const game = opened.some(x => x.singles != null && x.deck && x.deck.edition === "game");
+      stats.push(stat("Singles", vendors.length ? $0(singles) : "n/a", `opened decks, ${vendors.length ? vendors.join(" and ") : "TCGPlayer"} retail${game ? ` · Game Edition: ${GAME_EDITION_SHORT}` : ""}`));
+    }
     grid.innerHTML = stats.join("");
 
     renderCollectionTrend();
@@ -8526,8 +8603,9 @@ a.fd-price:hover { text-decoration: underline; }
     if (x.ck) figs.push(`<span>CK cash <strong class="col-money">${$2(x.ck.total)}</strong> <span class="col-quiet">(${x.ck.n} × ${$2(x.ck.each)}${x.ck.n < x.sealed ? `, Card Kingdom takes up to ${x.ck.max}` : ""})</span></span>`);
     if (x.kind === "deck" && item.opened > 0) {
       figs.push(x.singles != null
-        ? `<span>Singles <strong class="col-money">${$2(x.singles)}</strong> <span class="col-quiet">(${item.opened > 1 ? `${item.opened} × ` : ""}${$2(x.singlesEach)}, TCGPlayer retail)</span></span>`
-        : `<span class="col-quiet">no singles value today</span>`);
+        ? `<span>Singles <strong class="col-money">${$2(x.singles)}</strong> <span class="col-quiet">(${item.opened > 1 ? `${item.opened} × ` : ""}${$2(x.singlesEach)}, ${escapeHtml(x.singlesVendor)} retail)</span></span>`
+        : `<span class="col-quiet">no singles value today${x.deck && getCrackValue(x.deck) ? ": neither vendor prices enough of its cards for a total" : ""}</span>`);
+      if (x.singles != null && x.deck && x.deck.edition === "game") figs.push(`<span class="col-quiet">${escapeHtml(GAME_EDITION_NOTE)}</span>`);
     }
     if (x.cost != null && x.worth != null) {
       const d = x.worth - x.cost;
@@ -8824,9 +8902,23 @@ a.fd-price:hover { text-decoration: underline; }
   function sinceLineHtml(x, i) {
     const num = (v, now, good) => `<span class="since-num${now ? " now" : ""}${good ? " good" : ""}">$${v.toFixed(2)}</span>`;
     const d = x.open && x.open.t === "deck" ? deckById(x.open.id) : null;
-    const name = `<button type="button" class="since-open" data-since="${i}">${d ? deckNameHtml(d) : escapeHtml(x.name)}<span class="sr-only">, open its price chart</span></button>`;
+    // A button is laid out as an atomic inline: once its name wraps it takes
+    // the full line, so a colon after it starts the next line (at 320 px,
+    // after an edition badge). The colon goes inside it, hidden from screen
+    // readers, which hear the name and then the sentence; with a badge, the
+    // two share a nowrap span (.since-tail), since a line may break after
+    // the badge (an inline block) too.
+    const ed = d ? editionLabel(d) : null;
+    const nameWith = tail => {
+      const colon = tail ? `<span aria-hidden="true">${tail}</span>` : "";
+      const label = ed
+        ? `<span class="since-name">${escapeHtml(baseName(d))}</span> <span class="since-tail"><span class="ed-badge">${escapeHtml(ed)}</span>${colon}</span>`
+        : `<span class="since-name">${escapeHtml(d ? d.name : x.name)}</span>${colon}`;
+      return `<button type="button" class="since-open" data-since="${i}">${label}<span class="sr-only">, open its price chart</span></button>`;
+    };
+    const name = nameWith("");
     if (x.kind === "target") return `${name} reached your ${num(x.target)} target: ${num(x.now, true, true)}, from ${num(x.then)}`;
-    if (x.kind === "new") return `${name}: prices recorded only since ${escapeHtml(releaseDayText(x.since))}, now ${num(x.now, true)}`;
+    if (x.kind === "new") return `${nameWith(":")} prices recorded only since ${escapeHtml(releaseDayText(x.since))}, now ${num(x.now, true)}`;
     if (x.kind === "low") return `${name} is at a new ${x.days} day low: from ${num(x.then)} to ${num(x.now, true, true)}`;
     const up = x.pct > 0;
     return `${name} is ${up ? "up" : "down"} ${Math.abs(x.pct * 100).toFixed(0)}%: from ${num(x.then)} to ${num(x.now, true, !up)}`;
@@ -8902,8 +8994,12 @@ a.fd-price:hover { text-decoration: underline; }
       : ot.priced.length ? `$${ot.msrp.toFixed(0)} MSRP · ~$${ot.now.toFixed(0)} now, one copy each${unpricedTail}`
       : missingText(ot.noPrice, ot.noMsrp);
 
-    const msrps = PRECONS.map(d => d.msrp).filter(v => v != null).sort((a, b) => a - b);
-    $("statMsrpRange").textContent = msrps.length ? `MSRP runs $${msrps[0].toFixed(2)} to $${msrps[msrps.length - 1].toFixed(2)}` : "";
+    // The median tile and its MSRP range speak for the regular decks only:
+    // a premium edition repeats its regular deck at a premium price, and 8
+    // of them have no MSRP, so mixing them in would shift both figures.
+    const regularDecks = PRECONS.filter(d => !d.edition);
+    const msrps = regularDecks.map(d => d.msrp).filter(v => v != null).sort((a, b) => a - b);
+    $("statMsrpRange").textContent = msrps.length ? `regular decks · MSRP runs $${msrps[0].toFixed(2)} to $${msrps[msrps.length - 1].toFixed(2)}` : "";
     const scored = PRECONS.filter(d => d.powerScore != null && d.powerBracket).length;
     const pc = $("powerCoverage"); if (pc) pc.textContent = `${scored} of ${PRECONS.length} decks scored inline.`;
 
@@ -8917,7 +9013,8 @@ a.fd-price:hover { text-decoration: underline; }
     $("statBestName").textContent = bestDeal ? bestDeal.name : "no live prices";
 
     // No live price anywhere means no median: say nothing rather than "$0".
-    const prices = withPricing.map(d => effectivePrice(d)).sort((a, b) => a - b);
+    // Every regular deck with a price, MSRP or not (the median needs none).
+    const prices = regularDecks.map(d => effectivePrice(d)).filter(v => v != null).sort((a, b) => a - b);
     $("statMedian").textContent = prices.length ? `$${prices[Math.floor(prices.length / 2)].toFixed(0)}` : "n/a";
 
     // Daily price status badge. Its age is the older of the scrape and the
@@ -9093,7 +9190,9 @@ a.fd-price:hover { text-decoration: underline; }
       if (!card) return;
       const viewBtn = card.querySelector(".view-cards");
       if (!viewBtn || !viewBtn.contains(e.target)) {
-        const control = e.target.closest('a, button, input, select, label, summary, textarea, [role="button"], [tabindex]');
+        // A tabindex of -1 is the name that an edition link focused for a
+        // moment (goToEdition); it is no control, so its click opens the list.
+        const control = e.target.closest('a, button, input, select, label, summary, textarea, [role="button"], [tabindex]:not([tabindex="-1"])');
         if (control && card.contains(control)) return;
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const picked = window.getSelection();
