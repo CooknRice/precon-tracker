@@ -256,6 +256,25 @@ def decks_by_id() -> dict:
     return {d["id"]: d for d in load("decks.json")}
 
 
+# Collector's Edition entries (SPEC_ce.md): edition "collector" and the id of
+# the regular deck they are an edition of in regularId. Vendors list one as
+# "<Set> Collector's Edition Commander Deck - <Deck>" or "... - <Deck>
+# (Collector's Edition)", so its listings carry the regular deck's name and
+# this mark, never the entry's own name in one piece.
+COLLECTOR_SUFFIX = " Collector's Edition"
+COLLECTOR_MARK = "collectorsedition"  # norm("Collector's Edition")
+
+
+def is_collector(d) -> bool:
+    return (d or {}).get("edition") == "collector"
+
+
+def regular_name(d: dict, decks: dict) -> str:
+    """The name vendors list a deck under: the regular deck's for an edition."""
+    reg = decks.get(d.get("regularId")) if is_collector(d) else None
+    return reg["name"] if reg else d["name"]
+
+
 def catalog_sets() -> set:
     return {d["set"] for d in load("decks.json")}
 
@@ -293,11 +312,13 @@ def boxed_sets() -> set:
     return wanted & seen
 
 
-def released_count() -> int:
+def released_count(regular_only: bool = False) -> int:
     """Decks out by the day prices.json was written. A preorder has no
-    MTGJSON decklist yet, so no crack value and no index cards."""
+    MTGJSON decklist yet, so no crack value and no index cards. With
+    regular_only, Collector's Editions are left out."""
     run = parse_utc(load("prices.json")["updated_at"]).date()
-    return sum(1 for d in load("decks.json") if date.fromisoformat(d["releaseDate"]) <= run)
+    return sum(1 for d in load("decks.json") if date.fromisoformat(d["releaseDate"]) <= run
+               and not (regular_only and is_collector(d)))
 
 
 def history_day() -> str:
@@ -450,7 +471,10 @@ def test_decks_dates():
     for d in load("decks.json"):
         rel = date.fromisoformat(d["releaseDate"])
         assert date(1993, 8, 5) <= rel <= latest, f"{d['id']}: releaseDate {rel} out of range"
-        assert num(d.get("msrp")) and d["msrp"] > 0, f"{d['id']}: msrp must be positive"
+        # A Collector's Edition has an msrp only where Wizards published one
+        # (none for the Warhammer 40,000 and Modern Horizons 3 editions).
+        if "msrp" in d or not is_collector(d):
+            assert num(d.get("msrp")) and d["msrp"] > 0, f"{d['id']}: msrp must be positive"
 
 
 def test_former_ids():
@@ -478,8 +502,42 @@ def test_commanders():
         assert cmd not in alts, f"{d['id']}: commander {cmd!r} is also in altCommanders"
 
 
+def test_editions():
+    """Collector's Edition entries: edition and regularId come as a pair;
+    regularId names a regular deck (no edition) of the same set, at most one
+    Collector's Edition per deck; the id is the regular id plus
+    -collectors-edition and the name the regular name plus " Collector's
+    Edition"; set, setType, colors and commanders are the regular deck's; a
+    regular deck's name never ends with the suffix."""
+    decks = load("decks.json")
+    by_id = {d["id"]: d for d in decks}
+    seen = {}
+    for d in decks:
+        did = d["id"]
+        assert ("edition" in d) == ("regularId" in d), f"{did}: edition and regularId must be set together"
+        if "edition" not in d:
+            assert not d["name"].endswith(COLLECTOR_SUFFIX), \
+                f"{did}: {d['name']!r} reads as a Collector's Edition but has no edition"
+            continue
+        assert d["edition"] == "collector", f"{did}: unknown edition {d['edition']!r}"
+        reg = by_id.get(d["regularId"])
+        assert reg is not None, f"{did}: regularId {d['regularId']!r} is not a deck in decks.json"
+        assert "edition" not in reg, f"{did}: regularId {reg['id']} is itself an edition"
+        assert reg["set"] == d["set"], f"{did}: regularId {reg['id']} is of set {reg['set']!r}, not {d['set']!r}"
+        assert d["regularId"] not in seen, \
+            f"{did}: {d['regularId']} already has a Collector's Edition, {seen.get(d['regularId'])}"
+        seen[d["regularId"]] = did
+        assert did == f"{reg['id']}-collectors-edition", f"{did}: id should be {reg['id']}-collectors-edition"
+        assert d["name"].endswith(COLLECTOR_SUFFIX), f"{did}: name {d['name']!r} must end with {COLLECTOR_SUFFIX!r}"
+        assert d["name"] == reg["name"] + COLLECTOR_SUFFIX, \
+            f"{did}: name {d['name']!r} should be {reg['name'] + COLLECTOR_SUFFIX!r}"
+        for k in ("setType", "colors", "commander", "partner", "altCommanders"):
+            assert d.get(k) == reg.get(k), f"{did}: {k} {d.get(k)!r} differs from {reg['id']}'s {reg.get(k)!r}"
+        assert d.get("desc") != reg.get("desc"), f"{did}: desc is a copy of {reg['id']}'s"
+
+
 CATALOG_TESTS = (test_decks_schema, test_unique_deck_ids, test_id_slug_format,
-                 test_decks_dates, test_former_ids, test_commanders)
+                 test_decks_dates, test_former_ids, test_commanders, test_editions)
 
 
 # ---------------------------------------------------------------------------
@@ -547,7 +605,9 @@ def test_vendor_listing_is_the_deck():
                 assert on_host(e["url"], host), f"{vendor}/{did} url is not on {host}: {e['url']!r}"
             if not num(e.get("price")) or did not in decks:
                 continue
-            name = norm(decks[did]["name"])
+            # A Collector's Edition listing names the regular deck and says
+            # Collector's Edition (test_no_wrong_product_matches checks the mark).
+            name = norm(regular_name(decks[did], decks))
             text = norm(f"{e.get('snippet') or ''} {e.get('url') or ''}")
             if name in text:
                 continue
@@ -713,6 +773,16 @@ def test_bundles_shape():
         if b.get("set"):
             other = sorted(d for d in ids if d in decks and decks[d]["set"] != b["set"])
             assert not other, f"bundle {bid} of {b['set']!r} lists decks of another set: {other}"
+        # A case of Collector's Editions holds Collector's Edition entries
+        # only, and a regular case none (SPEC_ce.md 3).
+        collector = b.get("edition") == "collector"
+        assert b.get("edition") in (None, "collector"), f"bundle {bid} unknown edition {b.get('edition')!r}"
+        mixed = sorted(d for d in ids if d in decks and is_collector(decks[d]) != collector)
+        assert not mixed, f"bundle {bid} ({'Collector' if collector else 'regular'} edition) lists {mixed}"
+        for text in (b.get("name"), b.get("snippet")):
+            if text:
+                assert (COLLECTOR_MARK in norm(text)) == collector, \
+                    f"bundle {bid} {text!r} does not match its edition {b.get('edition')!r}"
         if b.get("name"):
             assert "commander" in norm(b["name"]), f"bundle {bid} {b['name']!r} is not a Commander deck product"
         if b.get("savings") is not None:
@@ -1793,6 +1863,12 @@ def test_no_wrong_product_matches():
                 assert not (m in text and m not in deck_name), (
                     f"{vendor}/{did} looks like a different product ('{m}'): "
                     f"{e.get('snippet') or e.get('url')}")
+            # A Collector's Edition entry priced off the regular deck's SKU
+            # would read as a 60% discount.
+            if is_collector(decks.get(did)):
+                assert COLLECTOR_MARK in norm(text), (
+                    f"{vendor}/{did} is a Collector's Edition but its listing is not: "
+                    f"{e.get('snippet') or e.get('url')}")
 
 
 # Markup and invisible characters no product, card or set name contains:
@@ -1843,13 +1919,17 @@ def test_vendor_price_sanity():
     TCG/CK ratio per deck ran from 0.52 to 1.78, so each deck gets a wide band
     (0.3 to 3.3). The median across decks ran 0.89 to 0.92, so it gets a tight
     one (0.6 to 1.4): one vendor doubled, tripled or cut to a third moves it far
-    outside while no real market does.
+    outside while no real market does. The median counts regular decks only,
+    the decks it was measured on; Collector's Editions (0.42 to 1.06, median
+    0.79 on 2026-11-14) keep the per deck band.
     """
     tcg, ck = priced("tcgplayer"), priced("cardkingdom")
+    decks = decks_by_id()
     ratios = []
     for did in tcg.keys() & ck.keys():
         t, c = tcg[did], ck[did]
-        ratios.append(t / c)
+        if not is_collector(decks.get(did)):
+            ratios.append(t / c)
         for name, p, other in (("tcgplayer", t, c), ("cardkingdom", c, t)):
             assert p >= other * 0.3, (
                 f"{name}/{did} = ${p:.2f} is under 0.3 times the other vendor "
@@ -1888,7 +1968,10 @@ def test_price_vs_msrp():
     """Every quote stays within 0.2 to 15 times MSRP per deck (observed 0.47 to
     8.9, Warhammer and Baldur's Gate decks sit near the top), and the median per
     vendor stays in a band around the observed 1.7 to 2.1. This is the only
-    check for a deck quoted by a single vendor."""
+    check for a deck quoted by a single vendor. The median counts regular
+    decks only: Collector's Editions sell far closer to their higher MSRP
+    (TCG 0.46 to 1.54, median 0.83; CK 0.62 to 2.00, median 1.13, the 12 with
+    an MSRP on 2026-11-14) and keep the per deck band."""
     decks = decks_by_id()
     for vendor, (lo, hi) in (("tcgplayer", (0.9, 3.5)), ("cardkingdom", (1.0, 4.0))):
         ratios = []
@@ -1897,7 +1980,8 @@ def test_price_vs_msrp():
             if not (num(msrp) and msrp > 0):
                 continue
             r = p / msrp
-            ratios.append(r)
+            if not is_collector(decks.get(did)):
+                ratios.append(r)
             assert 0.2 <= r <= 15, f"{vendor}/{did} ${p:.2f} is {r:.2f} times MSRP ${msrp:.2f}"
         _check_median(f"{vendor}/MSRP", ratios, lo, hi)
 
@@ -1910,20 +1994,66 @@ def test_crack_vs_price():
 
     Card Kingdom singles also cost more than TCG Market: the median CK/TCG
     singles total ran 1.39 to 1.46, so it gets 1.0 to 2.2, which swapped
-    vendor totals (about 0.7) fail."""
+    vendor totals (about 0.7) fail.
+
+    Both medians count regular decks only. The Collector's Editions keep the
+    per deck band (singles 1.01 to 3.44 times the deck on 2026-11-14), but
+    their CK/TCG singles ratio says little: MTGJSON has Card Kingdom prices
+    for only 2% of the Warhammer 40,000 Collector's Edition printings (CK/TCG
+    0.05 to 0.13 there, 0.55 to 1.26 for the other 16)."""
     tcg = priced("tcgplayer")
+    decks = decks_by_id()
     ratios, vendor_ratios = [], []
     for did, c in load("prices.json").get("crack", {}).items():
         if not crack_full(c):
             continue
-        vendor_ratios.append(c["cardkingdom"] / c["tcg"])
+        regular = not is_collector(decks.get(did))
+        if regular:
+            vendor_ratios.append(c["cardkingdom"] / c["tcg"])
         if did not in tcg:
             continue
         r = crack_best(c) / tcg[did]
-        ratios.append(r)
+        if regular:
+            ratios.append(r)
         assert 0.2 <= r <= 10, f"crack {did}: singles ${crack_best(c):.2f} is {r:.2f} times the deck price ${tcg[did]:.2f}"
     _check_median("singles/TCG", ratios, 1.0, 3.5)
     _check_median("singles CK/TCG", vendor_ratios, 1.0, 2.2)
+
+
+# A Collector's Edition against its regular deck, same vendor. On 2026-11-14
+# (all 20) the sealed price ran 1.86 to 4.45 times the regular deck's at
+# TCGplayer and 1.50 to 3.75 at Card Kingdom, and the TCGplayer singles
+# total 2.05 to 5.76 times; the bands keep about 1.5 to 2 times headroom.
+# An edition priced off the regular SKU or the regular decklist reads 1.0.
+COLLECTOR_SEALED_BAND = (1.0, 9.0)    # exclusive at the bottom
+COLLECTOR_SINGLES_BAND = (1.3, 12.0)
+
+
+def test_collector_vs_regular():
+    """A Collector's Edition costs more than its regular deck at the same
+    vendor, sealed and as singles (all foil printings), within the measured
+    bands above, so a match onto the regular product or decklist fails."""
+    decks = decks_by_id()
+    crack = load("prices.json").get("crack", {})
+    for vendor in ("tcgplayer", "cardkingdom"):
+        p = priced(vendor)
+        for did, price in p.items():
+            d = decks.get(did)
+            if not is_collector(d) or d.get("regularId") not in p:
+                continue
+            r = price / p[d["regularId"]]
+            lo, hi = COLLECTOR_SEALED_BAND
+            assert lo < r <= hi, (f"{vendor}/{did} ${price:.2f} is {r:.2f} times its regular deck "
+                                  f"(${p[d['regularId']]:.2f}), outside {lo} to {hi}")
+    for did, c in crack.items():
+        d = decks.get(did)
+        reg = crack.get((d or {}).get("regularId")) if is_collector(d) else None
+        if not reg or not (num(c.get("tcg")) and num(reg.get("tcg")) and reg["tcg"] > 0):
+            continue
+        r = c["tcg"] / reg["tcg"]
+        lo, hi = COLLECTOR_SINGLES_BAND
+        assert lo <= r <= hi, (f"crack {did}: TCG singles ${c['tcg']:.2f} is {r:.2f} times the regular "
+                               f"deck's ${reg['tcg']:.2f}, outside {lo} to {hi}")
 
 
 def test_box_ev_vs_price():
@@ -2197,6 +2327,9 @@ def gate_coverage():
     box floor counts sets that have had boxes (boxed_sets)."""
     prices = load("prices.json")
     n, released = len(load("decks.json")), released_count()
+    # A Collector's Edition adds no card name to the index (same decklist as
+    # its regular deck), so the index floor counts regular decks only.
+    released_regular = released_count(regular_only=True)
     wanted_sets = boxed_sets()
     tcg, ck = len(priced("tcgplayer")), len(priced("cardkingdom"))
     crack = prices.get("crack", {})
@@ -2216,8 +2349,8 @@ def gate_coverage():
          f"{released} released decks", "singles pricing likely broke"),
         (len(boxes), math.floor(MIN_BOX_SET_SHARE * len(wanted_sets)), "box sets",
          f"{len(wanted_sets)} sets that have had boxes", "box pricing likely broke"),
-        (index, MIN_INDEX_CARDS_PER_DECK * released, "cards in index",
-         f"{released} released decks", "reverse index likely broke"),
+        (index, MIN_INDEX_CARDS_PER_DECK * released_regular, "cards in index",
+         f"{released_regular} released regular decks", "reverse index likely broke"),
     )
     for got, floor, what, base, cause in floors:
         assert got >= floor, f"only {got} {what} (floor {floor} for {base}): {cause}"

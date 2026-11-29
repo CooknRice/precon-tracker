@@ -453,6 +453,12 @@
               "null"
             ]
           },
+          "edition": {
+            "enum": [
+              "collector"
+            ],
+            "description": "Set only on a bundle of Collector's Editions (a case or display holding one Collector's Edition of each deck of the set; its deck_ids are those entries). A bundle without it holds the regular decks."
+          },
           "url": {
             "type": [
               "string",

@@ -5,7 +5,13 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "name", "set", "setType", "releaseDate", "colors", "msrp"],
+    "required": ["id", "name", "set", "setType", "releaseDate", "colors"],
+    "dependentRequired": {
+      "edition": ["regularId"],
+      "regularId": ["edition"]
+    },
+    "if": { "not": { "required": ["edition"] } },
+    "then": { "required": ["msrp"] },
     "additionalProperties": false,
     "properties": {
       "id": {
@@ -14,6 +20,15 @@
         "description": "URL-safe slug. Lowercase letters, digits, hyphens only."
       },
       "name": { "type": "string", "minLength": 1 },
+      "edition": {
+        "enum": ["collector"],
+        "description": "Set only on a premium edition of a regular deck: collector is its Collector's Edition. Set together with regularId."
+      },
+      "regularId": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Id of the regular deck of the same set this entry is an edition of. Set together with edition."
+      },
       "set": { "type": "string", "minLength": 1 },
       "setType": { "enum": ["standard", "ub", "commander"] },
       "releaseDate": {
@@ -50,7 +65,7 @@
         "type": "number",
         "exclusiveMinimum": 0,
         "maximum": 500,
-        "description": "US MSRP in dollars. Drives the discount math, so never 0."
+        "description": "US MSRP in dollars, from Wizards. Drives the discount math, so never 0. Required for a regular deck; a Collector's Edition leaves it out when Wizards published none."
       },
       "power": { "type": "number", "minimum": 0, "maximum": 10 },
       "powerScore": { "type": "number", "minimum": 0, "maximum": 10 },

@@ -19,6 +19,27 @@
     "msrp": 74.99
   },
   {
+    "id": "federation-fleet-collectors-edition",
+    "scryCheckSlug": "federation-fleet",
+    "name": "Federation Fleet Collector's Edition",
+    "edition": "collector",
+    "regularId": "federation-fleet",
+    "set": "Star Trek",
+    "setType": "standard",
+    "releaseDate": "2026-11-13",
+    "colors": [
+      "W",
+      "U",
+      "R"
+    ],
+    "commander": "Jean-Luc Picard, Luminary",
+    "altCommanders": [
+      "Captain Janeway, Endgame"
+    ],
+    "desc": "Same decklist as the regular deck, but every card is surge foil, including the borderless face commander, and the 10 double sided tokens are surge foil on one side.",
+    "msrp": 159.99
+  },
+  {
     "id": "landing-party",
     "scryCheckSlug": "landing-party",
     "name": "Landing Party",
@@ -36,6 +57,27 @@
     ],
     "desc": "Bant lands and landfall: whenever Commander Spock enters or attacks he reveals your top card and casts it for free if its mana value is no more than the number of differently named lands you control. Captain Kirk leads a Spacecraft alternate that keeps the Starship Enterprise on hand.",
     "msrp": 74.99
+  },
+  {
+    "id": "landing-party-collectors-edition",
+    "scryCheckSlug": "landing-party",
+    "name": "Landing Party Collector's Edition",
+    "edition": "collector",
+    "regularId": "landing-party",
+    "set": "Star Trek",
+    "setType": "standard",
+    "releaseDate": "2026-11-13",
+    "colors": [
+      "W",
+      "U",
+      "G"
+    ],
+    "commander": "Commander Spock",
+    "altCommanders": [
+      "Captain Kirk, Boldly Going"
+    ],
+    "desc": "Same decklist as the regular deck, but every card is surge foil, including the borderless face commander, and the 10 double sided tokens are surge foil on one side.",
+    "msrp": 159.99
   },
   {
     "id": "klingon-fury",
@@ -57,6 +99,27 @@
     "msrp": 74.99
   },
   {
+    "id": "klingon-fury-collectors-edition",
+    "scryCheckSlug": "klingon-fury",
+    "name": "Klingon Fury Collector's Edition",
+    "edition": "collector",
+    "regularId": "klingon-fury",
+    "set": "Star Trek",
+    "setType": "standard",
+    "releaseDate": "2026-11-13",
+    "colors": [
+      "W",
+      "B",
+      "R"
+    ],
+    "commander": "Worf, Defiant Commander",
+    "altCommanders": [
+      "Kor, Cause of Vengeance"
+    ],
+    "desc": "Same decklist as the regular deck, but every card is surge foil, including the borderless face commander, and the 10 double sided tokens are surge foil on one side.",
+    "msrp": 159.99
+  },
+  {
     "id": "we-are-the-borg",
     "scryCheckSlug": "we-are-the-borg",
     "name": "We Are the Borg",
@@ -74,6 +137,27 @@
     ],
     "desc": "Esper artifact creatures and Borg tokens: The Borg Queen gives artifact creatures +2/+2, and whenever she enters or attacks she assimilates the first creature card off an opponent's library onto your side. Locutus of Borg leads a lifelink alternate whose artifact creatures make 1/1 Borg tokens on combat damage.",
     "msrp": 74.99
+  },
+  {
+    "id": "we-are-the-borg-collectors-edition",
+    "scryCheckSlug": "we-are-the-borg",
+    "name": "We Are the Borg Collector's Edition",
+    "edition": "collector",
+    "regularId": "we-are-the-borg",
+    "set": "Star Trek",
+    "setType": "standard",
+    "releaseDate": "2026-11-13",
+    "colors": [
+      "W",
+      "U",
+      "B"
+    ],
+    "commander": "The Borg Queen",
+    "altCommanders": [
+      "Locutus of Borg"
+    ],
+    "desc": "Same decklist as the regular deck, but every card is surge foil, including the borderless face commander, and the 10 double sided tokens are surge foil on one side.",
+    "msrp": 159.99
   },
   {
     "id": "multiverse-reforged",
@@ -197,6 +281,27 @@
     "powerBracket": "B2"
   },
   {
+    "id": "avengers-assemble-collectors-edition",
+    "scryCheckSlug": "avengers-assemble",
+    "name": "Avengers Assemble Collector's Edition",
+    "edition": "collector",
+    "regularId": "avengers-assemble",
+    "set": "Marvel Super Heroes",
+    "setType": "ub",
+    "releaseDate": "2026-06-26",
+    "colors": [
+      "W",
+      "U",
+      "R"
+    ],
+    "commander": "Captain America, Team Leader",
+    "desc": "Same cards as the regular deck, but every card is surge foil, including the borderless face commander and full art basic lands, and the 10 tokens are surge foil on one side.",
+    "msrp": 159.99,
+    "power": 3.0,
+    "powerScore": 4.6,
+    "powerBracket": "B2"
+  },
+  {
     "id": "wakanda-forever",
     "scryCheckSlug": "wakanda-forever",
     "name": "Wakanda Forever",
@@ -210,6 +315,26 @@
     "commander": "T'Challa, the Black Panther",
     "desc": "Selesnya Wakandan forces grind value through creatures and support abilities, building a resilient board on the path to victory.",
     "msrp": 74.99,
+    "power": 3.0,
+    "powerScore": 3.8,
+    "powerBracket": "B2"
+  },
+  {
+    "id": "wakanda-forever-collectors-edition",
+    "scryCheckSlug": "wakanda-forever",
+    "name": "Wakanda Forever Collector's Edition",
+    "edition": "collector",
+    "regularId": "wakanda-forever",
+    "set": "Marvel Super Heroes",
+    "setType": "ub",
+    "releaseDate": "2026-06-26",
+    "colors": [
+      "W",
+      "G"
+    ],
+    "commander": "T'Challa, the Black Panther",
+    "desc": "Same cards as the regular deck, but every card is surge foil, including the borderless face commander and full art basic lands, and the 10 tokens are surge foil on one side.",
+    "msrp": 159.99,
     "power": 3.0,
     "powerScore": 3.8,
     "powerBracket": "B2"
@@ -240,6 +365,33 @@
     "powerBracket": "B2"
   },
   {
+    "id": "the-fantastic-four-collectors-edition",
+    "scryCheckSlug": "the-fantastic-four",
+    "name": "The Fantastic Four Collector's Edition",
+    "edition": "collector",
+    "regularId": "the-fantastic-four",
+    "set": "Marvel Super Heroes",
+    "setType": "ub",
+    "releaseDate": "2026-06-26",
+    "colors": [
+      "W",
+      "U",
+      "R",
+      "G"
+    ],
+    "commander": "Mister Fantastic",
+    "altCommanders": [
+      "Invisible Woman",
+      "Human Torch",
+      "The Thing"
+    ],
+    "desc": "Same cards as the regular deck, but every card is surge foil, including the four borderless face commanders and full art basic lands, and the 10 tokens are surge foil on one side.",
+    "msrp": 159.99,
+    "power": 3.0,
+    "powerScore": 4.8,
+    "powerBracket": "B2"
+  },
+  {
     "id": "doom-prevails",
     "scryCheckSlug": "doom-prevails",
     "name": "Doom Prevails",
@@ -254,6 +406,27 @@
     "commander": "Doctor Doom, King of Latveria",
     "desc": "Grixis villains scheme with connive to grow units and drain opponents. Loki offers an alternate build for deceptive tactics that copy the best villain.",
     "msrp": 74.99,
+    "power": 3.0,
+    "powerScore": 4.7,
+    "powerBracket": "B2"
+  },
+  {
+    "id": "doom-prevails-collectors-edition",
+    "scryCheckSlug": "doom-prevails",
+    "name": "Doom Prevails Collector's Edition",
+    "edition": "collector",
+    "regularId": "doom-prevails",
+    "set": "Marvel Super Heroes",
+    "setType": "ub",
+    "releaseDate": "2026-06-26",
+    "colors": [
+      "U",
+      "B",
+      "R"
+    ],
+    "commander": "Doctor Doom, King of Latveria",
+    "desc": "Same cards as the regular deck, but every card is surge foil, including the borderless face commander and full art basic lands, and the 10 tokens are surge foil on one side.",
+    "msrp": 159.99,
     "power": 3.0,
     "powerScore": 4.7,
     "powerBracket": "B2"
@@ -504,6 +677,30 @@
     "powerBracket": "B3"
   },
   {
+    "id": "revival-trance-collectors-edition",
+    "scryCheckSlug": "revival-trance",
+    "name": "Revival Trance Collector's Edition",
+    "edition": "collector",
+    "regularId": "revival-trance",
+    "set": "Commander: Final Fantasy",
+    "setType": "ub",
+    "releaseDate": "2025-06-13",
+    "colors": [
+      "W",
+      "B",
+      "R"
+    ],
+    "commander": "Terra, Herald of Hope",
+    "altCommanders": [
+      "Celes, Rune Knight"
+    ],
+    "desc": "Same 100 cards as the regular deck, but all 100 are surge foil, where the regular deck has only its face and featured commanders in traditional foil; the double sided tokens are surge foil too.",
+    "msrp": 149.99,
+    "power": 2.0,
+    "powerScore": 5.2,
+    "powerBracket": "B3"
+  },
+  {
     "id": "limit-break",
     "scryCheckSlug": "limit-break",
     "name": "Limit Break",
@@ -521,6 +718,30 @@
     ],
     "desc": "Equipment focused Naya voltron: Cloud draws a card for each equipped attacker and makes two Treasures when he attacks with 7 or more power. Tutors for weapons, buffs attackers. FF7 flavor tightly integrated.",
     "msrp": 69.99,
+    "power": 2.5,
+    "powerScore": 5.8,
+    "powerBracket": "B3"
+  },
+  {
+    "id": "limit-break-collectors-edition",
+    "scryCheckSlug": "limit-break",
+    "name": "Limit Break Collector's Edition",
+    "edition": "collector",
+    "regularId": "limit-break",
+    "set": "Commander: Final Fantasy",
+    "setType": "ub",
+    "releaseDate": "2025-06-13",
+    "colors": [
+      "W",
+      "R",
+      "G"
+    ],
+    "commander": "Cloud, Ex-SOLDIER",
+    "altCommanders": [
+      "Tifa, Martial Artist"
+    ],
+    "desc": "Same 100 cards as the regular deck, but all 100 are surge foil, where the regular deck has only its face and featured commanders in traditional foil; the double sided tokens are surge foil too.",
+    "msrp": 149.99,
     "power": 2.5,
     "powerScore": 5.8,
     "powerBracket": "B3"
@@ -548,6 +769,30 @@
     "powerBracket": "B3"
   },
   {
+    "id": "counter-blitz-collectors-edition",
+    "scryCheckSlug": "counter-blitz",
+    "name": "Counter Blitz Collector's Edition",
+    "edition": "collector",
+    "regularId": "counter-blitz",
+    "set": "Commander: Final Fantasy",
+    "setType": "ub",
+    "releaseDate": "2025-06-13",
+    "colors": [
+      "W",
+      "U",
+      "G"
+    ],
+    "commander": "Tidus, Yuna's Guardian",
+    "altCommanders": [
+      "Yuna, Grand Summoner"
+    ],
+    "desc": "Same 100 cards as the regular deck, but all 100 are surge foil, where the regular deck has only its face and featured commanders in traditional foil; the double sided tokens are surge foil too.",
+    "msrp": 149.99,
+    "power": 2.5,
+    "powerScore": 6.4,
+    "powerBracket": "B3"
+  },
+  {
     "id": "scions-and-spellcraft",
     "scryCheckSlug": "scions-spellcraft",
     "name": "Scions & Spellcraft",
@@ -565,6 +810,30 @@
     ],
     "desc": "Esper spellslinger control. Y'shtola drains life on big noncreature spells, drawing you four cards per rotation through the right setup. FF14 flavor.",
     "msrp": 69.99,
+    "power": 2.5,
+    "powerScore": 5.8,
+    "powerBracket": "B3"
+  },
+  {
+    "id": "scions-and-spellcraft-collectors-edition",
+    "scryCheckSlug": "scions-spellcraft",
+    "name": "Scions & Spellcraft Collector's Edition",
+    "edition": "collector",
+    "regularId": "scions-and-spellcraft",
+    "set": "Commander: Final Fantasy",
+    "setType": "ub",
+    "releaseDate": "2025-06-13",
+    "colors": [
+      "W",
+      "U",
+      "B"
+    ],
+    "commander": "Y'shtola, Night's Blessed",
+    "altCommanders": [
+      "G'raha Tia, Scion Reborn"
+    ],
+    "desc": "Same 100 cards as the regular deck, but all 100 are surge foil, where the regular deck has only its face and featured commanders in traditional foil; the double sided tokens are surge foil too.",
+    "msrp": 149.99,
     "power": 2.5,
     "powerScore": 5.8,
     "powerBracket": "B3"
@@ -917,6 +1186,29 @@
     "powerBracket": "B3"
   },
   {
+    "id": "creative-energy-collectors-edition",
+    "scryCheckSlug": "creative-energy",
+    "name": "Creative Energy Collector's Edition",
+    "edition": "collector",
+    "regularId": "creative-energy",
+    "set": "Modern Horizons 3",
+    "setType": "commander",
+    "releaseDate": "2024-06-14",
+    "colors": [
+      "W",
+      "U",
+      "R"
+    ],
+    "commander": "Satya, Aetherflux Genius",
+    "altCommanders": [
+      "Cayth, Famed Mechanist"
+    ],
+    "desc": "Same 100 cards as the regular deck, all in ripple foil, a foil made only for these decks; the face and featured commanders get borderless profile art, the 13 new cards get extended art, and the display commander and the front of each token are ripple foil too.",
+    "power": 2.5,
+    "powerScore": 5.6,
+    "powerBracket": "B3"
+  },
+  {
     "id": "eldrazi-incursion",
     "scryCheckSlug": "eldrazi-incursion",
     "name": "Eldrazi Incursion",
@@ -936,6 +1228,31 @@
     ],
     "desc": "Five color colorless Eldrazi. Ulalek uses colorless hybrid mana and copies Eldrazi spells and triggered abilities. Ramp into apocalypse.",
     "msrp": 59.99,
+    "power": 3.0,
+    "powerScore": 6.3,
+    "powerBracket": "B3"
+  },
+  {
+    "id": "eldrazi-incursion-collectors-edition",
+    "scryCheckSlug": "eldrazi-incursion",
+    "name": "Eldrazi Incursion Collector's Edition",
+    "edition": "collector",
+    "regularId": "eldrazi-incursion",
+    "set": "Modern Horizons 3",
+    "setType": "commander",
+    "releaseDate": "2024-06-14",
+    "colors": [
+      "W",
+      "U",
+      "B",
+      "R",
+      "G"
+    ],
+    "commander": "Ulalek, Fused Atrocity",
+    "altCommanders": [
+      "Azlask, the Swelling Scourge"
+    ],
+    "desc": "Same 100 cards as the regular deck, all in ripple foil, a foil made only for these decks; the face and featured commanders get borderless profile art, and the display commander and the front of each token are ripple foil too. Unlike the other three, its 13 new cards keep the default frame.",
     "power": 3.0,
     "powerScore": 6.3,
     "powerBracket": "B3"
@@ -963,6 +1280,29 @@
     "powerBracket": "B3"
   },
   {
+    "id": "graveyard-overdrive-collectors-edition",
+    "scryCheckSlug": "graveyard-overdrive",
+    "name": "Graveyard Overdrive Collector's Edition",
+    "edition": "collector",
+    "regularId": "graveyard-overdrive",
+    "set": "Modern Horizons 3",
+    "setType": "commander",
+    "releaseDate": "2024-06-14",
+    "colors": [
+      "B",
+      "R",
+      "G"
+    ],
+    "commander": "Disa the Restless",
+    "altCommanders": [
+      "Coram, the Undertaker"
+    ],
+    "desc": "Same 100 cards as the regular deck, all in ripple foil, a foil made only for these decks; the face and featured commanders get borderless profile art, the 13 new cards get extended art, and the display commander and the front of each token are ripple foil too.",
+    "power": 2.5,
+    "powerScore": 5.2,
+    "powerBracket": "B3"
+  },
+  {
     "id": "tricky-terrain",
     "scryCheckSlug": "tricky-terrain",
     "name": "Tricky Terrain",
@@ -979,6 +1319,28 @@
     ],
     "desc": "Simic lands matter with 'everything counters.' Omo puts a counter that gives a land all land types. Urzatron and gates synergy.",
     "msrp": 59.99,
+    "power": 2.0,
+    "powerScore": 5.7,
+    "powerBracket": "B3"
+  },
+  {
+    "id": "tricky-terrain-collectors-edition",
+    "scryCheckSlug": "tricky-terrain",
+    "name": "Tricky Terrain Collector's Edition",
+    "edition": "collector",
+    "regularId": "tricky-terrain",
+    "set": "Modern Horizons 3",
+    "setType": "commander",
+    "releaseDate": "2024-06-14",
+    "colors": [
+      "U",
+      "G"
+    ],
+    "commander": "Omo, Queen of Vesuva",
+    "altCommanders": [
+      "Jyoti, Moag Ancient"
+    ],
+    "desc": "Same 100 cards as the regular deck, all in ripple foil, a foil made only for these decks; the face and featured commanders get borderless profile art, the 13 new cards get extended art, and the display commander and the front of each token are ripple foil too.",
     "power": 2.0,
     "powerScore": 5.7,
     "powerBracket": "B3"
@@ -1936,6 +2298,29 @@
     "powerBracket": "B2"
   },
   {
+    "id": "forces-of-the-imperium-collectors-edition",
+    "scryCheckSlug": "forces-of-the-imperium",
+    "name": "Forces of the Imperium Collector's Edition",
+    "edition": "collector",
+    "regularId": "forces-of-the-imperium",
+    "set": "Warhammer 40,000 Commander",
+    "setType": "commander",
+    "releaseDate": "2022-10-07",
+    "colors": [
+      "W",
+      "U",
+      "B"
+    ],
+    "commander": "Inquisitor Greyfax",
+    "altCommanders": [
+      "Marneus Calgar"
+    ],
+    "desc": "Same 100 card list as the regular deck, but every card is surge foil, where the regular deck has only its 2 legendary cards in traditional foil; the display commander and the 10 double sided tokens are surge foil too, and this edition was printed in English only.",
+    "power": 2.5,
+    "powerScore": 4.6,
+    "powerBracket": "B2"
+  },
+  {
     "id": "necron-dynasties",
     "scryCheckSlug": "necron-dynasties",
     "name": "Necron Dynasties",
@@ -1951,6 +2336,27 @@
     ],
     "desc": "Mono black Necron artifact horde. Reanimate, sacrifice, flood the board with undying robot aliens.",
     "msrp": 49.99,
+    "power": 2.5,
+    "powerScore": 4.5,
+    "powerBracket": "B2"
+  },
+  {
+    "id": "necron-dynasties-collectors-edition",
+    "scryCheckSlug": "necron-dynasties",
+    "name": "Necron Dynasties Collector's Edition",
+    "edition": "collector",
+    "regularId": "necron-dynasties",
+    "set": "Warhammer 40,000 Commander",
+    "setType": "commander",
+    "releaseDate": "2022-10-07",
+    "colors": [
+      "B"
+    ],
+    "commander": "Szarekh, the Silent King",
+    "altCommanders": [
+      "Imotekh the Stormlord"
+    ],
+    "desc": "Same 100 card list as the regular deck, but every card is surge foil, where the regular deck has only its 2 legendary cards in traditional foil; the display commander and the 10 double sided tokens are surge foil too, and this edition was printed in English only.",
     "power": 2.5,
     "powerScore": 4.5,
     "powerBracket": "B2"
@@ -1978,6 +2384,29 @@
     "powerBracket": "B2"
   },
   {
+    "id": "tyranid-swarm-collectors-edition",
+    "scryCheckSlug": "tyranid-swarm",
+    "name": "Tyranid Swarm Collector's Edition",
+    "edition": "collector",
+    "regularId": "tyranid-swarm",
+    "set": "Warhammer 40,000 Commander",
+    "setType": "commander",
+    "releaseDate": "2022-10-07",
+    "colors": [
+      "U",
+      "R",
+      "G"
+    ],
+    "commander": "The Swarmlord",
+    "altCommanders": [
+      "Magus Lucea Kane"
+    ],
+    "desc": "Same 100 card list as the regular deck, but every card is surge foil, where the regular deck has only its 2 legendary cards in traditional foil; the display commander and the 10 double sided tokens are surge foil too, and this edition was printed in English only.",
+    "power": 2.5,
+    "powerScore": 4.9,
+    "powerBracket": "B2"
+  },
+  {
     "id": "the-ruinous-powers",
     "scryCheckSlug": "the-ruinous-powers",
     "name": "The Ruinous Powers",
@@ -1995,6 +2424,29 @@
     ],
     "desc": "Grixis cascade: once opponents have lost life this turn, Abaddon gives the spells you cast from hand cascade up to that amount, so early damage turns into free spells.",
     "msrp": 49.99,
+    "power": 3.0,
+    "powerScore": 5.1,
+    "powerBracket": "B3"
+  },
+  {
+    "id": "the-ruinous-powers-collectors-edition",
+    "scryCheckSlug": "the-ruinous-powers",
+    "name": "The Ruinous Powers Collector's Edition",
+    "edition": "collector",
+    "regularId": "the-ruinous-powers",
+    "set": "Warhammer 40,000 Commander",
+    "setType": "commander",
+    "releaseDate": "2022-10-07",
+    "colors": [
+      "U",
+      "B",
+      "R"
+    ],
+    "commander": "Abaddon the Despoiler",
+    "altCommanders": [
+      "Be'lakor, the Dark Master"
+    ],
+    "desc": "Same 100 card list as the regular deck, but every card is surge foil, where the regular deck has only its 2 legendary cards in traditional foil; the display commander and the 10 double sided tokens are surge foil too, and this edition was printed in English only.",
     "power": 3.0,
     "powerScore": 5.1,
     "powerBracket": "B3"

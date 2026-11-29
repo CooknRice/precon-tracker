@@ -410,18 +410,58 @@ def is_same_product_kind(deck_name: str, product_name: str) -> bool:
     return not any(m in p and m not in d for m in PRODUCT_KIND_MARKERS)
 
 
+# Premium editions in decks.json (SPEC_ce.md): an entry with edition
+# "collector" is the Collector's Edition of the regular deck its regularId
+# names, and its name is that deck's name plus COLLECTOR_SUFFIX. Vendors and
+# MTGJSON spell it in other places of the name ("Star Trek Collector's
+# Edition Commander Deck - Klingon Fury", "... - Klingon Fury (Collector's
+# Edition)"), so matching takes the regular deck's name and requires
+# COLLECTOR_MARK in the listing, while a regular deck keeps rejecting it.
+COLLECTOR = "collector"
+COLLECTOR_SUFFIX = " Collector's Edition"
+COLLECTOR_MARK = "collectorsedition"  # norm("Collector's Edition")
+
+
+def deck_edition(deck: dict | None) -> str | None:
+    """'collector' for a Collector's Edition entry of decks.json, else None."""
+    return COLLECTOR if (deck or {}).get("edition") == COLLECTOR else None
+
+
+def regular_deck_name(deck: dict, deck_by_id: dict | None = None) -> str:
+    """The name vendors list a deck under: for a Collector's Edition the name
+    of its regular deck (regularId), else the deck's own name."""
+    if deck_edition(deck) is None:
+        return deck["name"]
+    reg = (deck_by_id or {}).get(deck.get("regularId"))
+    if reg and reg.get("name"):
+        return reg["name"]
+    name = deck["name"]
+    return name[:-len(COLLECTOR_SUFFIX)] if name.endswith(COLLECTOR_SUFFIX) else name
+
+
+def is_collector_listing(name: str) -> bool:
+    """Does a listing or decklist name say Collector's Edition?"""
+    return COLLECTOR_MARK in norm(name)
+
+
 def pick_product_for_deck(
-    products: list, deck_name: str, prices: dict | None = None
+    products: list, deck_name: str, prices: dict | None = None,
+    edition: str | None = None,
 ) -> dict | None:
     """Find the product that's most likely a precon deck, not a single card.
 
     When `prices` is supplied, products with a real listed price beat
     products with no price — and full "Commander Deck" SKUs beat the
     smaller "Commander Kit" SKUs that often have no market price.
+    With edition "collector", `deck_name` is the regular deck's name and
+    only a product whose name says Collector's Edition can match; every
+    other premium marker still rules a product out.
     """
     deck_norm = norm(deck_name)
     if not deck_norm:
         return None
+    collector = edition == COLLECTOR
+    kind_name = deck_name + COLLECTOR_SUFFIX if collector else deck_name
 
     candidates = []
     for p in products:
@@ -429,11 +469,14 @@ def pick_product_for_deck(
         pnorm = norm(pname)
         if deck_norm not in pnorm:
             continue
+        if collector and COLLECTOR_MARK not in pnorm:
+            continue
         # A Collector's Edition, Game Edition, Minimal Packaging or Deluxe Kit
         # SKU is a different product at a different price. Never let one stand
         # in for the regular deck, even on a day the regular SKU has no price
         # row: an unpriced regular deck must read 'no price', not 3x the price.
-        if not is_same_product_kind(deck_name, pname):
+        # A Collector's Edition entry likewise never takes the regular SKU.
+        if not is_same_product_kind(kind_name, pname):
             continue
 
         is_exact = (deck_norm == pnorm)
@@ -526,11 +569,16 @@ def bundle_is_same_release(bundle_name: str, set_name: str, group_name: str = ""
 def find_bundle_in_products(products: list, set_name: str, prices: dict | None = None,
                             deck_count: int | None = None, member_total: float | None = None,
                             contents: dict | None = None, group_name: str = "",
-                            deck_names: list | None = None) -> tuple | None:
+                            deck_names: list | None = None,
+                            edition: str | None = None) -> tuple | None:
     """Pick the product that holds exactly one of each deck in the set.
 
     Candidates are multi deck SKUs (Set of N, Case, Display, Bundle) from the
-    same release, never a premium edition. A candidate is attached only when
+    same release, never a premium edition. With edition "collector" it is the
+    other way round for Collector's Edition: only a product whose name says
+    Collector's Edition, and whose MTGJSON contents (when known) are all
+    Collector's Edition decks, can match; `deck_names` are then the names of
+    the Collector's Edition entries. A candidate is attached only when
     its deck count equals `deck_count`, checked in this order:
       1. MTGJSON sealed contents (`contents`: TCGplayer id -> {deck: count}),
          which must list each deck exactly once and name most of our decks;
@@ -548,6 +596,9 @@ def find_bundle_in_products(products: list, set_name: str, prices: dict | None =
                         "display commander", "thick stock")
     PREMIUM_KEYWORDS = ("collector", "game edition", "minimal packaging", "deluxe", "gift",
                         "starter kit")
+    collector = edition == COLLECTOR
+    if collector:
+        PREMIUM_KEYWORDS = tuple(k for k in PREMIUM_KEYWORDS if k != "collector")
     prices = prices or {}
     contents = contents or {}
 
@@ -557,6 +608,8 @@ def find_bundle_in_products(products: list, set_name: str, prices: dict | None =
         nl = name.lower()
         pid = p.get("productId")
         if any(x in nl for x in EXCLUDE_KEYWORDS) or any(x in nl for x in PREMIUM_KEYWORDS):
+            continue
+        if collector and not is_collector_listing(name):
             continue
         # Must look like a multi deck bundle, not a single deck.
         if not (pid in contents or any(k in nl for k in BUNDLE_KEYWORDS)):
@@ -573,6 +626,8 @@ def find_bundle_in_products(products: list, set_name: str, prices: dict | None =
         if held is not None:
             source = "mtgjson"
             ok = deck_count is not None and sum(held.values()) == deck_count and max(held.values()) == 1
+            if ok and collector:
+                ok = all(is_collector_listing(h) for h in held)
             # The decks inside must be ours: at least half of our deck names
             # must appear (tolerates a misspelt catalog name, rejects the
             # Assassin's Creed Starter Kit, whose two decks are not ours).
@@ -819,10 +874,12 @@ def fetch_all_tcgcsv(decks: list, shared: dict | None = None) -> tuple[dict, dic
             release_by_set[d.get("set", "")] = rd
 
     results: dict[str, dict] = {}
+    deck_by_id = {d["id"]: d for d in decks}
     for i, deck in enumerate(decks, 1):
         deck_id = deck["id"]
         deck_name = deck["name"]
         deck_set = deck.get("set", "")
+        edition = deck_edition(deck)
 
         fallback_url = tcg_search_url(deck_name)
         base = {
@@ -848,7 +905,8 @@ def fetch_all_tcgcsv(decks: list, shared: dict | None = None) -> tuple[dict, dic
             print(f"[{i:3}/{len(decks)}] {deck_name:<36} TCG ------  (group fetch error)", flush=True)
             continue
 
-        product = pick_product_for_deck(gc["products"], deck_name, gc["prices"])
+        product = pick_product_for_deck(gc["products"], regular_deck_name(deck, deck_by_id),
+                                        gc["prices"], edition)
         if not product:
             base["status"] = "tcgcsv-no-product-match"
             base["snippet"] = f"group={gc['name']}"
@@ -911,10 +969,14 @@ def fetch_all_tcgcsv(decks: list, shared: dict | None = None) -> tuple[dict, dic
     # ----------------------------------------------------------------
     print("\n=== Phase 1b: TCGPlayer set bundles ===", flush=True)
     bundles: dict[str, dict] = {}
-    deck_ids_by_set: dict[str, list] = {}
-    deck_by_id = {d["id"]: d for d in decks}
-    for d in decks:
-        deck_ids_by_set.setdefault(d.get("set", ""), []).append(d["id"])
+    # One bundle per set and edition: the regular decks of a set, then (after
+    # every regular bundle) its Collector's Editions, so a case of
+    # Collector's Editions is never compared with the regular decks.
+    deck_ids_by_set: dict[tuple, list] = {}
+    for edition in (None, COLLECTOR):
+        for d in decks:
+            if deck_edition(d) == edition:
+                deck_ids_by_set.setdefault((d.get("set", ""), edition), []).append(d["id"])
 
     # MTGJSON's sealed product contents say exactly how many of which deck a
     # bundle SKU holds. Optional: without it the name and price checks apply.
@@ -927,7 +989,7 @@ def fetch_all_tcgcsv(decks: list, shared: dict | None = None) -> tuple[dict, dic
     except Exception as e:
         print(f"  bundle contents unavailable (not fatal): {e}", flush=True)
 
-    for set_name, deck_ids in deck_ids_by_set.items():
+    for (set_name, edition), deck_ids in deck_ids_by_set.items():
         if len(deck_ids) < 2:
             continue  # bundles only make sense for sets with multiple precons
         group = pick_group_for_set(groups, set_name, release_by_set.get(set_name))
@@ -940,9 +1002,11 @@ def fetch_all_tcgcsv(decks: list, shared: dict | None = None) -> tuple[dict, dic
         member_total = sum(member_prices) if all(p is not None for p in member_prices) else None
         picked = find_bundle_in_products(
             gc["products"], set_name, gc["prices"], len(deck_ids), member_total,
-            contents, gc.get("name") or "", [deck_by_id[did]["name"] for did in deck_ids])
+            contents, gc.get("name") or "", [deck_by_id[did]["name"] for did in deck_ids],
+            edition)
+        label = f"{set_name}, Collector's Edition" if edition else set_name
         if not picked:
-            print(f"  [{set_name}] no bundle holding one of each of our {len(deck_ids)} decks", flush=True)
+            print(f"  [{label}] no bundle holding one of each of our {len(deck_ids)} decks", flush=True)
             continue
         bundle_product, contents_source = picked
         bpid = bundle_product["productId"]
@@ -952,10 +1016,12 @@ def fetch_all_tcgcsv(decks: list, shared: dict | None = None) -> tuple[dict, dic
         mid = prow.get("midPrice")
         eff = market if market is not None else (low if low is not None else mid)
         src = "Market" if market is not None else ("Low" if low is not None else "Mid")
-        bundle_id = re.sub(r"[^a-z0-9]+", "-", set_name.lower()).strip("-") + "-bundle"
+        bundle_id = re.sub(r"[^a-z0-9]+", "-", set_name.lower()).strip("-") \
+            + ("-collectors-edition" if edition else "") + "-bundle"
         bundles[bundle_id] = {
             "name": bundle_product.get("name"),
             "set": set_name,
+            **({"edition": edition} if edition else {}),
             "deck_ids": deck_ids,
             "deck_count": len(deck_ids),
             # As for decks and boxes: price is TCGplayer Market (or the
@@ -970,7 +1036,7 @@ def fetch_all_tcgcsv(decks: list, shared: dict | None = None) -> tuple[dict, dic
             "url": tcg_product_url(bpid, bundle_product.get("name", "")),
             "snippet": bundle_product.get("name"),
         }
-        print(f"  [{set_name}] {bundle_product.get('name')} → ${eff:.2f} ({contents_source})", flush=True)
+        print(f"  [{label}] {bundle_product.get('name')} → ${eff:.2f} ({contents_source})", flush=True)
 
     print(f"\nFound {len(bundles)} set bundle{'s' if len(bundles) != 1 else ''}", flush=True)
     return results, bundles
@@ -993,7 +1059,9 @@ TCG_SELL_RATE = 0.70
 # Manual deck_id -> MTGJSON fileName overrides for decks whose names don't
 # match by normalization. MTGJSON lists the Final Fantasy commander decks
 # only under variant names like "Limit Break (FINAL FANTASY VII)" plus a
-# separate "...Collector's Edition" SKU; we pin the non-collector file.
+# separate "Limit Break Collector's Edition (FINAL FANTASY VII)" file; each
+# regular deck is pinned to its regular file and each Collector's Edition
+# entry to its Collector's Edition file (all foil, other printings).
 # (Verified: each resolves to a real decklist that prices ~100/100 cards.)
 # Every other deck in decks.json matches its MTGJSON decklist by name with
 # the same release date (checked 2026-10-08). A deck that matches nothing is
@@ -1006,6 +1074,10 @@ DECK_FILE_OVERRIDES = {
     "limit-break": "LimitBreakFinalFantasyVii_FIC",
     "counter-blitz": "CounterBlitzFinalFantasyX_FIC",
     "scions-and-spellcraft": "ScionsSpellcraftFinalFantasyXiv_FIC",
+    "revival-trance-collectors-edition": "RevivalTranceCollectorSEditionFinalFantasyVi_FIC",
+    "limit-break-collectors-edition": "LimitBreakCollectorSEditionFinalFantasyVii_FIC",
+    "counter-blitz-collectors-edition": "CounterBlitzCollectorSEditionFinalFantasyX_FIC",
+    "scions-and-spellcraft-collectors-edition": "ScionsSpellcraftCollectorSEditionFinalFantasyXiv_FIC",
 }
 
 
@@ -1017,7 +1089,9 @@ def build_deck_mtgjson_map(decks: list, session: requests.Session) -> dict:
     DECK_FILE_MAX_DAYS of the deck, nearest first, then apply
     DECK_FILE_OVERRIDES for decks MTGJSON names differently. Deck names repeat
     across releases (Draconic Domination, Peace Offering), so a decklist from
-    another year is skipped rather than priced as this deck.
+    another year is skipped rather than priced as this deck. A Collector's
+    Edition entry takes only a decklist whose name says Collector's Edition
+    and a regular deck never takes one, so the two never share a file.
     """
     # Raises when DeckList.json cannot be read: pricing only the override
     # decks would drop every other deck, while a failed phase keeps the
@@ -1034,7 +1108,10 @@ def build_deck_mtgjson_map(decks: list, session: requests.Session) -> dict:
     mapping = {}
     for d in decks:
         near = []
+        collector = deck_edition(d) == COLLECTOR
         for m in by_norm.get(norm(d["name"]), []):
+            if is_collector_listing(m.get("name") or "") != collector:
+                continue
             # A deck without a release date keeps the old name only match.
             gap = _days_after(m.get("releaseDate"), d.get("releaseDate")) \
                 if d.get("releaseDate") else 0
@@ -2093,7 +2170,8 @@ def fetch_ck_sealed(session: requests.Session) -> dict:
 def _pick_ck(cands: list) -> dict | None:
     """Choose the best CK SKU among candidates: regular printing over premium
     (Collector's/Game Edition), in-stock over out-of-stock, then cheapest retail.
-    Deterministic regardless of the API's list order."""
+    Deterministic regardless of the API's list order. (A Collector's Edition
+    entry passes only Collector's Edition SKUs, see match_ck_decks.)"""
     if not cands:
         return None
     def key(c):
@@ -2114,15 +2192,22 @@ def match_ck_decks(decks: list, ck_decks: list) -> dict:
     positives: requires the precon name to equal/contain the CK deck name AND
     the CK edition to name the same release (ck_edition_matches_set). Exact
     names beat partial ones. Unmatched decks get a CK search link with status
-    'no-match'."""
+    'no-match'. A Collector's Edition entry is matched by its regular deck's
+    name among the SKUs CK names Collector's Edition only ('Star Trek
+    Collector's Edition Commander Deck - Klingon Fury'); a regular deck is
+    matched as before, its regular SKU first."""
     out = {}
+    deck_by_id = {d["id"]: d for d in decks}
     for d in decks:
         did = d["id"]
-        dn = norm(d["name"])
+        collector = deck_edition(d) == COLLECTOR
+        dn = norm(regular_deck_name(d, deck_by_id))
         ds = norm(d.get("set", ""))
         search = ck_search_url(d["name"])
         cands = [c for c in ck_decks if dn and c["name_norm"]
                  and (dn == c["name_norm"] or dn in c["name_norm"] or c["name_norm"] in dn)]
+        if collector:
+            cands = [c for c in cands if c.get("premium") and is_collector_listing(c.get("raw") or "")]
 
         def set_ok(c):
             if c.get("edition"):
@@ -2220,7 +2305,8 @@ def price_bundles(bundles: dict, tcg_results: dict, ck_results: dict) -> None:
         sav = f"saves ${b['savings']:.2f}" if b["savings"] else "no saving"
         tot = f"${b['individual_total']:.2f}" if b["individual_total"] is not None else "n/a"
         paid = f"${pay[0]:.2f} {pay[1]}" if pay else "no price"
-        print(f"  bundle [{b.get('set')}] {paid} vs decks {tot}: {sav}", flush=True)
+        label = f"{b.get('set')}, Collector's Edition" if b.get("edition") else b.get("set")
+        print(f"  bundle [{label}] {paid} vs decks {tot}: {sav}", flush=True)
 
 
 def _ck_box_for(ck_boxes: dict, set_name: str, box_type: str) -> dict | None:
