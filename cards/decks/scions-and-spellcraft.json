@@ -2,9 +2,9 @@
 "deck_id":"scions-and-spellcraft",
 "name":"Scions & Spellcraft",
 "source":"ScionsSpellcraftFinalFantasyXiv_FIC",
-"updated_at":"2026-11-28T08:59:15.166303+00:00",
+"updated_at":"2026-11-29T05:54:01.088314+00:00",
 "totals":{"cards":100,"tcg":59.55,"cardkingdom":115.12,"missing":0},
-"fetched":{"FIC":"2026-11-16"},
+"fetched":{"FIC":"2026-11-29"},
 "cards":[
 {"uuid":"4943979e-48eb-5647-b073-83aed9ce7288","name":"Y'shtola, Night's Blessed","qty":1,"board":"commander","type":"Legendary Creature — Cat Warlock","mana":"{1}{W}{U}{B}","mv":4,"colors":["W","U","B"],"rarity":"mythic","set":"FIC","num":"7","finish":"foil","img":"c7f2c2d5-e052-49e8-b5de-712858c2ea78","text":"Vigilance\nAt the beginning of each end step, if a player lost 4 or more life this turn, you draw a card.\nWhenever you cast a noncreature spell with mana value 3 or greater, Y'shtola deals 2 damage to each opponent and you gain 2 life.","keywords":["Vigilance"],"new":true,"tcg_id":"618874"},
 {"uuid":"08233b68-f382-5654-9877-c31c6b65272b","name":"G'raha Tia, Scion Reborn","qty":1,"board":"main","type":"Legendary Creature — Cat Wizard","mana":"{W}{U}{B}","mv":3,"colors":["W","U","B"],"rarity":"mythic","set":"FIC","num":"3","finish":"foil","img":"f90eb8ef-ad70-4d6c-9958-e6153f8599bc","text":"Lifelink\nThrow Wide the Gates — Whenever you cast a noncreature spell, you may pay X life, where X is that spell's mana value. If you do, create a 1/1 colorless Hero creature token and put X +1/+1 counters on it. Do this only once each turn.","keywords":["Lifelink","Throw Wide the Gates"],"new":true,"tcg_id":"630783"},

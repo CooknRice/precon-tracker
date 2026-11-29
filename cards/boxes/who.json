@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Doctor Who Commander",
 "code":"WHO",
-"updated_at":"2026-11-28T08:59:15.166303+00:00",
+"updated_at":"2026-11-29T05:54:01.088314+00:00",
 "kinds":{"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":529.48,"sources":["WHO"],"unresolved":0,"spread":{"boxes":10000,"mean":529.23,"p10":439.39,"p25":475.55,"p50":520.54,"p75":569.51,"p90":619.93,"bins":{"start":300.0,"width":50.0,"counts":[13,185,1160,2419,2810,1962,863,347,98,42,12,10,19,24,14,16,5,1,0,0]}}}},
-"fetched":{"WHO":"2026-11-28"},
+"fetched":{"WHO":"2026-11-29"},
 "cards":[
 {"uuid":"9d7695d0-cfcd-5923-8f16-0513ec31b047","name":"Davros, Dalek Creator","type":"Legendary Artifact Creature — Alien Scientist","mana":"{1}{U}{B}{R}","mv":4,"colors":["U","B","R"],"rarity":"mythic","set":"WHO","num":"1","img":"59c5bd2b-cf68-4e5e-819d-53917a6c5275","text":"Menace\nAt the beginning of your end step, create a 3/3 black Dalek artifact creature token with menace if an opponent lost 3 or more life this turn. Then each opponent who lost 3 or more life this turn faces a villainous choice — You draw a card, or that player discards a card.","keywords":["Menace"],"tcg_id":"509585","finishes":["foil"],"odds":{"collector":{"foil":{"pack":0.00318021,"copies":0.00318021}}}},
 {"uuid":"91f13aee-1fea-522f-ba42-20c14b400f82","name":"The Fourth Doctor","type":"Legendary Creature — Time Lord Doctor","mana":"{2}{G}{U}","mv":4,"colors":["U","G"],"rarity":"mythic","set":"WHO","num":"2","img":"c84ea0fd-efc7-4614-9f8f-41a3c71fceaa","text":"You may look at the top card of your library any time.\nWould You Like A...? — Once each turn, you may play a historic land or cast a historic spell from the top of your library. When you do, create a Food token. (Artifacts, legendaries, and Sagas are historic.)","keywords":["Food"],"tcg_id":"509584","finishes":["foil"],"odds":{"collector":{"foil":{"pack":0.0366667,"copies":0.0367816}}}},
