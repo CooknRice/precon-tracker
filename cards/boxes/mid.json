@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Innistrad: Midnight Hunt",
 "code":"MID",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":32.38,"sources":["MID"],"unresolved":0,"spread":{"boxes":10000,"mean":32.61,"p10":16.03,"p25":21.53,"p50":29.2,"p75":41.32,"p90":53.79,"bins":{"start":0.0,"width":5.0,"counts":[20,169,615,1231,1617,1584,1259,833,684,602,482,305,225,116,89,62,49,21,12,25]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":102.38,"sources":["MIC","MID"],"unresolved":0,"spread":{"boxes":10000,"mean":102.54,"p10":74.59,"p25":85.25,"p50":99.88,"p75":116.72,"p90":134.34,"bins":{"start":30.0,"width":10.0,"counts":[1,18,120,462,1086,1604,1723,1598,1249,875,552,328,168,104,65,23,14,7,2,1]}}}},
 "fetched":{"MIC":"2026-11-16","MID":"2026-11-29"},
 "cards":[

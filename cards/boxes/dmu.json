@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Dominaria United",
 "code":"DMU",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":77.71,"sources":["DMU"],"unresolved":0,"spread":{"boxes":10000,"mean":78.42,"p10":38.05,"p25":45.65,"p50":55.89,"p75":81.45,"p90":155.49,"bins":{"start":0.0,"width":20.0,"counts":[12,1301,4531,1634,93,50,492,1111,438,23,14,74,150,43,2,5,9,13,2,3]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":223.06,"sources":["DMC","DMU","LEG"],"unresolved":0,"spread":{"boxes":10000,"mean":221.13,"p10":114.33,"p25":136.19,"p50":207.91,"p75":275.3,"p90":359.55,"bins":{"start":50.0,"width":25.0,"counts":[13,332,1350,1645,817,576,989,1071,703,530,453,384,330,228,148,125,90,64,40,112]}}},"jumpstart":{"label":"Jumpstart Box","packs":18,"pack_size":20.0,"ev":60.51,"sources":["DMU"],"unresolved":0,"spread":{"boxes":10000,"mean":60.92,"p10":29.55,"p25":34.18,"p50":40.18,"p75":50.9,"p90":138.54,"bins":{"start":0.0,"width":20.0,"counts":[27,4903,2936,42,0,6,1229,664,4,0,0,109,63,0,0,0,13,4,0,0]}}}},
 "fetched":{"DMC":"2026-11-16","DMU":"2026-11-29","LEG":"2026-11-16"},
 "cards":[

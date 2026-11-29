@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Reality Fracture",
 "code":"FRA",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":70.7,"sources":["FRA","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":71.18,"p10":41.75,"p25":52.23,"p50":66.65,"p75":86.21,"p90":106.53,"bins":{"start":10.0,"width":10.0,"counts":[10,154,654,1324,1705,1645,1327,1032,774,542,327,197,130,83,49,25,9,7,3,3]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":205.32,"sources":["FRA","FRC","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":205.58,"p10":120.32,"p25":140.76,"p50":171.09,"p75":220.23,"p90":327.31,"bins":{"start":50.0,"width":50.0,"counts":[239,3070,3423,1447,618,359,196,190,127,101,97,51,35,11,13,5,1,2,1,14]}}}},
 "fetched":{"FRA":"2026-11-29","FRC":"2026-11-16","SPG":"2026-11-16"},
 "cards":[

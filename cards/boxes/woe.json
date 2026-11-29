@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Wilds of Eldraine",
 "code":"WOE",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":248.37,"sources":["WOE","WOT"],"unresolved":0,"spread":{"boxes":10000,"mean":250.45,"p10":147.38,"p25":181.58,"p50":231.03,"p75":297.9,"p90":379.11,"bins":{"start":50.0,"width":50.0,"counts":[86,1000,2372,2403,1694,1009,656,362,192,91,56,36,20,9,7,7,0,0,0,0]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":411.72,"sources":["WOC","WOE","WOT"],"unresolved":0,"spread":{"boxes":10000,"mean":411.89,"p10":213.7,"p25":260.35,"p50":331.91,"p75":434.97,"p90":610.37,"bins":{"start":0.0,"width":200.0,"counts":[680,6161,2118,566,168,31,3,0,10,77,62,101,14,3,1,0,0,0,1,4]}}}},
 "fetched":{"WOC":"2026-11-16","WOE":"2026-11-29","WOT":"2026-11-16"},
 "cards":[

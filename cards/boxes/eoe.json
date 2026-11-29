@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Edge of Eternities",
 "code":"EOE",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":163.51,"sources":["EOE","EOS","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":163.97,"p10":100.29,"p25":123.79,"p50":155.08,"p75":192.52,"p90":240.6,"bins":{"start":20.0,"width":20.0,"counts":[1,49,247,686,1219,1609,1575,1429,1007,714,453,330,222,170,96,76,47,26,15,29]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":484.16,"sources":["EOC","EOE","EOS","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":483.61,"p10":277.16,"p25":329.95,"p50":409.54,"p75":517.72,"p90":692.15,"bins":{"start":0.0,"width":200.0,"counts":[53,4656,3752,838,308,114,25,10,1,47,131,40,17,5,0,1,0,0,1,1]}}}},
 "fetched":{"EOC":"2026-11-16","EOE":"2026-11-29","EOS":"2026-11-16","SPG":"2026-11-16"},
 "cards":[

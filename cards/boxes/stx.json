@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Strixhaven: School of Mages (Commander 2021)",
 "code":"STX",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":100.31,"sources":["STA","STX"],"unresolved":0,"spread":{"boxes":10000,"mean":100.23,"p10":53.18,"p25":67.59,"p50":89.81,"p75":125.04,"p90":161.45,"bins":{"start":0.0,"width":20.0,"counts":[1,247,1398,2316,1923,1341,1010,724,413,299,157,88,44,17,11,7,1,1,1,1]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":378.3,"sources":["C21","STA","STX"],"unresolved":0,"spread":{"boxes":10000,"mean":380.09,"p10":245.11,"p25":284.97,"p50":343.12,"p75":427.31,"p90":554.15,"bins":{"start":100.0,"width":50.0,"counts":[3,162,978,2042,2118,1591,1012,659,407,280,153,106,69,108,114,70,38,32,20,38]}}}},
 "fetched":{"C21":"2026-11-16","STA":"2026-11-16","STX":"2026-11-29"},
 "cards":[

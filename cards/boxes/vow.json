@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Innistrad: Crimson Vow",
 "code":"VOW",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":59.58,"sources":["VOW"],"unresolved":0,"spread":{"boxes":10000,"mean":59.74,"p10":40.7,"p25":48.66,"p50":58.34,"p75":69.56,"p90":80.64,"bins":{"start":15.0,"width":5.0,"counts":[6,28,98,268,507,816,1114,1302,1292,1155,993,800,562,402,265,148,120,63,21,40]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":129.72,"sources":["VOC","VOW"],"unresolved":0,"spread":{"boxes":10000,"mean":130.09,"p10":97.85,"p25":112.0,"p50":129.0,"p75":146.7,"p90":163.52,"bins":{"start":50.0,"width":10.0,"counts":[7,25,120,347,688,1055,1382,1539,1470,1225,899,599,324,175,89,31,9,6,4,6]}}}},
 "fetched":{"VOC":"2026-11-16","VOW":"2026-11-29"},
 "cards":[

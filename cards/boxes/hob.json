@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"The Hobbit",
 "code":"HOB",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":51.34,"sources":["HOB"],"unresolved":0,"spread":{"boxes":10000,"mean":51.6,"p10":21.07,"p25":31.27,"p50":46.95,"p75":67.02,"p90":88.24,"bins":{"start":0.0,"width":10.0,"counts":[78,805,1421,1614,1516,1295,1055,797,496,359,227,127,97,49,24,13,9,7,8,3]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":442.15,"sources":["HOB","HOC"],"unresolved":0,"spread":{"boxes":10000,"mean":419.13,"p10":221.28,"p25":275.22,"p50":351.27,"p75":462.58,"p90":653.11,"bins":{"start":50.0,"width":50.0,"counts":[2,60,496,1175,1585,1648,1313,1024,683,446,295,258,272,222,153,131,72,54,25,86]}}}},
 "fetched":{"HOB":"2026-11-29","HOC":"2026-11-16"},
 "cards":[

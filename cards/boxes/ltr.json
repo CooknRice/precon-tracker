@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"The Lord of the Rings: Tales of Middle-earth",
 "code":"LTR",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":185.89,"sources":["LTR"],"unresolved":0,"spread":{"boxes":10000,"mean":186.38,"p10":113.15,"p25":138.2,"p50":174.06,"p75":224.24,"p90":276.56,"bins":{"start":20.0,"width":20.0,"counts":[1,9,99,368,881,1266,1409,1350,1106,868,656,614,437,344,200,142,74,53,47,76]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":593.02,"sources":["LTC","LTR"],"unresolved":0,"spread":{"boxes":10000,"mean":590.12,"p10":346.78,"p25":418.2,"p50":517.59,"p75":648.54,"p90":852.8,"bins":{"start":0.0,"width":200.0,"counts":[8,2061,4644,2079,564,346,116,34,11,4,1,0,17,52,25,8,19,8,1,2]}}},"jumpstart":{"label":"Jumpstart Box","packs":18,"pack_size":20.0,"ev":118.5,"sources":["LTR"],"unresolved":0,"spread":{"boxes":10000,"mean":118.73,"p10":72.1,"p25":90.04,"p50":114.03,"p75":142.29,"p90":170.97,"bins":{"start":20.0,"width":20.0,"counts":[8,363,1218,1889,2139,1725,1201,734,385,198,82,36,16,3,2,1,0,0,0,0]}}}},
 "fetched":{"LTC":"2026-11-16","LTR":"2026-11-29"},
 "cards":[

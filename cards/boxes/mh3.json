@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Modern Horizons 3",
 "code":"MH3",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":36,"pack_size":14.0,"ev":343.26,"sources":["M3C","MH3","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":343.08,"p10":262.22,"p25":296.17,"p50":337.2,"p75":383.45,"p90":431.13,"bins":{"start":140.0,"width":20.0,"counts":[4,8,30,117,247,514,762,994,1231,1272,1171,995,813,584,425,298,204,125,88,118]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":616.95,"sources":["H2R","M3C","MH3","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":617.63,"p10":471.53,"p25":530.49,"p50":601.66,"p75":681.6,"p90":760.26,"bins":{"start":250.0,"width":50.0,"counts":[2,29,139,469,1014,1486,1804,1680,1316,914,550,293,151,73,27,9,4,0,0,40]}}}},
 "fetched":{"H2R":"2026-11-16","M3C":"2026-11-29","MH3":"2026-11-29","SPG":"2026-11-16"},
 "cards":[

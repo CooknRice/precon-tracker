@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Commander Masters",
 "code":"CMM",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":24,"pack_size":20.0,"ev":533.71,"sources":["CMM"],"unresolved":0,"spread":{"boxes":10000,"mean":535.17,"p10":395.74,"p25":454.1,"p50":526.24,"p75":608.85,"p90":683.79,"bins":{"start":200.0,"width":50.0,"counts":[2,61,270,743,1308,1709,1724,1473,1141,747,436,221,85,40,29,8,2,1,0,0]}}},"collector":{"label":"Collector Booster Box","packs":4,"pack_size":15.0,"ev":361.17,"sources":["CMM"],"unresolved":0,"spread":{"boxes":10000,"mean":361.08,"p10":226.52,"p25":273.26,"p50":337.62,"p75":419.05,"p90":511.07,"bins":{"start":100.0,"width":50.0,"counts":[36,373,1264,1818,1941,1559,1144,752,445,257,141,60,31,18,19,34,37,28,16,27]}}}},
 "fetched":{"CMM":"2026-11-29"},
 "cards":[

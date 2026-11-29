@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Doctor Who Commander",
 "code":"WHO",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":529.48,"sources":["WHO"],"unresolved":0,"spread":{"boxes":10000,"mean":529.23,"p10":439.39,"p25":475.55,"p50":520.54,"p75":569.51,"p90":619.93,"bins":{"start":300.0,"width":50.0,"counts":[13,185,1160,2419,2810,1962,863,347,98,42,12,10,19,24,14,16,5,1,0,0]}}}},
 "fetched":{"WHO":"2026-11-29"},
 "cards":[

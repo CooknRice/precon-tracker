@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Outlaws of Thunder Junction",
 "code":"OTJ",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":36,"pack_size":14.0,"ev":181.88,"sources":["BIG","OTJ","OTP","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":182.3,"p10":118.92,"p25":144.62,"p50":176.92,"p75":214.14,"p90":253.02,"bins":{"start":40.0,"width":20.0,"counts":[2,54,303,688,1146,1511,1532,1445,1119,820,547,355,198,124,75,46,21,8,3,3]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":285.1,"sources":["BIG","OTC","OTJ","OTP","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":286.03,"p10":175.97,"p25":214.05,"p50":268.97,"p75":336.5,"p90":411.9,"bins":{"start":50.0,"width":50.0,"counts":[5,367,1538,2256,2056,1648,987,502,261,164,89,46,29,26,11,6,4,3,1,1]}}}},
 "fetched":{"BIG":"2026-11-16","OTC":"2026-11-16","OTJ":"2026-11-29","OTP":"2026-11-16","SPG":"2026-11-16"},
 "cards":[

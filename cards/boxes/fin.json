@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Commander: Final Fantasy",
 "code":"FIN",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":177.84,"sources":["FCA","FIN"],"unresolved":0,"spread":{"boxes":10000,"mean":178.09,"p10":105.42,"p25":130.78,"p50":166.44,"p75":214.02,"p90":267.22,"bins":{"start":40.0,"width":20.0,"counts":[30,177,546,1043,1343,1421,1295,1049,837,664,466,351,252,169,119,80,66,36,20,36]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":933.64,"sources":["FCA","FIC","FIN"],"unresolved":0,"spread":{"boxes":10000,"mean":946.05,"p10":479.35,"p25":593.1,"p50":785.04,"p75":1090.07,"p90":1636.57,"bins":{"start":200.0,"width":200.0,"counts":[315,2292,2543,1809,1043,633,331,231,216,126,94,115,85,74,30,21,12,9,4,17]}}}},
 "fetched":{"FCA":"2026-11-16","FIC":"2026-11-29","FIN":"2026-11-29"},
 "cards":[

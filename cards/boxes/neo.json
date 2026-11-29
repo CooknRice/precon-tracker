@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Kamigawa: Neon Dynasty",
 "code":"NEO",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":154.33,"sources":["NEO"],"unresolved":0,"spread":{"boxes":10000,"mean":154.01,"p10":95.23,"p25":116.89,"p50":147.49,"p75":183.64,"p90":219.93,"bins":{"start":20.0,"width":20.0,"counts":[1,32,284,968,1467,1631,1564,1341,1009,704,420,242,168,65,47,33,9,4,3,8]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":291.96,"sources":["NEC","NEO"],"unresolved":0,"spread":{"boxes":10000,"mean":293.72,"p10":196.32,"p25":231.16,"p50":279.62,"p75":338.99,"p90":403.43,"bins":{"start":100.0,"width":25.0,"counts":[7,83,318,733,1052,1243,1316,1211,1037,836,647,463,349,228,152,86,72,34,28,105]}}}},
 "fetched":{"NEC":"2026-11-16","NEO":"2026-11-29"},
 "cards":[

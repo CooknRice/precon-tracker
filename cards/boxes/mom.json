@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"March of the Machine",
 "code":"MOM",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":157.32,"sources":["MOM","MUL"],"unresolved":0,"spread":{"boxes":10000,"mean":157.36,"p10":103.36,"p25":125.18,"p50":153.94,"p75":186.09,"p90":215.31,"bins":{"start":20.0,"width":20.0,"counts":[3,31,210,607,1239,1627,1825,1536,1278,790,444,227,106,50,21,5,1,0,0,0]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":null,"sources":["MOC","MOM","MUL"],"unresolved":0},"jumpstart":{"label":"Jumpstart Box","packs":18,"pack_size":20.0,"ev":121.51,"sources":["MOM"],"unresolved":0,"spread":{"boxes":10000,"mean":121.41,"p10":79.74,"p25":98.37,"p50":119.99,"p75":142.71,"p90":164.15,"bins":{"start":10.0,"width":10.0,"counts":[1,5,22,57,132,307,494,683,956,1174,1170,1181,1079,816,695,467,299,205,111,146]}}}},
 "fetched":{"MOC":"2026-11-16","MOM":"2026-11-29","MUL":"2026-11-16"},
 "cards":[

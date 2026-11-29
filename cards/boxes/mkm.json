@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Murders at Karlov Manor",
 "code":"MKM",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":36,"pack_size":14.0,"ev":150.62,"sources":["MKM","PLST","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":150.18,"p10":96.36,"p25":119.28,"p50":146.54,"p75":177.85,"p90":208.17,"bins":{"start":20.0,"width":20.0,"counts":[5,66,266,833,1389,1777,1813,1500,1067,633,368,172,75,21,11,2,1,1,0,0]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":246.62,"sources":["MKC","MKM","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":246.84,"p10":135.89,"p25":169.1,"p50":212.28,"p75":264.75,"p90":332.01,"bins":{"start":0.0,"width":50.0,"counts":[3,196,1373,2725,2628,1569,675,230,70,19,5,1,0,14,38,108,113,109,71,53]}}}},
 "fetched":{"MKC":"2026-11-16","MKM":"2026-11-29","PLST":"2026-11-16","SPG":"2026-11-16"},
 "cards":[

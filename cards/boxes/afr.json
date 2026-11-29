@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Adventures in the Forgotten Realms",
 "code":"AFR",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":96.4,"sources":["AFR"],"unresolved":0,"spread":{"boxes":10000,"mean":96.13,"p10":57.22,"p25":70.08,"p50":88.72,"p75":115.36,"p90":145.21,"bins":{"start":20.0,"width":10.0,"counts":[19,94,337,816,1230,1381,1277,1105,841,711,525,465,348,240,194,116,94,65,45,97]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":202.91,"sources":["AFC","AFR"],"unresolved":0,"spread":{"boxes":10000,"mean":202.93,"p10":137.53,"p25":160.78,"p50":192.33,"p75":235.41,"p90":283.32,"bins":{"start":60.0,"width":20.0,"counts":[1,55,280,799,1319,1607,1468,1187,979,707,533,355,258,185,115,68,38,17,14,15]}}}},
 "fetched":{"AFC":"2026-11-16","AFR":"2026-11-29"},
 "cards":[

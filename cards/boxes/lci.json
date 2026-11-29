@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"The Lost Caverns of Ixalan",
 "code":"LCI",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":127.79,"sources":["LCI"],"unresolved":0,"spread":{"boxes":10000,"mean":128.17,"p10":62.89,"p25":89.14,"p50":121.5,"p75":161.1,"p90":200.79,"bins":{"start":20.0,"width":20.0,"counts":[147,702,1022,1455,1559,1383,1183,907,618,448,264,136,86,46,25,12,2,3,0,2]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":469.88,"sources":["LCC","LCI","REX","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":464.53,"p10":298.26,"p25":346.47,"p50":410.74,"p75":494.81,"p90":657.71,"bins":{"start":100.0,"width":100.0,"counts":[23,1032,3521,3021,1159,348,252,182,84,78,69,50,47,25,37,34,18,12,1,7]}}}},
 "fetched":{"LCC":"2026-11-16","LCI":"2026-11-29","REX":"2026-11-16","SPG":"2026-11-16"},
 "cards":[

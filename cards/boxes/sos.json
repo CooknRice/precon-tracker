@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Secrets of Strixhaven",
 "code":"SOS",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":73.89,"sources":["SOA","SOS","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":73.84,"p10":41.92,"p25":52.46,"p50":67.02,"p75":89.19,"p90":115.22,"bins":{"start":10.0,"width":10.0,"counts":[8,168,630,1313,1717,1608,1207,911,673,528,413,278,173,130,85,59,36,28,8,27]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":309.7,"sources":["SOA","SOC","SOS","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":310.82,"p10":167.41,"p25":203.13,"p50":257.65,"p75":339.87,"p90":483.2,"bins":{"start":0.0,"width":100.0,"counts":[5,2345,4195,1890,645,256,172,128,95,51,14,78,78,30,11,2,1,1,0,3]}}}},
 "fetched":{"SOA":"2026-11-16","SOC":"2026-11-16","SOS":"2026-11-29","SPG":"2026-11-16"},
 "cards":[

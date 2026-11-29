@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Tarkir: Dragonstorm",
 "code":"TDM",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":107.01,"sources":["SPG","TDM"],"unresolved":0,"spread":{"boxes":10000,"mean":107.39,"p10":50.0,"p25":71.12,"p50":100.85,"p75":136.29,"p90":173.3,"bins":{"start":0.0,"width":20.0,"counts":[13,475,1212,1552,1669,1564,1216,884,601,365,201,112,61,39,16,9,7,3,1,0]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":366.41,"sources":["SPG","TDC","TDM"],"unresolved":0,"spread":{"boxes":10000,"mean":367.87,"p10":191.72,"p25":237.58,"p50":304.75,"p75":406.97,"p90":649.68,"bins":{"start":0.0,"width":100.0,"counts":[7,1234,3587,2573,959,434,420,332,222,109,36,23,13,13,6,0,1,0,0,31]}}}},
 "fetched":{"SPG":"2026-11-16","TDC":"2026-11-16","TDM":"2026-11-29"},
 "cards":[

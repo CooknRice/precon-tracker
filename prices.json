@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T05:54:01.088314+00:00",
+  "updated_at": "2026-11-29T08:53:19.062258+00:00",
   "deck_count": 142,
   "vendors": {
     "cardkingdom": {
@@ -227,9 +227,9 @@
         "price": 74.99,
         "url": "https://www.cardkingdom.com/mtg-sealed/edge-of-eternities-commander-deck-world-shaper",
         "status": "ok",
-        "qty": 2,
+        "qty": 1,
         "buy": 35.0,
-        "buy_qty": 15
+        "buy_qty": 16
       },
       "revival-trance": {
         "price": 36.99,
@@ -384,9 +384,9 @@
         "price": 49.99,
         "url": "https://www.cardkingdom.com/mtg-sealed/bloomburrow-commander-deck-family-matters",
         "status": "ok",
-        "qty": 3,
+        "qty": 2,
         "buy": 32.0,
-        "buy_qty": 18
+        "buy_qty": 19
       },
       "squirreled-away": {
         "price": 89.99,
@@ -9249,7 +9249,7 @@
         "ck_qty": 1,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/duskmourn-house-of-horror-play-booster-box",
         "ck_buy": 150.0,
-        "ck_buy_qty": 10,
+        "ck_buy_qty": 8,
         "cards_file": "cards/boxes/dsk.json",
         "cards_kind": "play"
       },
@@ -9892,7 +9892,7 @@
         "ck_qty": 2,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/outlaws-of-thunder-junction-play-booster-box",
         "ck_buy": 130.0,
-        "ck_buy_qty": 15,
+        "ck_buy_qty": 13,
         "cards_file": "cards/boxes/otj.json",
         "cards_kind": "play"
       },
@@ -10306,7 +10306,7 @@
         "ck_qty": 0,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/tarkir-dragonstorm-play-booster-box",
         "ck_buy": 130.0,
-        "ck_buy_qty": 23,
+        "ck_buy_qty": 21,
         "cards_file": "cards/boxes/tdm.json",
         "cards_kind": "play"
       },
@@ -10635,7 +10635,7 @@
         "ck_qty": 6,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/the-lost-caverns-of-ixalan-draft-booster-box",
         "ck_buy": 168.0,
-        "ck_buy_qty": 18,
+        "ck_buy_qty": 16,
         "cards_file": "cards/boxes/lci.json",
         "cards_kind": "draft"
       },

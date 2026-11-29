@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"Lorwyn Eclipsed",
 "code":"ECL",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":75.4,"sources":["ECL","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":75.16,"p10":38.56,"p25":52.99,"p50":72.14,"p75":93.66,"p90":115.03,"bins":{"start":0.0,"width":10.0,"counts":[10,98,327,686,1026,1231,1332,1306,1126,893,682,476,302,207,122,70,55,27,13,11]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":175.94,"sources":["ECC","ECL","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":175.13,"p10":105.49,"p25":130.84,"p50":164.68,"p75":204.11,"p90":246.99,"bins":{"start":25.0,"width":25.0,"counts":[9,123,644,1343,1814,1812,1548,1089,695,370,226,101,60,33,15,10,7,1,0,100]}}}},
 "fetched":{"ECC":"2026-11-16","ECL":"2026-11-29","SPG":"2026-11-16"},
 "cards":[

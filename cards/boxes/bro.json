@@ -1,7 +1,7 @@
 {"schema":1,
 "set":"The Brothers' War",
 "code":"BRO",
-"updated_at":"2026-11-29T05:54:01.088314+00:00",
+"updated_at":"2026-11-29T08:53:19.062258+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":146.93,"sources":["BRO","BRR"],"unresolved":0,"spread":{"boxes":10000,"mean":146.61,"p10":87.44,"p25":106.38,"p50":135.13,"p75":174.41,"p90":218.69,"bins":{"start":20.0,"width":20.0,"counts":[5,98,513,1290,1839,1622,1327,1068,737,521,343,220,139,78,49,49,24,27,17,34]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":294.87,"sources":["BOT","BRC","BRO","BRR"],"unresolved":0,"spread":{"boxes":10000,"mean":295.53,"p10":184.35,"p25":215.51,"p50":261.61,"p75":327.75,"p90":441.4,"bins":{"start":50.0,"width":50.0,"counts":[1,179,1499,2736,2236,1302,703,400,264,159,118,102,102,57,45,25,22,8,8,34]}}},"jumpstart":{"label":"Jumpstart Box","packs":18,"pack_size":20.0,"ev":25.2,"sources":["BRO"],"unresolved":0,"spread":{"boxes":10000,"mean":25.36,"p10":9.54,"p25":14.63,"p50":23.39,"p75":33.52,"p90":43.8,"bins":{"start":0.0,"width":5.0,"counts":[185,930,1515,1388,1406,1328,1015,746,611,344,218,141,76,40,31,13,7,2,2,2]}}}},
 "fetched":{"BOT":"2026-11-16","BRC":"2026-11-16","BRO":"2026-11-29","BRR":"2026-11-16"},
 "cards":[
