@@ -12,6 +12,16 @@
     },
     "if": { "not": { "required": ["edition"] } },
     "then": { "required": ["msrp"] },
+    "allOf": [
+      {
+        "if": { "required": ["edition"], "properties": { "edition": { "const": "collector" } } },
+        "then": { "properties": { "name": { "pattern": " Collector's Edition$" } } }
+      },
+      {
+        "if": { "required": ["edition"], "properties": { "edition": { "const": "game" } } },
+        "then": { "properties": { "name": { "pattern": " Game Edition$" } } }
+      }
+    ],
     "additionalProperties": false,
     "properties": {
       "id": {
@@ -21,8 +31,8 @@
       },
       "name": { "type": "string", "minLength": 1 },
       "edition": {
-        "enum": ["collector"],
-        "description": "Set only on a premium edition of a regular deck: collector is its Collector's Edition. Set together with regularId."
+        "enum": ["collector", "game"],
+        "description": "Set only on a premium edition of a regular deck: collector is its Collector's Edition, game its Game Edition. Set together with regularId; the name is the regular deck's name plus \" Collector's Edition\" or \" Game Edition\" to match."
       },
       "regularId": {
         "type": "string",
@@ -65,7 +75,7 @@
         "type": "number",
         "exclusiveMinimum": 0,
         "maximum": 500,
-        "description": "US MSRP in dollars, from Wizards. Drives the discount math, so never 0. Required for a regular deck; a Collector's Edition leaves it out when Wizards published none."
+        "description": "US MSRP in dollars, from Wizards. Drives the discount math, so never 0. Required for a regular deck; a premium edition leaves it out when Wizards published none."
       },
       "power": { "type": "number", "minimum": 0, "maximum": 10 },
       "powerScore": { "type": "number", "minimum": 0, "maximum": 10 },

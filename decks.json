@@ -747,6 +747,30 @@
     "powerBracket": "B3"
   },
   {
+    "id": "limit-break-game-edition",
+    "scryCheckSlug": "limit-break",
+    "name": "Limit Break Game Edition",
+    "edition": "game",
+    "regularId": "limit-break",
+    "set": "Commander: Final Fantasy",
+    "setType": "ub",
+    "releaseDate": "2025-12-05",
+    "colors": [
+      "W",
+      "R",
+      "G"
+    ],
+    "commander": "Cloud, Ex-SOLDIER",
+    "altCommanders": [
+      "Tifa, Martial Artist"
+    ],
+    "desc": "The regular Limit Break deck, card for card, sold with a traditional foil Cloud, Midgar Mercenary promo card and a code for the original FINAL FANTASY VII video game. The promo card and the game code are not in the card list or the singles value.",
+    "msrp": 99.99,
+    "power": 2.5,
+    "powerScore": 5.8,
+    "powerBracket": "B3"
+  },
+  {
     "id": "counter-blitz",
     "scryCheckSlug": "counter-blitz",
     "name": "Counter Blitz",

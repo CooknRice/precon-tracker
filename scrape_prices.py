@@ -412,36 +412,51 @@ def is_same_product_kind(deck_name: str, product_name: str) -> bool:
 
 # Premium editions in decks.json (SPEC_ce.md): an entry with edition
 # "collector" is the Collector's Edition of the regular deck its regularId
-# names, and its name is that deck's name plus COLLECTOR_SUFFIX. Vendors and
-# MTGJSON spell it in other places of the name ("Star Trek Collector's
-# Edition Commander Deck - Klingon Fury", "... - Klingon Fury (Collector's
-# Edition)"), so matching takes the regular deck's name and requires
-# COLLECTOR_MARK in the listing, while a regular deck keeps rejecting it.
+# names, one with edition "game" its Game Edition (the FINAL FANTASY VII
+# Limit Break deck sold with a promo card and a code for the video game).
+# Its name is that deck's name plus EDITION_SUFFIX[edition]. Vendors and
+# MTGJSON spell the edition in other places of the name ("Star Trek
+# Collector's Edition Commander Deck - Klingon Fury", "... - Klingon Fury
+# (Collector's Edition)", "... - Limit Break - Game Edition"), so matching
+# takes the regular deck's name and requires EDITION_MARK[edition] in the
+# listing, while a regular deck keeps rejecting both.
 COLLECTOR = "collector"
+GAME = "game"
 COLLECTOR_SUFFIX = " Collector's Edition"
 COLLECTOR_MARK = "collectorsedition"  # norm("Collector's Edition")
+EDITION_SUFFIX = {COLLECTOR: COLLECTOR_SUFFIX, GAME: " Game Edition"}
+EDITION_MARK = {COLLECTOR: COLLECTOR_MARK, GAME: "gameedition"}  # norm of the suffix
 
 
 def deck_edition(deck: dict | None) -> str | None:
-    """'collector' for a Collector's Edition entry of decks.json, else None."""
-    return COLLECTOR if (deck or {}).get("edition") == COLLECTOR else None
+    """'collector' or 'game' for a premium edition entry of decks.json, else
+    None (a regular deck, or an edition this scraper does not know)."""
+    ed = (deck or {}).get("edition")
+    return ed if ed in EDITION_SUFFIX else None
 
 
 def regular_deck_name(deck: dict, deck_by_id: dict | None = None) -> str:
-    """The name vendors list a deck under: for a Collector's Edition the name
-    of its regular deck (regularId), else the deck's own name."""
-    if deck_edition(deck) is None:
+    """The name vendors list a deck under: for a premium edition the name of
+    its regular deck (regularId), else the deck's own name."""
+    edition = deck_edition(deck)
+    if edition is None:
         return deck["name"]
     reg = (deck_by_id or {}).get(deck.get("regularId"))
     if reg and reg.get("name"):
         return reg["name"]
-    name = deck["name"]
-    return name[:-len(COLLECTOR_SUFFIX)] if name.endswith(COLLECTOR_SUFFIX) else name
+    name, suffix = deck["name"], EDITION_SUFFIX[edition]
+    return name[:-len(suffix)] if name.endswith(suffix) else name
 
 
 def is_collector_listing(name: str) -> bool:
     """Does a listing or decklist name say Collector's Edition?"""
     return COLLECTOR_MARK in norm(name)
+
+
+def is_edition_listing(name: str, edition: str) -> bool:
+    """Does a listing or decklist name say this premium edition ('collector'
+    or 'game')?"""
+    return EDITION_MARK[edition] in norm(name)
 
 
 def pick_product_for_deck(
@@ -453,15 +468,16 @@ def pick_product_for_deck(
     When `prices` is supplied, products with a real listed price beat
     products with no price — and full "Commander Deck" SKUs beat the
     smaller "Commander Kit" SKUs that often have no market price.
-    With edition "collector", `deck_name` is the regular deck's name and
-    only a product whose name says Collector's Edition can match; every
-    other premium marker still rules a product out.
+    With edition "collector" or "game", `deck_name` is the regular deck's
+    name and only a product whose name says that edition (Collector's
+    Edition, Game Edition) can match; every other premium marker still
+    rules a product out, so the two editions never take each other's SKU.
     """
     deck_norm = norm(deck_name)
     if not deck_norm:
         return None
-    collector = edition == COLLECTOR
-    kind_name = deck_name + COLLECTOR_SUFFIX if collector else deck_name
+    mark = EDITION_MARK.get(edition)
+    kind_name = deck_name + EDITION_SUFFIX[edition] if mark else deck_name
 
     candidates = []
     for p in products:
@@ -469,13 +485,13 @@ def pick_product_for_deck(
         pnorm = norm(pname)
         if deck_norm not in pnorm:
             continue
-        if collector and COLLECTOR_MARK not in pnorm:
+        if mark and mark not in pnorm:
             continue
         # A Collector's Edition, Game Edition, Minimal Packaging or Deluxe Kit
         # SKU is a different product at a different price. Never let one stand
         # in for the regular deck, even on a day the regular SKU has no price
         # row: an unpriced regular deck must read 'no price', not 3x the price.
-        # A Collector's Edition entry likewise never takes the regular SKU.
+        # A premium edition entry likewise never takes the regular SKU.
         if not is_same_product_kind(kind_name, pname):
             continue
 
@@ -971,7 +987,8 @@ def fetch_all_tcgcsv(decks: list, shared: dict | None = None) -> tuple[dict, dic
     bundles: dict[str, dict] = {}
     # One bundle per set and edition: the regular decks of a set, then (after
     # every regular bundle) its Collector's Editions, so a case of
-    # Collector's Editions is never compared with the regular decks.
+    # Collector's Editions is never compared with the regular decks. A Game
+    # Edition is in no bundle: its case holds copies of that one deck.
     deck_ids_by_set: dict[tuple, list] = {}
     for edition in (None, COLLECTOR):
         for d in decks:
@@ -1055,13 +1072,31 @@ ALLPRICES_URL = f"{MTGJSON_BASE}/AllPricesToday.json.gz"
 # value at this fraction of TCG retail (typical net after marketplace/direct
 # fees and the buyer discount). Card Kingdom uses its REAL buylist instead.
 TCG_SELL_RATE = 0.70
+# A vendor's singles total (crack tcg, cardkingdom) and its sell figure
+# (sell_tcg, sell_cardkingdom) are published only when that vendor prices at
+# least this share of the deck's card copies; below it they are null. A
+# partial total reads as a cheap deck: MTGJSON maps Card Kingdom prices to
+# only 2 of the 100 surge foil cards of each Warhammer 40,000 Collector's
+# Edition, which made a $552 deck show $27 of singles. Every regular deck
+# was at 0.96 or more for both vendors on 2026-11-14.
+VENDOR_MIN_COVERAGE = 0.90
+
+
+def vendor_covers(priced: int, card_count: int) -> bool:
+    """Does a vendor that prices `priced` of `card_count` card copies cover
+    the deck (VENDOR_MIN_COVERAGE)? Exact for whole copies, no float edge."""
+    return card_count > 0 and priced > 0 and priced * 100 >= round(VENDOR_MIN_COVERAGE * 100) * card_count
 
 # Manual deck_id -> MTGJSON fileName overrides for decks whose names don't
 # match by normalization. MTGJSON lists the Final Fantasy commander decks
 # only under variant names like "Limit Break (FINAL FANTASY VII)" plus a
 # separate "Limit Break Collector's Edition (FINAL FANTASY VII)" file; each
 # regular deck is pinned to its regular file and each Collector's Edition
-# entry to its Collector's Edition file (all foil, other printings).
+# entry to its Collector's Edition file (all foil, other printings). The
+# Limit Break Game Edition has no decklist of its own: Wizards says its deck
+# is the regular one, and MTGJSON's sealed product holds the regular deck
+# product plus the promo card and the game code, so it is pinned to the
+# regular file and its singles value leaves the promo and the code out.
 # (Verified: each resolves to a real decklist that prices ~100/100 cards.)
 # Every other deck in decks.json matches its MTGJSON decklist by name with
 # the same release date (checked 2026-10-08). A deck that matches nothing is
@@ -1078,6 +1113,7 @@ DECK_FILE_OVERRIDES = {
     "limit-break-collectors-edition": "LimitBreakCollectorSEditionFinalFantasyVii_FIC",
     "counter-blitz-collectors-edition": "CounterBlitzCollectorSEditionFinalFantasyX_FIC",
     "scions-and-spellcraft-collectors-edition": "ScionsSpellcraftCollectorSEditionFinalFantasyXiv_FIC",
+    "limit-break-game-edition": "LimitBreakFinalFantasyVii_FIC",
 }
 
 
@@ -1091,7 +1127,9 @@ def build_deck_mtgjson_map(decks: list, session: requests.Session) -> dict:
     across releases (Draconic Domination, Peace Offering), so a decklist from
     another year is skipped rather than priced as this deck. A Collector's
     Edition entry takes only a decklist whose name says Collector's Edition
-    and a regular deck never takes one, so the two never share a file.
+    and a regular deck never takes one, so the two never share a file. A
+    Game Edition takes its file from DECK_FILE_OVERRIDES alone (its regular
+    deck's decklist).
     """
     # Raises when DeckList.json cannot be read: pricing only the override
     # decks would drop every other deck, while a failed phase keeps the
@@ -1109,6 +1147,11 @@ def build_deck_mtgjson_map(decks: list, session: requests.Session) -> dict:
     for d in decks:
         near = []
         collector = deck_edition(d) == COLLECTOR
+        if deck_edition(d) == GAME:
+            if d["id"] not in DECK_FILE_OVERRIDES:
+                print(f"  crack: [{d['id']}] a Game Edition needs its regular deck's file "
+                      f"in DECK_FILE_OVERRIDES, crack value left out", flush=True)
+            continue
         for m in by_norm.get(norm(d["name"]), []):
             if is_collector_listing(m.get("name") or "") != collector:
                 continue
@@ -1274,7 +1317,9 @@ def fetch_crack_values(decks: list, session: requests.Session,
     A TCGplayer price the outlier guard rejects (tcg_retail_guarded) counts
     as no TCGplayer price, in the totals, top_cards and the card list alike.
     card_count, priced and missing count cards (copies), not decklist rows:
-    a deck with 32 Plains in 2 rows counts 32.
+    a deck with 32 Plains in 2 rows counts 32. A vendor's total and sell
+    figure are None when it prices fewer than VENDOR_MIN_COVERAGE of the
+    copies (vendor_covers); priced and missing still count every copy.
     Returns { deck_id: {tcg, cardkingdom, card_count, priced, missing} }.
     Every priced deck also gets its card list (fetch_crack_values.card_docs,
     see deck_cards_doc), built from the same decklist rows and price lookups.
@@ -1414,15 +1459,23 @@ def fetch_crack_values(decks: list, session: requests.Session,
             # Top 4 chase cards by unit price.
             contributors.sort(key=lambda x: -x[0])
             top_cards = [{"name": nm, "price": round(p, 2)} for p, nm in contributors[:4]]
+            card_count = sum(cnt for _, cnt, _, _, _ in cards)
+            # A vendor that prices too few of the copies gets no total and no
+            # sell figure, rather than a partial sum that reads as cheap.
+            tcg_ok, ck_ok = vendor_covers(tcg_n, card_count), vendor_covers(ck_n, card_count)
+            for vendor, n, ok in (("TCGplayer", tcg_n, tcg_ok), ("Card Kingdom", ck_n, ck_ok)):
+                if n and not ok:
+                    print(f"  crack: [{did}] {vendor} prices {n} of {card_count} cards, under "
+                          f"{VENDOR_MIN_COVERAGE:.0%}: its singles total and sell figure left out", flush=True)
             results[did] = {
                 # BUY side (retail) — unchanged keys for back-compat.
-                "tcg": round(tcg_buy, 2) if tcg_n else None,
-                "cardkingdom": round(ck_buy, 2) if ck_n else None,
+                "tcg": round(tcg_buy, 2) if tcg_ok else None,
+                "cardkingdom": round(ck_buy, 2) if ck_ok else None,
                 # SELL side.
-                "sell_tcg": round(tcg_sell_est, 2) if tcg_n else None,
-                "sell_cardkingdom": round(ck_sell, 2) if ck_sell > 0 else None,
+                "sell_tcg": round(tcg_sell_est, 2) if tcg_ok else None,
+                "sell_cardkingdom": round(ck_sell, 2) if ck_ok and ck_sell > 0 else None,
                 "sell_tcg_estimated": True,  # TCG sell is a 70%-of-retail estimate
-                "card_count": sum(cnt for _, cnt, _, _, _ in cards),
+                "card_count": card_count,
                 "priced": max(tcg_n, ck_n),
                 "missing": missing,
                 "top_cards": top_cards,
@@ -2170,8 +2223,8 @@ def fetch_ck_sealed(session: requests.Session) -> dict:
 def _pick_ck(cands: list) -> dict | None:
     """Choose the best CK SKU among candidates: regular printing over premium
     (Collector's/Game Edition), in-stock over out-of-stock, then cheapest retail.
-    Deterministic regardless of the API's list order. (A Collector's Edition
-    entry passes only Collector's Edition SKUs, see match_ck_decks.)"""
+    Deterministic regardless of the API's list order. (A premium edition
+    entry passes only SKUs of its own edition, see match_ck_decks.)"""
     if not cands:
         return None
     def key(c):
@@ -2192,22 +2245,23 @@ def match_ck_decks(decks: list, ck_decks: list) -> dict:
     positives: requires the precon name to equal/contain the CK deck name AND
     the CK edition to name the same release (ck_edition_matches_set). Exact
     names beat partial ones. Unmatched decks get a CK search link with status
-    'no-match'. A Collector's Edition entry is matched by its regular deck's
-    name among the SKUs CK names Collector's Edition only ('Star Trek
-    Collector's Edition Commander Deck - Klingon Fury'); a regular deck is
-    matched as before, its regular SKU first."""
+    'no-match'. A premium edition entry is matched by its regular deck's
+    name among the SKUs CK names that edition only ('Star Trek Collector's
+    Edition Commander Deck - Klingon Fury', 'Final Fantasy Commander Deck -
+    Limit Break - Game Edition'); a regular deck is matched as before, its
+    regular SKU first."""
     out = {}
     deck_by_id = {d["id"]: d for d in decks}
     for d in decks:
         did = d["id"]
-        collector = deck_edition(d) == COLLECTOR
+        edition = deck_edition(d)
         dn = norm(regular_deck_name(d, deck_by_id))
         ds = norm(d.get("set", ""))
         search = ck_search_url(d["name"])
         cands = [c for c in ck_decks if dn and c["name_norm"]
                  and (dn == c["name_norm"] or dn in c["name_norm"] or c["name_norm"] in dn)]
-        if collector:
-            cands = [c for c in cands if c.get("premium") and is_collector_listing(c.get("raw") or "")]
+        if edition:
+            cands = [c for c in cands if c.get("premium") and is_edition_listing(c.get("raw") or "", edition)]
 
         def set_ok(c):
             if c.get("edition"):

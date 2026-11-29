@@ -68,10 +68,15 @@ this repository.
 
 ## Wizards of the Coast
 
-The keyword definitions in `keywords.json` are short summaries written for
-this site from the Magic: The Gathering Comprehensive Rules (effective
-2026-11-06). The Game Changer flags on cards and decks follow Wizards of the
-Coast's Commander Game Changers list, as MTGJSON publishes it.
+Product names, release dates, MSRPs and face commanders in `decks.json`,
+including those of the Collector's Editions and the Limit Break Game
+Edition, are taken by hand from Wizards of the Coast's product pages,
+buyers guides, decklist articles and WPN product records; an edition for
+which Wizards published no MSRP has none. The keyword definitions in
+`keywords.json` are short summaries written for this site from the Magic:
+The Gathering Comprehensive Rules (effective 2026-11-06). The Game Changer
+flags on cards and decks follow Wizards of the Coast's Commander Game
+Changers list, as MTGJSON publishes it.
 
 MTG Tracker is unofficial Fan Content permitted under the
 [Fan Content Policy](https://company.wizards.com/en/legal/fancontentpolicy).

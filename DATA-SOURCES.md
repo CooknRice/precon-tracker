@@ -4,10 +4,14 @@ A record of where MTG Tracker's numbers come from, how each one is computed,
 and which sources were evaluated and deliberately **not** adopted. Written so
 these decisions don't get relitigated.
 
-Last reviewed: **2026-11-15** (the next updates: price outlier guard, Card
+Last reviewed: **2026-11-28** (premium editions: the 20 Collector's Edition
+decks, their five cases and displays, the Limit Break Game Edition, and the
+vendor coverage rule for singles totals; see
+[Premium editions](#premium-editions-collectors-and-game-editions)). The
+review before was 2026-11-15 (the next updates: price outlier guard, Card
 Kingdom sealed offers, new cards and Game Changers, box EV spread, the card to
-box index and the weekly history since 2024). The earlier review was
-2026-10-30 (after the audit fix round and the Star Trek preorders, see
+box index and the weekly history since 2024), and before that 2026-10-30
+(after the audit fix round and the Star Trek preorders, see
 `IMPROVEMENTS-LOG.md` row 6).
 
 ---
@@ -89,6 +93,15 @@ true for 16 of 121 decks.
   product ranks above one that merely has a price, and anything under $5 is
   rejected as a single (`PRICE_FLOOR`). CI also checks that every vendor
   listing names its deck.
+- **Premium editions** turn the edition rule around for their own entry: a
+  Collector's Edition entry matches only a product whose name has its
+  regular deck's name and says "Collector's Edition" ("Star Trek Commander
+  Deck - Klingon Fury (Collector's Edition)"), and the Game Edition only one
+  that says "Game Edition" ("FINAL FANTASY Commander Deck - FINAL FANTASY VII
+  Limit Break (Game Edition)", product 656732). Every other marker still
+  rules a product out, so the two editions never take each other's SKU, and
+  a regular deck keeps rejecting both exactly as before. A case is never a
+  deck match.
 - **Boxes**: the `play` row covers Play, Draft and Set Booster boxes. It
   prefers Play, then Draft, then Set, records the choice as `kind`, and names
   it in `label` ("Draft Booster Box"). Card Kingdom is joined by the same kind
@@ -122,6 +135,13 @@ Coverage on 2026-10-30: 121 of 121 decks, 33 set bundles, 71 box rows across
   `no-match`) and history keeps the previous CK values for that day.
 - The buylist feeds the crack math ("profit to crack" uses the real CK
   buylist only).
+- **Premium editions**: CK names them "<Set> Collector's Edition Commander
+  Deck - <Deck>" and "Final Fantasy Commander Deck - Limit Break - Game
+  Edition" (321472). An edition entry is matched by its regular deck's name
+  among the SKUs of its own edition only; a regular deck still takes its
+  regular SKU first. All 21 SKUs matched on the 2026-11-14 pricelist, and
+  each of the 20 Collector's Edition SKUs is the one MTGJSON names as its
+  `cardKingdomId`.
 
 ### Sealed offers
 
@@ -176,15 +196,32 @@ run, about 150 requests; caching it is deferred (see the log).
 
 - **Decklist matching**: by name, and the decklist must be released within 30
   days of the deck (`DECK_FILE_MAX_DAYS`), so a reprint with the same name
-  years apart is skipped. Four Final Fantasy decks are pinned in
-  `DECK_FILE_OVERRIDES`. 117 of 121 decks match today; the four Star Trek
-  preorders have no MTGJSON decklist yet (see [Preorders](#preorders)).
+  years apart is skipped. The four Final Fantasy decks, their four
+  Collector's Editions and the Limit Break Game Edition are pinned in
+  `DECK_FILE_OVERRIDES`. A Collector's Edition takes only a decklist whose
+  name says Collector's Edition (its own file, every card foil, often other
+  printings) and a regular deck never takes one. The Game Edition has no
+  decklist of its own and is pinned to the regular Limit Break file. All 142
+  decks match on the 2026-11-14 files.
 - **Crack value** (`prices.json` `crack`): the sum of every card's Near Mint
   price, per vendor. Each card is priced in the finish the precon holds (foil
   or etched), falling back to another finish only when that one has no price,
   and the CK buylist is read in the same finish as the CK retail price.
   `card_count`, `priced` and `missing` count card copies (a 100 card deck
   reports 100).
+  - **Vendor coverage rule**: a vendor's total (`tcg`, `cardkingdom`) and
+    its sell figure (`sell_tcg`, `sell_cardkingdom`) are null when that
+    vendor prices fewer than 90% of the deck's card copies
+    (`VENDOR_MIN_COVERAGE`). A partial sum reads as a cheap deck: MTGJSON
+    maps Card Kingdom prices to only 2 of the 100 surge foil cards of each
+    Warhammer 40,000 Collector's Edition, which made Tyranid Swarm
+    Collector's Edition ($551.71 of singles at TCGplayer) show $27.48 at
+    Card Kingdom. The card list's `totals` repeat the crack entry, so they
+    are null too, while its rows keep every price MTGJSON has. On the
+    2026-11-14 files every regular deck is at 96% or more for both vendors,
+    so no regular deck changed; six Collector's Editions lose one total: the
+    four Warhammer 40,000 ones and Creative Energy (80%) at Card Kingdom,
+    and Klingon Fury (89%, released the day before) at TCGplayer.
   - On the page, **buy** is the cheaper of the two retail totals and **sell**
     is the real Card Kingdom buylist. `sell_tcg` (70% of TCGplayer retail) is
     only ever shown as a labelled estimate.
@@ -476,6 +513,16 @@ value and the box EV use, so they add up to those numbers.
   price must fall within 0.5 to 1.3 times the members' total.
   `contents_source` says which test passed (`mtgjson`, `name` or `price`); all
   33 bundles are `mtgjson` today.
+- **Collector's Edition bundles**: each set with Collector's Editions also
+  has a case or display of them (Warhammer 40,000 272322, Modern Horizons 3
+  541202, FINAL FANTASY 618912, Marvel Super Heroes 675636, Star Trek
+  706181). It is its own bundle, id `<set>-collectors-edition-bundle` with
+  `edition: "collector"`, matched only to a product that says Collector's
+  Edition and whose MTGJSON contents are all Collector's Edition decks, and
+  compared against the Collector's Edition entries. A regular bundle still
+  never takes a premium product, so there are 38 bundles. The Limit Break
+  Game Edition case (656733) holds four copies of one deck, not one of each
+  deck of the set, so it is not tracked.
 - **Savings**: `individual_total` is the sum, over the set's decks, of each
   deck's cheapest price a buyer can pay today: TCGplayer (Market, or the
   lowest listing when Market sits below every listing) or Card Kingdom when
@@ -538,9 +585,9 @@ have no Commander precon of ours.
 A deck whose `releaseDate` is after the visitor's local today is a
 **preorder**. The four Star Trek Commander decks (Federation Fleet, Landing
 Party, Klingon Fury, We Are the Borg; TCGplayer group 24770 "Commander: Star
-Trek"; release 2026-11-13; MSRP $74.99) are the current ones. Their
-Collector's Editions are not catalog entries, and the TCGplayer picker rejects
-them.
+Trek"; release 2026-11-13; MSRP $74.99) were the most recent ones. Their
+Collector's Editions are catalog entries of their own (see
+[Premium editions](#premium-editions-collectors-and-game-editions)).
 
 - **Prices**: vendors list preorders, so they are priced and recorded in
   history like any deck (TCGplayer Market $66.67 to $72.62 on 2026-10-30; Card
@@ -591,6 +638,7 @@ Fields:
 | `msrp` | US MSRP in dollars; drives the discount math, never 0 |
 | `powerScore`, `powerBracket`, `scryCheckSlug` | ScryCheck data (above) |
 | `formerIds` | Optional ids the deck had before a rename; the scraper moves their history and the page moves saved user data |
+| `edition`, `regularId` | Only on a premium edition, always as a pair: `edition` is `collector` or `game`, `regularId` the regular deck of the same set it is an edition of (below) |
 
 Known cases where the face commander differs from MTGJSON's commander zone:
 turtle-power (Leonardo, the Balance; the zone holds Heroes in a Half Shell) and
@@ -606,6 +654,68 @@ Heroes, Secrets of Strixhaven, TMNT, Lorwyn Eclipsed, Edge of Eternities,
 Final Fantasy, Tarkir: Dragonstorm and Aetherdrift. Decks released before
 Foundations (2024-11-15) keep the catalog's long standing figures as they
 are, with no estimate label; tracing them to Wizards sources is deferred.
+
+### Premium editions (Collector's and Game Editions)
+
+Some decks also come as a premium version at a higher price. Each is its own
+catalog entry, placed after its regular deck, priced, charted and listed like
+any deck. Checked on 2026-11-28 in MTGJSON's DeckList, the Card Kingdom
+pricelist and TCGplayer (TCGCSV): no other set in the catalog has one.
+
+| Set | Decks with a Collector's Edition | Release | MSRP (Wizards) |
+|---|---|---|---|
+| Warhammer 40,000 Commander | Forces of the Imperium, Necron Dynasties, The Ruinous Powers, Tyranid Swarm | 2022-10-07 | not published |
+| Modern Horizons 3 | Creative Energy, Eldrazi Incursion, Graveyard Overdrive, Tricky Terrain | 2024-06-14 | not published |
+| Commander: Final Fantasy | Revival Trance, Limit Break, Counter Blitz, Scions & Spellcraft | 2025-06-13 | $149.99 ([Collecting FINAL FANTASY](https://magic.wizards.com/en/news/feature/collecting-final-fantasy)) |
+| Marvel Super Heroes | Avengers Assemble, Wakanda Forever, The Fantastic Four, Doom Prevails | 2026-06-26 | $159.99 ([buyers guide](https://magic.wizards.com/en/news/feature/marvel-super-heroes-buyers-guide)) |
+| Star Trek | Federation Fleet, Klingon Fury, Landing Party, We Are the Borg | 2026-11-13 | $159.99 ([buyers guide](https://magic.wizards.com/en/news/feature/star-trek-buyers-guide)) |
+
+- **Collector's Edition**: id `<regular id>-collectors-edition`, name the
+  regular name plus " Collector's Edition", `edition: "collector"`. Wizards
+  says each holds the same 100 cards as the regular deck, every one foil
+  (surge foil, ripple foil for Modern Horizons 3); MTGJSON's files agree card
+  for card, so the power fields are copied from the regular deck, and its
+  own file gives the foil printings the singles value prices. Its `desc` says
+  what is different, never a copy of the regular text.
+- **Game Edition**: `limit-break-game-edition`, "Limit Break Game Edition",
+  `edition: "game"`, released 2025-12-05, MSRP $99.99 (Wizards'
+  [Collecting FINAL FANTASY](https://magic.wizards.com/en/news/feature/collecting-final-fantasy)
+  and the WPN product record). Wizards says its Limit Break deck is
+  mechanically identical to the original, sold with a traditional foil
+  Cloud, Midgar Mercenary promo card and a code for the FINAL FANTASY VII
+  video game. MTGJSON has no decklist of its own (its sealed product holds
+  the regular deck plus the promo and the code), so it uses the regular file
+  and the regular power fields. **Its card list and singles value are the
+  regular deck's: the promo card and the game code are not in them**, and
+  its `desc` says so.
+- **MSRP**: only Wizards figures (buyers guides, the Collecting FINAL FANTASY
+  article, each confirmed by the WPN product record). Wizards published
+  none for the 8 Warhammer 40,000 and Modern Horizons 3 Collector's
+  Editions, so those entries have no `msrp` (the schema allows that for
+  editions only); the page says "MSRP not published by Wizards" and leaves
+  them out of every MSRP based figure. The Amazon preorder figures some
+  press reported are not used. Wizards priced none of the five cases or
+  displays.
+- **Matching**: see [TCGplayer](#how-decks-and-boxes-are-matched), [Card
+  Kingdom](#card-kingdom), [MTGJSON](#mtgjson) and
+  [Set bundles](#set-bundle-savings-basis); each edition matches only its own
+  products, and every regular deck's output stayed the same when they were
+  added (checked on the same cached inputs).
+- **Singles totals** follow the vendor coverage rule (see [MTGJSON](#mtgjson)):
+  a vendor that prices under 90% of the cards gets no total, which today
+  leaves six Collector's Editions with one vendor's singles value.
+- **Tests**: `edition` and `regularId` come as a pair; `regularId` names a
+  regular deck of the same set; at most one edition of each kind per deck;
+  the id and name carry the edition's suffix; colors and commanders are the
+  regular deck's; each listing carries its own edition's mark and no other.
+  Price checks measured on regular decks (the medians) count regular decks
+  only, and the editions get bands of their own, set from measured data:
+  a Collector's Edition costs 1 to 9 times its regular deck sealed and 1.3
+  to 12 times as TCGplayer singles; the Game Edition stays within 0.8 to 4
+  times the regular deck sealed (1.11 to 1.97 at TCGplayer since release),
+  and its crack entry must equal the regular deck's.
+- **Weekly history**: their `history_long.json` series were backfilled from
+  the stored archives (see [Long price history](#long-price-history-history_longjson)).
 
 **When adding a deck**: take the name, date and MSRP from Wizards; the face
 commander from the box front or product page; `partner`, `altCommanders` and
@@ -726,6 +836,17 @@ history: its pricelist only ever gives today's prices.
   ~/precon-tracker-backups/tcgcsv-archive --out history_long.json` reads
   only the stored archives (it never opens a network connection) and gives a
   byte identical file.
+- **Adding products later**: `--prices` takes a prices file that holds only
+  the new products' records, so only their series are built and every other
+  series is kept as it is. The 20 Collector's Editions and their five
+  bundles were added that way on 2026-11-28, and then the Limit Break Game
+  Edition from a file holding only its TCGplayer record (product 656732):
+  `python3 -I history_long.py backfill --archives
+  ~/precon-tracker-backups/tcgcsv-archive --prices <that file> --decks
+  decks.json --out history_long.json`. It read the 147 stored archives
+  (2024-02-08 to 2026-11-26, no download) and wrote 60 weekly points from
+  2025-10-10 (presale) to 2026-11-27; the other 251 series stayed byte
+  identical.
 
 ---
 
@@ -824,6 +945,13 @@ history: its pricelist only ever gives today's prices.
   must equal the components' total minus the bundle's own payable price;
   bundle and box links must be on the vendor's https host; no generated name
   or label may contain markup or control characters.
+- Premium edition and coverage checks: the catalog rules for `edition` and
+  `regularId` (see [Premium editions](#premium-editions-collectors-and-game-editions));
+  a crack total exactly when its vendor prices at least 90% of the card
+  list's copies, never a sell figure without its total, and card list
+  `totals` equal to the crack entry; at most 3 regular crack entries (or
+  3%) not fully priced, while each premium edition has at least one vendor
+  total and at most half of them lack the other (6 of 21 on 2026-11-14).
 - Checks on the newer data: no card list holds a TCGplayer price the outlier
   guard should have left out (box lists always, since both prices of a pair
   are in one finish; deck rows where an `outliers` entry or a box list of the
@@ -1025,11 +1153,19 @@ longer *fully* independent venues.
 4. **Catalog edges.** The page says "since 2021", but the two Kaldheim
    Commander decks (Elven Empire and Phantom Premonition, 2021-02-05) are not
    in the catalog. Every other Commander deck since 2021 in MTGJSON's
-   DeckList is, apart from Secret Lair decks and Collector's Editions, which
-   are left out on purpose. The four Star Trek decks (2026-11-13) are in the
-   catalog ahead of MTGJSON, which has no decklist for them yet; Marvel
-   Darkhold Destiny (2027-04-09) waits for a TCGplayer product and MSRP. Pre
-   Foundations MSRPs are not yet traced to Wizards sources.
+   DeckList is, apart from Secret Lair decks, which are left out on purpose;
+   the Collector's Editions and the Limit Break Game Edition are in since
+   2026-11-28. Marvel Darkhold Destiny (2027-04-09) waits for a TCGplayer
+   product and MSRP. Pre Foundations MSRPs are not yet traced to Wizards
+   sources. For the regular Warhammer 40,000 decks (49.99 in the catalog)
+   some press says they launched at $59.99, but no Wizards page or WPN
+   record, live or in the Internet Archive, states a price (checked
+   2026-11-28), so the figure stays until a Wizards source turns up.
+5. **Singles values of new premium printings.** MTGJSON maps vendor prices
+   to some premium printings late or never (Card Kingdom: 2% of the
+   Warhammer 40,000 surge foil cards). The coverage rule shows no total
+   rather than a wrong one, so those decks show one vendor's singles value
+   until the other prices 90% of the cards.
 
 **Overall:** a faithful **US realized consensus** view, not a full global
 picture.

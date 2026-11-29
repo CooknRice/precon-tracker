@@ -11,7 +11,7 @@
      exact text between its opening and closing tags), or the browser refuses
      to run the app. A remote prices URL (LIVE_PRICES_REMOTE_URL) would also
      need adding to connect-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ws9SJA+Tj4SvFnf4mjp9s/YU8TIF9sEO3V3eY1nr7UI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NfJFSScwT46iUtTQYqoY1AWmQgDHGwCX/PU6DRiTGxg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>MTG Tracker · Commander Precon, Sealed Box & Bundle Prices</title>
 <meta name="description" content="Daily prices for Magic: The Gathering Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom, with price history and buy signals.">
@@ -194,7 +194,7 @@ h1.title em { font-style: normal; color: var(--burgundy); font-weight: 600; }
   padding: 18px 20px;
   margin-bottom: 24px;
   display: grid;
-  grid-template-columns: 1fr auto auto auto auto;
+  grid-template-columns: 1fr auto auto auto auto auto;
   gap: 12px;
   align-items: end;
   flex-wrap: wrap;
@@ -316,6 +316,8 @@ h1.title em { font-style: normal; color: var(--burgundy); font-weight: 600; }
   /* Off screen cards skip layout and paint until scrolled near. */
   content-visibility: auto;
   contain-intrinsic-size: auto 560px;
+  /* An edition cross link scrolls a card to the top: leave a gap. */
+  scroll-margin-top: 16px;
 }
 .card.owned { background: var(--owned-bg); }
 .card.deal { border-color: rgba(228,185,84,0.28); }
@@ -332,6 +334,51 @@ h1.title em { font-style: normal; color: var(--burgundy); font-weight: 600; }
   color: var(--ink-strong);
 }
 .card-name em { font-style: italic; font-weight: 500; }
+/* A cross link to another edition lands on the card's heading. */
+.card-name:focus { outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 4px; }
+/* Edition label ("Collector's Edition", "Game Edition") after a premium
+   deck's base name, wherever the name shows. Gold outline, no fill, mono
+   caps: told apart from the preorder chip (Inter, sentence case). */
+.ed-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: 0.15em;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-pill);
+  padding: 0 7px;
+  margin-left: 2px;
+}
+/* Links between a deck and its premium versions, under the price. */
+.edition-links {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.ed-link {
+  all: unset;
+  cursor: pointer;
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-decoration-color: var(--paper-line);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.ed-link:hover { text-decoration-color: currentColor; }
+.ed-link:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; border-radius: 3px; }
+.ed-link .ed-price { color: var(--burgundy); }
+.ed-note { font-size: 11px; color: var(--ink-muted); line-height: 1.45; flex-basis: 100%; }
 .card-set {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -475,6 +522,8 @@ h1.title em { font-style: normal; color: var(--burgundy); font-weight: 600; }
   text-decoration: line-through;
   margin-left: 8px;
 }
+/* A premium edition Wizards gave no MSRP: said in words, never struck through. */
+.price-msrp.none { text-decoration: none; font-family: var(--font-ui); font-size: 11px; }
 
 /* Power rating — ScryCheck inline score OR scan link */
 .power-row {
@@ -628,9 +677,10 @@ footer a { color: var(--gold-bright); text-decoration: none; }
 .footer-note { margin-top: 8px; text-transform: none; letter-spacing: 0.02em; line-height: 1.6; max-width: 900px; }
 footer a:hover { text-decoration: underline; color: var(--burgundy); }
 
-/* Between the phone layout and a wide screen the five auto columns need
-   about 900 px and overflowed (889 px of page at 768): let the groups wrap. */
-@media (max-width: 1000px) {
+/* Between the phone layout and a wide screen the six auto columns need
+   about 1,070 px of panel (about 1,170 px of window) and would overflow:
+   let the groups wrap. */
+@media (max-width: 1200px) {
   .filters { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -1114,6 +1164,9 @@ h2.box-heading { font: inherit; }
   /* 40px toggles would overlap at the 26px spacing; keep them side by side. */
   .watch-toggle { right: 58px; }
   .card-top { padding-right: 100px; }
+  /* Edition cross links: taller tap areas that do not overlap. */
+  .edition-links { row-gap: 12px; }
+  .ed-link { padding: 6px 0; margin: -6px 0; }
 }
 
 .theme-toggle {
@@ -2446,6 +2499,14 @@ a.fd-price:hover { text-decoration: underline; }
     </select>
   </div>
   <div class="filter-group">
+    <label class="filter-label" for="editionFilter">Edition</label>
+    <select id="editionFilter" class="filter-select">
+      <option value="all">All editions</option>
+      <option value="regular">Regular decks</option>
+      <option value="premium">Premium editions</option>
+    </select>
+  </div>
+  <div class="filter-group">
     <span class="filter-label" id="colorsLabel">Colors</span>
     <div class="color-filter" id="colorFilter" role="group" aria-labelledby="colorsLabel">
       <button type="button" class="color-btn cb-w" data-color="W" title="White" aria-label="Filter by White" aria-pressed="false">W</button>
@@ -2708,6 +2769,7 @@ a.fd-price:hover { text-decoration: underline; }
   const searchInput = $("search");
   const yearFilter = $("yearFilter");
   const typeFilter = $("typeFilter");
+  const editionFilter = $("editionFilter");
   const colorFilter = $("colorFilter");
   const bracketFilter = $("bracketFilter");
   const watchOnlyChip = $("watchOnlyChip");
@@ -2875,6 +2937,10 @@ a.fd-price:hover { text-decoration: underline; }
       powerBracket: /^B[1-5]$/.test(d.powerBracket || "") ? d.powerBracket : null,
       scryCheckSlug: str(d.scryCheckSlug) || null,
       formerIds: Array.isArray(d.formerIds) ? d.formerIds.filter(x => SLUG_RE.test(x || "")) : [],
+      // A premium version of a regular deck: edition "collector" or "game",
+      // with regularId naming that deck (both or neither, see loadDecks).
+      edition: EDITION_LABEL[d.edition] && SLUG_RE.test(d.regularId || "") ? d.edition : null,
+      regularId: EDITION_LABEL[d.edition] && SLUG_RE.test(d.regularId || "") ? d.regularId : null,
     };
   }
 
@@ -2905,7 +2971,60 @@ a.fd-price:hover { text-decoration: underline; }
     ID_ALIAS = {};
     for (const d of PRECONS) for (const old of d.formerIds) if (!seen.has(old)) ID_ALIAS[old] = d.id;
     KNOWN_IDS = known;
+    // Premium editions by their regular deck. A regularId that names no
+    // regular deck keeps the edition label but links nowhere.
+    PREMIUM_OF = new Map();
+    const regular = new Map(PRECONS.filter(d => !d.edition).map(d => [d.id, d]));
+    for (const d of PRECONS) {
+      if (!d.edition) continue;
+      if (!regular.has(d.regularId)) { console.warn("Premium edition with no regular deck:", d.id); d.regularId = null; continue; }
+      if (!PREMIUM_OF.has(d.regularId)) PREMIUM_OF.set(d.regularId, []);
+      PREMIUM_OF.get(d.regularId).push(d);
+    }
+    for (const list of PREMIUM_OF.values()) list.sort((a, b) => EDITION_ORDER.indexOf(a.edition) - EDITION_ORDER.indexOf(b.edition) || a.name.localeCompare(b.name));
   }
+
+  // ---------- Editions ----------
+  // A Collector's Edition or Game Edition is a premium version of a regular
+  // deck: its own catalog entry (with its own prices, history and card
+  // list), labelled wherever its name shows. Its name already ends with the
+  // label, so plain text (titles, aria labels, sorting, search) carries it;
+  // deckNameHtml shows that part as a badge.
+  const EDITION_LABEL = { collector: "Collector's Edition", game: "Game Edition" };
+  const EDITION_ORDER = ["collector", "game"];
+  let PREMIUM_OF = new Map();   // regular deck id -> its premium editions
+  const editionLabel = d => (d && EDITION_LABEL[d.edition]) || "";
+  const isPremium = d => !!editionLabel(d);
+  const premiumsOf = d => (d && !d.edition && PREMIUM_OF.get(d.id)) || [];
+  const regularOf = d => (d && d.regularId ? PRECONS.find(x => x.id === d.regularId && !x.edition) || null : null);
+  // The name without its edition label ("Limit Break" for "Limit Break
+  // Collector's Edition").
+  function baseName(d) {
+    const l = editionLabel(d);
+    return l && d.name.endsWith(` ${l}`) ? d.name.slice(0, -(l.length + 1)) : d.name;
+  }
+  // The name as HTML: the base name, then the label as a badge. Its text
+  // reads as the full name ("Limit Break Collector's Edition").
+  function deckNameHtml(d) {
+    const l = editionLabel(d);
+    if (!l) return escapeHtml(d.name);
+    return `${escapeHtml(baseName(d))} <span class="ed-badge">${escapeHtml(l)}</span>`;
+  }
+  // The same as DOM nodes, for a title set with textContent.
+  function setDeckTitle(el, d) {
+    const l = editionLabel(d);
+    el.textContent = l ? baseName(d) : d.name;
+    if (!l) return;
+    const b = document.createElement("span");
+    b.className = "ed-badge";
+    b.textContent = l;
+    el.append(" ", b);
+  }
+  // Where an MSRP would show: Wizards published none for some premium
+  // editions (Warhammer 40,000 and Modern Horizons 3 Collector's Editions).
+  // Those decks are left out of every MSRP based figure.
+  const NO_MSRP_TEXT = "MSRP not published by Wizards";
+  const msrpUnpublished = d => !!d && d.msrp == null && isPremium(d);
 
   // The card index is ~440 KB and is only needed by the staple finder, so it
   // is loaded LAZILY on first search rather than blocking first paint.
@@ -3275,6 +3394,7 @@ a.fd-price:hover { text-decoration: underline; }
     const q = searchInput.value.trim().toLowerCase();
     const year = yearFilter.value;
     const type = typeFilter.value;
+    const edition = editionFilter.value;
 
     return PRECONS.filter(d => {
       if (q) {
@@ -3283,6 +3403,8 @@ a.fd-price:hover { text-decoration: underline; }
       }
       if (year !== "all" && !d.releaseDate.startsWith(year)) return false;
       if (type !== "all" && d.setType !== type) return false;
+      if (edition === "regular" && isPremium(d)) return false;
+      if (edition === "premium" && !isPremium(d)) return false;
       if (activeColors.size > 0) {
         // Must include ALL selected colors (intersection match)
         for (const c of activeColors) {
@@ -3457,7 +3579,7 @@ a.fd-price:hover { text-decoration: underline; }
     if (reasons.length === 0) {
       // Say where the price actually is, not a blanket "near MSRP".
       const r = d.msrp ? ep / d.msrp : null;
-      if (r == null) reasons.push("no MSRP to compare against");
+      if (r == null) reasons.push(msrpUnpublished(d) ? NO_MSRP_TEXT : "no MSRP to compare against");
       else if (r > 1.1) reasons.push(`${Math.round((r - 1) * 100)}% above MSRP`);
       else if (r >= 0.9) reasons.push("near MSRP, no real discount");
       else reasons.push(`${Math.round((1 - r) * 100)}% below MSRP`);
@@ -4115,7 +4237,7 @@ a.fd-price:hover { text-decoration: underline; }
     // A sentence for screen readers instead of an unlabelled picture.
     const lo = Math.min(...real.map(p => p.price)), hi = Math.max(...real.map(p => p.price));
     const aria = `Price chart from ${fmtChartDate(points[0].date, "year")} to ${fmtChartDate(end.date, "year")}: from $${first.toFixed(2)} to $${last.toFixed(2)}, low $${lo.toFixed(2)}, high $${hi.toFixed(2)}`
-      + (msrp != null ? `, MSRP $${msrp.toFixed(2)}` : "") + ".";
+      + (msrp != null ? `, MSRP $${msrp.toFixed(2)}` : chartExtra.msrpNone ? `, ${NO_MSRP_TEXT}` : "") + ".";
 
     wrap.innerHTML = `
       <svg class="chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escapeHtml(aria)}">
@@ -4286,12 +4408,13 @@ a.fd-price:hover { text-decoration: underline; }
   // `spec` is the chart's share link form (see dialogParams), or null for a
   // chart with no link; `neutral` colors its change without a verdict.
   let chartBaseSubtitle = "";
-  function showChartModal(title, subtitle, dataFn, range, { spec = null, neutral = false } = {}) {
+  function showChartModal(title, subtitle, dataFn, range, { spec = null, neutral = false, deck = null } = {}) {
     chartDataFn = dataFn;
     chartNeutral = neutral;
     refreshChartData();
     chartCurrentRange = range;
-    $("chartModalTitle").textContent = title;
+    if (deck) setDeckTitle($("chartModalTitle"), deck);
+    else $("chartModalTitle").textContent = title;
     chartBaseSubtitle = subtitle;
     $("chartLongLive").textContent = "";
     $("chartSubtitle").textContent = subtitle;
@@ -4315,7 +4438,8 @@ a.fd-price:hover { text-decoration: underline; }
     chartCurrentNote = typeof data.note === "string" ? data.note : "";
     chartExtra = { long: !!data.long, from: data.from ?? null, msrp: data.msrp ?? null, release: data.release || null,
                    longNote: data.longNote || "", longQuiet: !!data.longQuiet, ckNote: !!data.ckNote,
-                   tcgPoints: Array.isArray(data.tcgPoints) ? data.tcgPoints : null, tcgSubtitle: data.tcgSubtitle || "" };
+                   tcgPoints: Array.isArray(data.tcgPoints) ? data.tcgPoints : null, tcgSubtitle: data.tcgSubtitle || "",
+                   msrpNone: !!data.msrpNone };
   }
 
   function openChart(deckId, range = "all") {
@@ -4329,8 +4453,10 @@ a.fd-price:hover { text-decoration: underline; }
       const tcgLong = withLongHistory(tcgDaily, deckLongKeys(deck));
       return { points: long.points, buy: buyAside(long.points, deckBuy(deck)), long: true, from: long.from,
                msrp: deck.msrp, release: deck.releaseDate || null, ckNote: true,
-               tcgPoints: tcgLong.from != null ? tcgLong.points : null, tcgSubtitle: `${deck.set} · TCGPlayer Market price` };
-    }, range, { spec: { t: "deck", id: deck.id, chart: true } });
+               tcgPoints: tcgLong.from != null ? tcgLong.points : null, tcgSubtitle: `${deck.set} · TCGPlayer Market price`,
+               msrpNone: msrpUnpublished(deck),
+               note: msrpUnpublished(deck) ? `${NO_MSRP_TEXT}, so the chart has no MSRP line.` : "" };
+    }, range, { spec: { t: "deck", id: deck.id, chart: true }, deck });
   }
 
   // Sealed box display names. Boxes are grouped under the Commander deck
@@ -4410,7 +4536,7 @@ a.fd-price:hover { text-decoration: underline; }
 
     const msrpLine = d.msrp
       ? `<span class="price-msrp">MSRP $${d.msrp.toFixed(2)}</span>`
-      : "";
+      : msrpUnpublished(d) ? `<span class="price-msrp none">${NO_MSRP_TEXT}</span>` : "";
 
     const badge = isDeal
       ? `<span class="discount-badge">${pct.toFixed(0)}% off</span>`
@@ -4486,7 +4612,15 @@ a.fd-price:hover { text-decoration: underline; }
         ${vendorLines}`;
     } else {
       const msrpBig = d.msrp ? `$${d.msrp.toFixed(2)}` : "unknown";
-      priceBlock = `
+      priceBlock = msrpUnpublished(d) ? `
+        <div class="price-row">
+          <div>
+            <div class="price-label">No live price today</div>
+            <span class="price-msrp none">${NO_MSRP_TEXT}</span>
+            <span class="price-checkprompt">check vendors below</span>
+          </div>
+        </div>
+        ${vendorLines}` : `
         <div class="price-row">
           <div>
             <div class="price-label">MSRP reference</div>
@@ -4642,7 +4776,7 @@ a.fd-price:hover { text-decoration: underline; }
         <button type="button" class="own-toggle ${isOwned ? 'checked' : ''}" data-id="${d.id}" title="${isOwned ? 'Owned' : 'Mark as owned'}" aria-label="Own ${nm}" aria-pressed="${isOwned}">${isOwned ? '✓' : ''}</button>
         <div class="card-top">
           <div>
-            <h3 class="card-name">${escapeHtml(d.name)}</h3>
+            <h3 class="card-name">${deckNameHtml(d)}</h3>
             <div class="card-setrow">
               <span class="card-colors">${manaPips(d.colors)}</span>
               <span class="card-set">${escapeHtml(d.set)}${d.releaseDate ? ` · ${formatDate(d.releaseDate)}` : ""}</span>
@@ -4655,6 +4789,7 @@ a.fd-price:hover { text-decoration: underline; }
         ${metaBits ? `<div class="card-meta">${metaBits}</div>` : ""}
         ${powerLine}
         ${priceBlock}
+        ${editionLinksHtml(d)}
         ${bundleNote}
         <div class="vendor-row">${vendorBtns}${cardsBtn}</div>
         ${targetLine}
@@ -4664,6 +4799,51 @@ a.fd-price:hover { text-decoration: underline; }
         </label>
       </article>
     `;
+  }
+
+  // Cross links between a regular deck and its premium editions, each with
+  // its headline price (effectivePrice): "Collector's Edition: $133.25" on
+  // the regular card, "Regular edition: $40.12" on a premium one. A link
+  // goes to that deck's card, or to its card list (its chart without one)
+  // when the filters hide the card. A Game Edition also says what its card
+  // list and singles value leave out.
+  function editionLinksHtml(d) {
+    const price = x => { const ep = effectivePrice(x); return ep != null ? `<span class="ed-price">$${ep.toFixed(2)}</span>` : "no price today"; };
+    const link = (x, text) => `<button type="button" class="ed-link" data-edition-go="${x.id}">${text}: ${price(x)}<span class="sr-only">, go to ${escapeHtml(x.name)}</span></button>`;
+    const bits = [];
+    if (isPremium(d)) {
+      const r = regularOf(d);
+      if (r) bits.push(link(r, "Regular edition"));
+    } else {
+      for (const x of premiumsOf(d)) bits.push(link(x, escapeHtml(editionLabel(x))));
+    }
+    if (d.edition === "game") bits.push(`<span class="ed-note">${escapeHtml(GAME_EDITION_NOTE)}</span>`);
+    return bits.length ? `<div class="edition-links">${bits.join("")}</div>` : "";
+  }
+  const GAME_EDITION_NOTE = "The promo card and the game code in this box are not in its card list or its singles value.";
+  // Follow a cross link: scroll to the deck's card and focus its heading,
+  // or open its card list (else its chart) when the filters hide the card.
+  function goToEdition(id) {
+    const card = [...grid.querySelectorAll("article[data-id]")].find(c => c.dataset.id === id);
+    if (card && !card.hidden) {
+      const head = card.querySelector(".card-name");
+      // A card already in full view (often the next one in the row) stays
+      // put; otherwise its top comes to the top of the window.
+      const box = card.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > innerHeight) {
+        const smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        card.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
+      }
+      // Focusable only while it holds focus, so a click on the name still
+      // opens the card list (the grid handler skips anything with a tabindex).
+      if (head) {
+        head.tabIndex = -1;
+        head.addEventListener("blur", () => head.removeAttribute("tabindex"), { once: true });
+        head.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (!openDeckCards(id)) openChart(id);
   }
 
   // The grid holds EVERY deck, in sort order, and filters only hide cards
@@ -4763,7 +4943,7 @@ a.fd-price:hover { text-decoration: underline; }
   // Controls are found by role, not position, since a card's controls change
   // (watching adds the target input).
   const CARD_CONTROLS = [".watch-toggle", ".own-toggle", "input[data-target]", "input[data-compare]", ".own-chip",
-    "[data-chart-trigger]", "[data-bundle-chart]", ".power-scan", ".vendor-btn", ".view-cards", ".price-label a"];
+    "[data-chart-trigger]", "[data-bundle-chart]", ".power-scan", ".vendor-btn", ".view-cards", ".price-label a", ".ed-link"];
   function focusedCardControl() {
     const el = document.activeElement;
     const card = el && el !== document.body && grid.contains(el) ? el.closest("article[data-id]") : null;
@@ -5147,7 +5327,7 @@ a.fd-price:hover { text-decoration: underline; }
         return `
         <div class="staple-row" data-fk="d-${d.id}" data-staple-id="${d.id}" role="button" tabindex="0">
           <div>
-            <div class="staple-row-name">${escapeHtml(d.name)}<span class="sr-only">, open price history</span></div>
+            <div class="staple-row-name">${deckNameHtml(d)}<span class="sr-only">, open price history</span></div>
             <div class="staple-row-set">${escapeHtml(d.set)}${vendor ? ` · ${escapeHtml(vendor)}` : ""}${copy ? ` · ${copy}` : ""}</div>
           </div>
           <div class="staple-row-price">${ep != null ? $2(ep) : "no price"}</div>
@@ -5656,7 +5836,7 @@ a.fd-price:hover { text-decoration: underline; }
             const diff = r.diff == null ? "n/a" : r.diff >= 0 ? `${$2(r.diff)} more than the deck` : `${$2(-r.diff)} less than the deck`;
             const list = r.names.length > 6 ? `${r.names.slice(0, 6).join(", ")} and ${r.names.length - 6} more` : r.names.join(", ");
             return `<tr>
-              <th scope="row" data-label="Precon"><button type="button" class="plan-deck" data-fk="pd${j}" data-plan-deck="${r.d.id}">${escapeHtml(r.d.name)}<span class="sr-only">, open its card list</span></button><span class="plan-set">${escapeHtml(r.d.set)}</span><span class="plan-names">${escapeHtml(list)}</span></th>
+              <th scope="row" data-label="Precon"><button type="button" class="plan-deck" data-fk="pd${j}" data-plan-deck="${r.d.id}">${deckNameHtml(r.d)}<span class="sr-only">, open its card list</span></button><span class="plan-set">${escapeHtml(r.d.set)}</span><span class="plan-names">${escapeHtml(list)}</span></th>
               <td data-label="Covers"><span>${r.copies} of your ${P.wantedCopies} ${P.wantedCopies === 1 ? "card" : "cards"}</span></td>
               <td data-label="Your cards in it" class="plan-num"><span>${$2(r.value)}</span></td>
               <td data-label="Deck price" class="plan-num"><span>${r.price != null ? `${$2(r.price)}<span class="plan-vendor">${escapeHtml(r.vendor)}</span>` : "no price today"}</span></td>
@@ -5748,7 +5928,7 @@ a.fd-price:hover { text-decoration: underline; }
     const d = top.d;
     // Top 3 reasons keep the line readable.
     const why = top.reasons.slice(0, 3).join('<span class="dod-sep">·</span>') || "best overall value today";
-    const msrp = d.msrp ? `<span class="dod-msrp">$${d.msrp.toFixed(2)}</span> MSRP` : "";
+    const msrp = d.msrp ? `<span class="dod-msrp">$${d.msrp.toFixed(2)}</span> MSRP` : msrpUnpublished(d) ? NO_MSRP_TEXT : "";
     el.hidden = false;
     // The whole banner opens the chart on click; keyboard and screen reader
     // users get a real button on the deck name, so the reasons and price
@@ -5757,7 +5937,7 @@ a.fd-price:hover { text-decoration: underline; }
     el.innerHTML = `
       <h2 class="dod-flag" id="dodFlag">★ Deal of the day</h2>
       <div class="dod-main">
-        <div class="dod-name"><button type="button" class="dod-open">${escapeHtml(d.name)}<span class="sr-only">, open price history</span></button></div>
+        <div class="dod-name"><button type="button" class="dod-open">${deckNameHtml(d)}<span class="sr-only">, open price history</span></button></div>
         <div class="dod-why">${why}</div>
       </div>
       <div class="dod-price">
@@ -5783,7 +5963,7 @@ a.fd-price:hover { text-decoration: underline; }
       let score = disc + (atLow ? 25 : nearLow ? 15 : 0) + (arb && arb.profitable ? Math.min(arb.margin, 30) * 0.4 : 0);
       if (score < 8) continue;
       const tag = disc >= 12 ? `${disc.toFixed(0)}% off` : atLow ? `${getPriceStats(d).days} day low` : nearLow ? "near low" : "good value";
-      items.push({ kind: "deck", id: d.id, name: d.name, price: ep, tag, score });
+      items.push({ kind: "deck", id: d.id, name: d.name, nameHtml: deckNameHtml(d), price: ep, tag, score });
     }
 
     // Boxes: value = EV over price (how much singles exceed box cost).
@@ -5825,7 +6005,7 @@ a.fd-price:hover { text-decoration: underline; }
     const kindLabel = { deck: "Deck", box: "Box", bundle: "Bundle" };
     const inner = x => `
         <span class="uf-kind uf-${x.kind}">${kindLabel[x.kind]}</span>
-        <span class="bd-name">${escapeHtml(x.name)}</span>
+        <span class="bd-name">${x.nameHtml || escapeHtml(x.name)}</span>
         <span class="bd-price">$${x.price.toFixed(2)} <span class="bd-disc">${escapeHtml(x.tag)}</span></span>`;
     grid.innerHTML = top.map(x => x.kind === "bundle"
       ? `<a class="best-deal uf-item" href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer">${inner(x)}</a>`
@@ -6541,7 +6721,8 @@ a.fd-price:hover { text-decoration: underline; }
     const modal = $("cardsModal"), v = CARD_VIEW;
     Object.assign(v, { mode, file, kind, deck, data: null, packs: null, entries: [], shown: [], drawn: 0 });
     v.badImages.clear();
-    $("cardsModalTitle").textContent = title;
+    if (deck) setDeckTitle($("cardsModalTitle"), deck);
+    else $("cardsModalTitle").textContent = title;
     fillCardActions();
     openModal(modal, $("cardsModalClose"));
     modal.scrollTop = 0;
@@ -6684,8 +6865,15 @@ a.fd-price:hover { text-decoration: underline; }
       // Copies with no price at a vendor are not in that vendor's total.
       const lacking = pick => data.entries.reduce((s, e) => s + (pick(e) == null ? e.qty : 0), 0);
       const noTcg = lacking(e => e.tcg), noCk = lacking(e => e.ck);
-      const gaps = [noTcg ? `${noTcg} at TCGPlayer` : "", noCk ? `${noCk} at Card Kingdom` : ""].filter(Boolean);
+      // The scraper gives no vendor total when that vendor prices too few of
+      // the copies (under 90%), rather than a partial sum: say how few.
+      const copies = data.entries.reduce((s, e) => s + e.qty, 0);
+      const thin = (total, missing, name) => total == null && missing > 0 && missing < copies ? `No ${name} total: it prices only ${copies - missing} of the ${copies} cards.` : "";
+      const thinTcg = thin(tcg, noTcg, "TCGPlayer"), thinCk = thin(ck, noCk, "Card Kingdom");
+      const gaps = [noTcg && !thinTcg ? `${noTcg} at TCGPlayer` : "", noCk && !thinCk ? `${noCk} at Card Kingdom` : ""].filter(Boolean);
       if (gaps.length) notes.push(`The totals leave out cards with no price: ${gaps.join(", ")}.`);
+      notes.push(...[thinTcg, thinCk].filter(Boolean));
+      if (v.deck && v.deck.edition === "game") notes.push(GAME_EDITION_NOTE);
       const odd = data.entries.filter(e => e.tcg == null && e.outlier).length;
       if (odd) notes.push(`${odd === 1 ? "1 card's TCGPlayer price is" : `${odd} cards' TCGPlayer prices are`} left out as unreliable (marked n/a*): ${odd === 1 ? "its" : "each"} card says why.`);
       extra = deckProfileHtml(data.entries);
@@ -7607,7 +7795,7 @@ a.fd-price:hover { text-decoration: underline; }
     const dollars = v => v == null || !isFinite(v) ? NA : `$${v.toFixed(2)}`;
     const muted = t => `<span style="color:var(--ink-muted); font-size:11px;">${t}</span>`;
 
-    const headers = decks.map(d => `<th class="deck-h">${escapeHtml(d.name)}</th>`).join("");
+    const headers = decks.map(d => `<th class="deck-h">${deckNameHtml(d)}</th>`).join("");
     const rows = [
       ["Set", decks.map(d => escapeHtml(d.set))],
       ["Released", decks.map(d => isPreorder(d) ? `${formatDate(d.releaseDate)}<br>${muted(preorderText(d.releaseDate))}` : formatDate(d.releaseDate))],
@@ -7617,7 +7805,7 @@ a.fd-price:hover { text-decoration: underline; }
         const main = escapeHtml(d.commander) + (d.partner ? ` &amp; ${escapeHtml(d.partner)}` : "");
         return d.altCommanders.length ? `${main}<br>${muted(`Alt: ${d.altCommanders.map(escapeHtml).join(" · ")}`)}` : main;
       })],
-      ["MSRP", decks.map(d => d.msrp ? dollars(d.msrp) : NA)],
+      ["MSRP", decks.map(d => d.msrp ? dollars(d.msrp) : msrpUnpublished(d) ? muted("not published by Wizards") : NA)],
       ["Best price", decks.map((d, i) => {
         const bv = bestVendorPrice(d);
         const ep = bv ? bv.best.price : null;
@@ -7665,7 +7853,7 @@ a.fd-price:hover { text-decoration: underline; }
   }
 
   // ---------- URL state (shareable filters) ----------
-  // Encodes search/year/type/colors/brackets/sort into ?q=...&year=2026 etc.
+  // Encodes search/year/type/edition/colors/brackets/sort into ?q=...&year=2026 etc.
   // Read on init, written on every filter change.
   function readUrlState() {
     const params = new URLSearchParams(window.location.search);
@@ -7675,6 +7863,8 @@ a.fd-price:hover { text-decoration: underline; }
     if (year && [...yearFilter.options].some(o => o.value === year)) yearFilter.value = year;
     const type = params.get("type");
     if (type && [...typeFilter.options].some(o => o.value === type)) typeFilter.value = type;
+    const edition = params.get("edition");
+    if (edition === "regular" || edition === "premium") editionFilter.value = edition;
     const sort = params.get("sort");
     if (sort && [...sortSelect.options].some(o => o.value === sort)) sortSelect.value = sort;
     const colors = (params.get("colors") || "").split("").filter(c => "WUBRGC".includes(c));
@@ -7709,6 +7899,7 @@ a.fd-price:hover { text-decoration: underline; }
     if (q) params.set("q", q);
     if (yearFilter.value !== "all") params.set("year", yearFilter.value);
     if (typeFilter.value !== "all") params.set("type", typeFilter.value);
+    if (editionFilter.value !== "all") params.set("edition", editionFilter.value);
     if (sortSelect.value !== "releaseDesc") params.set("sort", sortSelect.value);
     if (activeColors.size > 0) params.set("colors", [...activeColors].sort().join(""));
     if (activeBrackets.size > 0) params.set("brackets", [...activeBrackets].sort().join(","));
@@ -8343,8 +8534,10 @@ a.fd-price:hover { text-decoration: underline; }
       figs.push(`<span>vs paid <strong class="${d > 0.005 ? "col-up" : d < -0.005 ? "col-down" : ""}">${d >= 0 ? "+" : "−"}${$2(Math.abs(d))}</strong></span>`);
     }
     const placeholder = x.kind === "deck" && x.deck && x.deck.msrp != null ? `MSRP ${x.deck.msrp.toFixed(2)}` : "not entered";
+    // A deck's Paid starts at its MSRP; with none published it starts empty.
+    if (x.kind === "deck" && msrpUnpublished(x.deck)) figs.push(`<span class="col-quiet">${NO_MSRP_TEXT}</span>`);
     return `<li class="col-item" data-col-key="${key}">
-      <div class="col-name"><span class="uf-kind uf-${x.kind}">${kindLabel}</span> <span class="col-title">${nm}</span></div>
+      <div class="col-name"><span class="uf-kind uf-${x.kind}">${kindLabel}</span> <span class="col-title">${x.kind === "deck" && x.deck ? deckNameHtml(x.deck) : nm}</span></div>
       <div class="col-fields">
         <label class="col-field"><span class="col-flabel">Copies${ctx}</span><input type="number" class="search-input col-input" data-col-field="qty" value="${item.qty}" min="1" max="${COLLECTION_MAX_QTY}" step="1" inputmode="numeric" autocomplete="off"></label>
         <label class="col-field"><span class="col-flabel">Paid each, $${ctx}</span><input type="number" class="search-input col-input" data-col-field="paid" value="${item.paid != null ? item.paid.toFixed(2) : ""}" min="0" max="${COLLECTION_MAX_PAID}" step="0.01" inputmode="decimal" placeholder="${escapeHtml(placeholder)}" autocomplete="off"></label>
@@ -8630,7 +8823,8 @@ a.fd-price:hover { text-decoration: underline; }
   }
   function sinceLineHtml(x, i) {
     const num = (v, now, good) => `<span class="since-num${now ? " now" : ""}${good ? " good" : ""}">$${v.toFixed(2)}</span>`;
-    const name = `<button type="button" class="since-open" data-since="${i}">${escapeHtml(x.name)}<span class="sr-only">, open its price chart</span></button>`;
+    const d = x.open && x.open.t === "deck" ? deckById(x.open.id) : null;
+    const name = `<button type="button" class="since-open" data-since="${i}">${d ? deckNameHtml(d) : escapeHtml(x.name)}<span class="sr-only">, open its price chart</span></button>`;
     if (x.kind === "target") return `${name} reached your ${num(x.target)} target: ${num(x.now, true, true)}, from ${num(x.then)}`;
     if (x.kind === "new") return `${name}: prices recorded only since ${escapeHtml(releaseDayText(x.since))}, now ${num(x.now, true)}`;
     if (x.kind === "low") return `${name} is at a new ${x.days} day low: from ${num(x.then)} to ${num(x.now, true, true)}`;
@@ -8673,9 +8867,9 @@ a.fd-price:hover { text-decoration: underline; }
     };
   }
 
-  // "2 with no live price, 1 MSRP unknown"
+  // "2 with no live price, 1 with no MSRP published"
   function missingText(noPrice, noMsrp) {
-    return [noPrice ? `${noPrice} with no live price` : "", noMsrp ? `${noMsrp} MSRP unknown` : ""].filter(Boolean).join(", ");
+    return [noPrice ? `${noPrice} with no live price` : "", noMsrp ? `${noMsrp} with no MSRP published` : ""].filter(Boolean).join(", ");
   }
 
   function renderStats() {
@@ -8783,6 +8977,7 @@ a.fd-price:hover { text-decoration: underline; }
     searchInput.addEventListener("input", onSearchInput);
     yearFilter.addEventListener("change", refresh);
     typeFilter.addEventListener("change", refresh);
+    editionFilter.addEventListener("change", refresh);
     sortSelect.addEventListener("change", refreshSort);
 
     colorFilter.addEventListener("click", e => {
@@ -8829,6 +9024,7 @@ a.fd-price:hover { text-decoration: underline; }
       searchInput.value = "";
       yearFilter.value = "all";
       typeFilter.value = "all";
+      editionFilter.value = "all";
       sortSelect.value = "releaseDesc";
       activeColors.clear();
       activeBrackets.clear();
@@ -8880,6 +9076,8 @@ a.fd-price:hover { text-decoration: underline; }
         patchCards([id]);
         return;
       }
+      const edBtn = e.target.closest("[data-edition-go]");
+      if (edBtn) { goToEdition(edBtn.dataset.editionGo); return; }
       const bundleBtn = e.target.closest("[data-bundle-chart]");
       if (bundleBtn) { openBundleChart(bundleBtn.dataset.bundleChart); return; }
       const sparkBtn = e.target.closest("[data-chart-trigger]");

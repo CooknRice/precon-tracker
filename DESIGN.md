@@ -100,8 +100,9 @@ enough for their dark letters to clear 4.5:1:
 - **Burgundy** = money. Live prices, the Deal of the Day price, discount badges,
   today's price marker on charts.
 - **Gold** = interactive or featured. Links, hovers, focus rings, the
-  "DEAL OF THE DAY" chip, and the preorder chip and box set preorder date
-  (outlined or text, never a fill). Use `--gold-fill` for a fill under dark text, never
+  "DEAL OF THE DAY" chip, the preorder chip and box set preorder date, and
+  the edition badge and edition cross links (outlined or text, never a
+  fill). Use `--gold-fill` for a fill under dark text, never
   `--gold`.
 - **Sage / success** = positive value. Savings, near low and the low badge,
   "profit to crack", owned and watchlist state, EV that beats the box price.
@@ -150,7 +151,8 @@ Three families, loaded from Google Fonts:
   `background-attachment: fixed`. Keep new full bleed surfaces transparent so
   it shows through.
 - **Mobile:** single column with no horizontal scroll down to 320px. Control
-  rows wrap, `.sort-wrap` keeps its label on one line, and selects are capped at
+  rows wrap (the six filter columns only from 1,201 px; below that the groups
+  wrap in columns of at least 220 px), `.sort-wrap` keeps its label on one line, and selects are capped at
   `max-width: 100%`. On coarse pointers the own, watch, theme and color buttons
   grow to 40px touch targets.
 - **Motion:** a `prefers-reduced-motion: reduce` block turns off animations
@@ -329,7 +331,9 @@ logic is in the inline `<script>`.
     `.col-input` for Copies, Paid each and Opened, and `.col-remove`;
     `.col-figs` with `.col-money`, `.col-quiet`, `.col-up`, `.col-down`).
     Fields save on change; a value that fails its check is put back with a
-    note in `.col-status`. A deck's Paid starts at its MSRP. Removing the
+    note in `.col-status`. A deck's Paid starts at its MSRP (empty, with
+    "MSRP not published by Wizards" among its figures, for a premium
+    edition without one). Removing the
     last item hides the panel, moves focus to the stats heading and says so
     in `#collectionGone` (an sr only status after the panel). An Own button
     keeps its place on screen when the panel above appears or goes, also
@@ -400,6 +404,42 @@ logic is in the inline `<script>`.
   chart opens), and "saves $X" only when the saving rounds to at least
   $0.01, with the basis of the saving (each deck at the lower of TCGplayer
   Market and Card Kingdom in stock, with the parts in its tooltip).
+- **Premium editions** (catalog `edition` "collector" or "game" with
+  `regularId`, the regular deck it is a version of; see Tech context). Each
+  is its own deck card with its own prices, history, singles, profile,
+  exits, card list, collection item, compare column and share link, like any
+  deck.
+  - `.ed-badge`: the label ("Collector's Edition", "Game Edition") as a gold
+    outlined pill in mono caps, after the base name, wherever a deck name
+    shows: the card's `h3.card-name`, the chart and card list dialog titles,
+    compare headers, finder and planner rows, Deal of the Day, the best buys
+    feed, the since strip and the collection list. `deckNameHtml(d)` builds
+    it (the name's text still reads in full, "Limit Break Collector's
+    Edition", for screen readers, search, sorting and plain text titles such
+    as aria labels and the link notice); `setDeckTitle` does the same with
+    DOM nodes for the dialog titles. The name in `decks.json` already ends
+    with the label, so text that shows only the name carries it too.
+  - `.edition-links` under the price block: on a regular deck one `.ed-link`
+    button per premium edition ("Collector's Edition: $214.20", "Game
+    Edition: no price today"; Limit Break has two), on a premium deck
+    "Regular edition: $48.13". The figure is that deck's headline price
+    (`effectivePrice`, `.ed-price` in `--burgundy`). A link scrolls to the
+    other deck's card (smooth unless reduced motion; a card already in full
+    view stays put) and focuses its heading, which gets `tabindex="-1"` only
+    until it loses focus, so a click on a name still opens the card list.
+    When the filters hide that card the link opens its card list instead
+    (its chart when it has none). On coarse pointers the links get taller,
+    non overlapping tap areas.
+  - A Game Edition adds `.ed-note`: its promo card and game code are not in
+    its card list or its singles value. The card list header repeats it.
+  - **No MSRP:** Wizards published none for the Warhammer 40,000 and Modern
+    Horizons 3 Collector's Editions. Wherever an MSRP would show, the page
+    says "MSRP not published by Wizards" (`.price-msrp.none`, not struck
+    through; the buy signal reason; Deal of the Day; compare; a chart note
+    and the chart's aria label; the collection item, whose Paid then starts
+    empty). Those decks are left out of every MSRP based figure (discount,
+    discount badge and sort, buy signal discount points, the best discount
+    and owned MSRP stats, which count them as "with no MSRP published").
 - **Preorder label**: a deck whose `releaseDate` is after the visitor's local
   today is a preorder. Its `.price-label` leads with "Preorder" instead of
   "Live", and `.signals-row` shows a `.preorder-chip` ("Preorder · releases
@@ -449,9 +489,14 @@ logic is in the inline `<script>`.
 ### Filters and controls
 - `.filters` / `.filter-group` / `.filter-label` / `.search-input` /
   `.filter-select` / `.sort-wrap` / `.sort-select` / `.count-line` /
-  `.reset-btn` / `.scope-chip`. Every control has a label. Five columns
-  above 1000 px, wrapping columns of at least 220 px from 721 to 1000 px
-  (the five auto columns overflowed at tablet width), one column below.
+  `.reset-btn` / `.scope-chip`. Every control has a label. Six columns
+  above 1200 px, wrapping columns of at least 220 px from 721 to 1200 px
+  (the six auto columns need about 1,170 px of window), one column below.
+- Edition filter `#editionFilter` (a labelled select): All editions (the
+  default), Regular decks, Premium editions (Collector's and Game
+  Editions). It is kept in the address as `edition=regular` or
+  `edition=premium` beside the other filters, combines with them, the
+  search and the sort, and Reset filters clears it.
 - Color filter: `.color-filter` / `.color-btn` / `.cb-w|u|b|r|g|c`.
 - Power filter: `.bracket-filter` / `.bracket-chip` / `.power-bracket`.
 - Toggle buttons (color, bracket, scope, chart range) use `aria-pressed`.
@@ -500,6 +545,7 @@ logic is in the inline `<script>`.
     on the disabled button. Axes past about 8 months label months with
     years.
   - `.msrp-line` (dashed `--ink-muted`, labelled "MSRP $59.99", decks only,
+    none for a deck without an MSRP, whose chart note says why,
     inside the y range) and `.release-line` (dotted `--sage`, "Release Mar
     8, 2024"; presale points can sit before it). Labels are
     `.chart-mark-label`. No trend line, no forecast.
@@ -543,6 +589,11 @@ logic is in the inline `<script>`.
     as unreliable." The preview shows the same sentence (`.cv-pv-outlier`)
     and the list header counts such cards. The wording says what was
     matched to the card, never that this printing is listed at that price.
+  - A vendor total the deck file gives as null while some of its cards
+    have that vendor's price (the scraper leaves a total out when the
+    vendor prices under 90% of the copies) reads n/a with a note: "No Card
+    Kingdom total: it prices only 2 of the 100 cards." The "totals leave
+    out" note then names only vendors that have a total.
   - **Deck header strip** `.cv-profile` (three `.cv-pf-block` sections, each
     with an `h3.cv-pf-label`): the mana curve of the nonland cards
     (`.cv-curve`, one `.cv-curve-col` per mana value 0 to 7+, bars in a
@@ -676,7 +727,10 @@ logic is in the inline `<script>`.
   bundle since Feb 2024, loaded when a chart opens), `cards_index.json`
   (card to decks) and `box_index.json` (card to box types with the chance
   per pack, about 2.2 MB, loaded with it by the finder, the planner and the
-  first card preview), `decks.json` (catalog). Regenerated daily
+  first card preview), `decks.json` (catalog; a premium edition has
+  `edition` and `regularId`, and may have no `msrp`; `normalizeDeck` keeps
+  both fields only together, and `loadDecks` drops a `regularId` that names
+  no regular deck, keeping the label without cross links). Regenerated daily
   at 01:23 UTC by `scrape_prices.py` in GitHub Actions; served by GitHub Pages
   (`.nojekyll`, so these `.md` files are served raw, never as `.html`). How each
   number is computed is in `DATA-SOURCES.md`.

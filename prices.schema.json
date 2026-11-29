@@ -52,14 +52,16 @@
               "number",
               "null"
             ],
-            "minimum": 0
+            "minimum": 0,
+            "description": "Singles total at TCGplayer retail. Null, like sell_tcg, when TCGplayer prices fewer than 90% of the deck's card copies (scrape_prices.VENDOR_MIN_COVERAGE)."
           },
           "cardkingdom": {
             "type": [
               "number",
               "null"
             ],
-            "minimum": 0
+            "minimum": 0,
+            "description": "Singles total at Card Kingdom retail. Null, like sell_cardkingdom, when Card Kingdom prices fewer than 90% of the deck's card copies (scrape_prices.VENDOR_MIN_COVERAGE)."
           },
           "sell_tcg": {
             "type": [
