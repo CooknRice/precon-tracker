@@ -1358,6 +1358,7 @@ def fetch_crack_values(decks: list, session: requests.Session,
     # 1. Pull each deck's card list (uuid + count). Collect unique uuids.
     deck_cards: dict[str, list] = {}
     deck_rows: dict[str, list] = {}   # card list rows, in step with deck_cards
+    deck_ck_ids: dict[str, list] = {}  # CK product id of each card's own finish, in step
     need_uuids: set = set()
     for d in decks:
         fn = deck_map.get(d["id"])
@@ -1376,6 +1377,7 @@ def fetch_crack_values(decks: list, session: requests.Session,
         body = dj.get("data", {})
         cards = []
         rows = []
+        ck_ids = []
         # A Collector's Edition holds every card in its premium finish, and
         # most of its cards are printings with a nonfoil finish too: while
         # TCGplayer has no market price for a new surge foil yet (the Star
@@ -1399,8 +1401,13 @@ def fetch_crack_values(decks: list, session: requests.Session,
                     cards.append((u, cnt, nm, is_basic, fins))
                     need_uuids.add((u, fins))
                     rows.append(deck_card_row(c, cnt, board))
+                    # The copy in the box is what can be sold: its own finish.
+                    idf = c.get("identifiers") if isinstance(c.get("identifiers"), dict) else {}
+                    ck_ids.append(idf.get("cardKingdomEtchedId" if etched else
+                                          "cardKingdomFoilId" if foil else "cardKingdomId"))
         deck_cards[d["id"]] = cards
         deck_rows[d["id"]] = rows
+        deck_ck_ids[d["id"]] = ck_ids
         time.sleep(0.05)
 
     # 2. Download today's prices once; keep only the printings we need (both
@@ -1433,12 +1440,14 @@ def fetch_crack_values(decks: list, session: requests.Session,
         price_by_uuid[(u, fins)] = (tcg_retail, ck_retail, ck_buylist)
         finish_by_uuid[(u, fins)] = FINISH_NAMES[tcg_fin or ck_fin or fins[0]]
     # Keep the AllPrices cache (shared with the box-EV phase); don't free it.
+    ck_offers = fetch_ck_singles_offers(session) if budget_left() > 0 else None
 
     # 3. Sum per deck. Two sides:
     #    BUY  = retail (what the cards cost to acquire) — tcg + cardkingdom.
     #    SELL = what you'd get cracking to sell:
-    #             - cardkingdom: REAL Card Kingdom buylist (only ~60% of cards
-    #               are buyable; bulk commons/basics are genuinely $0 sell).
+    #             - cardkingdom: Card Kingdom's live cash buylist from its own
+    #               pricelist (ck_buylist_total): only cards CK is buying
+    #               today, up to the copies it wants; the rest are $0.
     #             - tcgplayer: estimated at TCG_SELL_RATE of TCG retail, since
     #               MTGJSON carries no TCGPlayer buylist. Clearly flagged.
     results: dict = {}
@@ -1464,8 +1473,6 @@ def fetch_crack_values(decks: list, session: requests.Session,
             if ck_r is not None:
                 ck_buy += ck_r * cnt
                 ck_n += cnt
-            if ck_bl is not None:
-                ck_sell += ck_bl * cnt  # cards CK won't buy simply add $0
             if tcg_r is None and ck_r is None:
                 missing += cnt
             if is_basic and finish_by_uuid.get((u, fins)) == "nonfoil":
@@ -1489,6 +1496,10 @@ def fetch_crack_values(decks: list, session: requests.Session,
             contributors.sort(key=lambda x: -x[0])
             top_cards = [{"name": nm, "price": round(p, 2)} for p, nm in contributors[:4]]
             card_count = sum(cnt for _, cnt, _, _, _ in cards)
+            # Card Kingdom's cash for the cards it is buying today (live
+            # pricelist); cards it is not buying add $0.
+            if ck_offers is not None:
+                ck_sell = ck_buylist_total(zip(deck_ck_ids.get(did) or [], (c[1] for c in cards)), ck_offers)
             # A vendor that prices too few of the copies gets no total and no
             # sell figure, rather than a partial sum that reads as cheap.
             tcg_ok = vendor_covers(tcg_n + tcg_free, card_count)
@@ -2072,10 +2083,70 @@ def compute_box_ev(set_name: str, setcode_map: dict, session: requests.Session,
 # free, no-auth JSON pricelist of sealed product — the intended programmatic
 # surface, and a known MTGJSON upstream. We use it as a real second vendor for
 # the precon DECKS (re-enabling the cardkingdom column) and for the sealed BOXES
-# we already track via TCGPlayer. Singles come from MTGJSON, so we skip CK's
-# (66 MB) singles pricelist and fetch only the small (~0.5 MB) sealed one.
+# we already track via TCGPlayer. Singles retail prices come from MTGJSON; the
+# large singles pricelist is read only for the live buylist (CK_SINGLES_URL).
 CK_SEALED_URL = "https://api.cardkingdom.com/api/sealed_pricelist"
 CK_WEB_BASE = "https://www.cardkingdom.com"
+# CK's singles pricelist (about 70 MB, the same free API), read once a run for
+# one purpose: the singles sell figure (crack sell_cardkingdom) counts only the
+# cards Card Kingdom is buying today, at its own price, up to the copies it
+# wants. MTGJSON's Card Kingdom buylist is a day old and keeps cards CK has
+# stopped buying: on 2026-12-02 it gave a buy price for 121 deck rows CK was
+# not buying and none for 380 rows it was.
+CK_SINGLES_URL = "https://api.cardkingdom.com/api/v2/pricelist"
+
+
+def ck_singles_offers(data) -> dict:
+    """{CK product id (str): (cash price, copies wanted)} for every single
+    Card Kingdom is buying in its pricelist `data`: price_buy above 0 and
+    qty_buying above 0. Pure, so the tests can compile it alone."""
+    import math
+    out = {}
+    rows = data.get("data") if isinstance(data, dict) else None
+    for e in rows if isinstance(rows, list) else []:
+        if not isinstance(e, dict) or e.get("id") is None:
+            continue
+        try:
+            price, qty = float(e.get("price_buy")), float(e.get("qty_buying"))
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(price) and math.isfinite(qty) and price > 0 and qty >= 1:
+            out[str(e["id"])] = (round(price, 2), int(qty))
+    return out
+
+
+def ck_buylist_total(items, offers: dict) -> float:
+    """Cash Card Kingdom pays for a deck's cards: for each (CK id, copies)
+    the offer times the copies, at most the copies CK wants of that card
+    (shared across rows of the same card). A card CK is not buying adds
+    nothing. Pure, so the tests can compile it alone."""
+    left, total = {}, 0.0
+    for ck_id, copies in items:
+        offer = offers.get(str(ck_id)) if ck_id else None
+        if not offer:
+            continue
+        price, wanted = offer
+        n = min(copies, left.setdefault(str(ck_id), wanted))
+        left[str(ck_id)] -= n
+        total += price * n
+    return total
+
+
+def fetch_ck_singles_offers(session: requests.Session) -> dict | None:
+    """Card Kingdom's live singles offers (ck_singles_offers), or None when
+    the pricelist cannot be read: then no deck gets a Card Kingdom sell
+    figure, rather than one that counts cards CK is not buying."""
+    try:
+        data = loads_finite(_get_body(CK_SINGLES_URL, session))
+        offers = ck_singles_offers(data)
+    except Exception as e:
+        print(f"  crack: CK singles pricelist fetch failed (no CK sell figures today): {e}", flush=True)
+        return None
+    if not offers:
+        print("  crack: CK singles pricelist lists no offers (no CK sell figures today)", flush=True)
+        return None
+    print(f"  crack: CK buying {len(offers)} singles today", flush=True)
+    return offers
 
 
 def _ck_price(v) -> float | None:

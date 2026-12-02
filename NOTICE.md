@@ -49,9 +49,10 @@ Source: [mtgjson/mtgjson LICENSE.txt](https://github.com/mtgjson/mtgjson/blob/ma
   adds that a link thanking TCGCSV is always appreciated, so: thank you,
   [TCGCSV](https://tcgcsv.com/). Its FAQ in turn thanks Hoodwill for sharing
   some of the price data they have recorded.
-- **Card Kingdom** prices, stock and sealed buylist offers, from Card
-  Kingdom's public
-  [sealed pricelist](https://api.cardkingdom.com/api/sealed_pricelist). The
+- **Card Kingdom** prices, stock and buylist offers, from Card Kingdom's
+  public [sealed pricelist](https://api.cardkingdom.com/api/sealed_pricelist)
+  and, for the singles buylist, its
+  [singles pricelist](https://api.cardkingdom.com/api/v2/pricelist). The
   store credit rate the page states (130% of the cash offer) is from Card
   Kingdom's [sealed buylist page](https://www.cardkingdom.com/purchasing/mtg_sealed),
   checked 2026-11-14.

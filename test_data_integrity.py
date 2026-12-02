@@ -358,6 +358,32 @@ def test_scraper_finish_and_link_rules():
     assert link({"tcg_id": "400"}, False, True) == "400", "reused details keep the id chosen back then"
 
 
+def test_scraper_ck_buylist_rules():
+    """The Card Kingdom singles sell figure (crack sell_cardkingdom) counts
+    only cards CK is buying today, from its own pricelist: an entry needs a
+    cash price and copies wanted above 0, and a deck gets at most the copies
+    CK wants of a card, shared across rows; a card CK is not buying, or one
+    with no CK id, adds nothing. The card files keep no buylist, so the rule
+    is checked on the scraper's own functions."""
+    f = _scraper_functions("ck_singles_offers", "ck_buylist_total")
+    offers_of, total = f["ck_singles_offers"], f["ck_buylist_total"]
+    data = {"data": [
+        {"id": 1, "price_buy": "2.50", "qty_buying": 4},
+        {"id": 2, "price_buy": "3.00", "qty_buying": 0},    # not buying
+        {"id": 3, "price_buy": "0.00", "qty_buying": 8},    # no offer
+        {"id": 4, "price_buy": "Infinity", "qty_buying": 2},
+        {"id": 5, "price_buy": "0.10", "qty_buying": 1},
+        {"price_buy": "9.00", "qty_buying": 9},             # no id
+    ]}
+    offers = offers_of(data)
+    assert offers == {"1": (2.5, 4), "5": (0.1, 1)}, offers
+    assert offers_of({}) == {} and offers_of({"data": "x"}) == {}
+    # 3 + 3 copies of card 1 share CK's 4 wanted; card 5 wants 1 of 17.
+    got = total([(1, 3), ("1", 3), (2, 1), (5, 17), (None, 2), (99, 1)], offers)
+    assert abs(got - (2.5 * 4 + 0.1)) < 1e-9, got
+    assert total([], offers) == 0
+
+
 def box_sets() -> set:
     """Every set the box phase prices (scrape_prices.box_sets): the catalog's
     sets plus BOX_ONLY_SETS, whose boxes are priced with no deck of ours."""

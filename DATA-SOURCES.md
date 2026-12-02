@@ -133,8 +133,17 @@ Coverage on 2026-10-30: 121 of 121 decks, 33 set bundles, 71 box rows across
   and 18 were sold out (two of them Star Trek preorders).
 - If the pricelist fails to load, every deck is marked `unavailable` (not
   `no-match`) and history keeps the previous CK values for that day.
-- The buylist feeds the crack math ("profit to crack" uses the real CK
-  buylist only).
+- **Singles buylist**: a second request each run reads CK's singles
+  pricelist (`CK_SINGLES_URL`, about 70 MB) for one purpose: the singles sell
+  figure (`crack` `sell_cardkingdom`) is the cash CK offers today for the
+  cards it is buying (`price_buy` and `qty_buying` above 0), each card in the
+  finish the deck holds (MTGJSON's `cardKingdomId`, `cardKingdomFoilId` or
+  `cardKingdomEtchedId`), at most the copies CK wants; a card it is not
+  buying counts $0. MTGJSON's own Card Kingdom buylist is a day old and kept
+  cards CK had stopped buying: on 2026-12-02 it gave a price for 121 deck
+  rows CK was not buying and none for 380 it was, moving deck totals by up
+  to $16. If the pricelist fails to load, no deck gets a CK sell figure that
+  day. "Profit to crack" uses this figure only.
 - **Premium editions**: CK names them "<Set> Collector's Edition Commander
   Deck - <Deck>" and "Final Fantasy Commander Deck - Limit Break - Game
   Edition" (321472). An edition entry is matched by its regular deck's name
@@ -206,8 +215,8 @@ run, about 150 requests; caching it is deferred (see the log).
 - **Crack value** (`prices.json` `crack`): the sum of every card's Near Mint
   price, per vendor. Each card is priced in the finish the precon holds (foil
   or etched), falling back to another finish only when that one has no price
-  (a printing that exists in one finish only), and the CK buylist is read in
-  the same finish as the CK retail price. A Collector's Edition card whose
+  (a printing that exists in one finish only). The CK sell figure comes
+  from CK's own live buylist instead (see [Card Kingdom](#card-kingdom)). A Collector's Edition card whose
   printing also exists in that finish never falls back: a new surge foil
   with no price yet would otherwise count at its nonfoil price, cents for a
   card that sells for dollars, so it counts as unpriced at that vendor.
@@ -235,7 +244,8 @@ run, about 150 requests; caching it is deferred (see the log).
     most of their surge foils had no TCGplayer market price yet) at
     TCGplayer.
   - On the page, **buy** is the cheaper of the two retail totals and **sell**
-    is the real Card Kingdom buylist. `sell_tcg` (70% of TCGplayer retail) is
+    is Card Kingdom's live cash buylist, labelled cash (CK pays more in store
+    credit, spendable only there). `sell_tcg` (70% of TCGplayer retail) is
     only ever shown as a labelled estimate.
   - "Profit to crack" needs a margin of at least the larger of $10 or 15% of
     the sealed price, and is stated before tax, shipping and grading.

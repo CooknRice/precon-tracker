@@ -11,7 +11,7 @@
      exact text between its opening and closing tags), or the browser refuses
      to run the app. A remote prices URL (LIVE_PRICES_REMOTE_URL) would also
      need adding to connect-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vr8tLg7WobsjRUMfer9lDJgZSJTpj1cu027i+vCgoc8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-M/u4fAljOR6E8eikfh2tHG4ZWSNZ/yMJXElN/tqtgBU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>MTG Tracker · Commander Precon, Sealed Box & Bundle Prices</title>
 <meta name="description" content="Daily prices for Magic: The Gathering Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom, with price history and buy signals.">
@@ -1462,6 +1462,7 @@ a.best-deal { text-decoration: none; color: inherit; }
 .crack-value.worth strong { color: var(--sage-text); }
 .crack-value .crack-flag { color: var(--sage-text); }
 .crack-value .crack-est { color: var(--ink-faded); cursor: help; border-bottom: 1px dotted var(--ink-faded); }
+.crack-value .crack-ck { cursor: help; border-bottom: 1px dotted currentColor; }
 .chase-cards {
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -2573,7 +2574,7 @@ a.fd-price:hover { text-decoration: underline; }
 
 <footer>
   <div>
-    <div>Each card headlines the cheapest place to buy right now, refreshed daily by a GitHub Action scraper: <em style="color:var(--live);">TCGPlayer</em> (Market price, or the lowest current listing when Market sits below it) or <em style="color:var(--live);">Card Kingdom</em> (in stock only). Decks with no live price show their <em style="color:var(--ink-muted);">MSRP</em> for reference only. Singles values come from MTGJSON; "profit to crack" uses the real Card Kingdom buylist and is shown before tax, shipping and fees.</div>
+    <div>Each card headlines the cheapest place to buy right now, refreshed daily by a GitHub Action scraper: <em style="color:var(--live);">TCGPlayer</em> (Market price, or the lowest current listing when Market sits below it) or <em style="color:var(--live);">Card Kingdom</em> (in stock only). Decks with no live price show their <em style="color:var(--ink-muted);">MSRP</em> for reference only. Singles values come from MTGJSON; "profit to crack" uses Card Kingdom's live cash buylist (only the cards it is buying today) and is shown before tax, shipping and fees.</div>
     <div style="margin-top:6px;">Power scores and brackets from <a href="https://scrycheck.com/precons" target="_blank" rel="noopener" style="color:var(--gold);">ScryCheck</a> are automated estimates; see <a href="https://scrycheck.com/about" target="_blank" rel="noopener" style="color:var(--gold);">ScryCheck's accuracy notes</a>. <span id="powerCoverage">Scores shown inline where published.</span> Brackets follow Wizards' official system (<em>B1 casual → B5 cEDH</em>).</div>
     <div class="footer-note">Data sources: TCGplayer prices via <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV</a>; Card Kingdom prices and stock from Card Kingdom's public pricelist; decklists and card prices from <a href="https://mtgjson.com/" target="_blank" rel="noopener noreferrer">MTGJSON</a> (<a href="https://mtgjson.com/license/" target="_blank" rel="noopener noreferrer">MIT License</a>); power scores from ScryCheck. Prices are refreshed once a day and can lag the vendors' sites.</div>
     <div class="footer-note">Privacy: no accounts, cookies, analytics or tracking. Your watchlist, owned decks, collection and price targets are saved only in this browser's storage and never leave your device unless you save a backup file. Fonts load from Google Fonts, which sees your IP address as part of that request. Card images are loaded from <a href="https://scryfall.com/" target="_blank" rel="noopener noreferrer">Scryfall</a>'s image server when you open a card list, and Scryfall sees your IP address as part of those requests.</div>
@@ -3751,6 +3752,9 @@ a.fd-price:hover { text-decoration: underline; }
     };
   }
 
+  // What the singles sell figure (crack.sell_cardkingdom) counts: Card
+  // Kingdom's live cash buylist, read from its own pricelist each day.
+  const CK_SINGLES_SELL_NOTE = "Card Kingdom's cash offers today for the cards it is buying, at near mint and up to the copies it wants; cards it is not buying count $0. Before shipping and condition grading. Card Kingdom pays more in store credit, but that can only be spent there.";
   // Card Kingdom pays this share of a sealed cash offer as store credit.
   // Read off CK's sealed buylist page by hand on the date given ($548.60 of
   // credit on a $422.00 cash offer), never scraped: update the date when
@@ -3780,9 +3784,9 @@ a.fd-price:hover { text-decoration: underline; }
     const parts = [];
     if (offer) parts.push(`Card Kingdom buys sealed: <span class="exit-num">$${offer.each.toFixed(2)}</span> cash (up to ${offer.max})`);
     else if (offer === null) parts.push("Card Kingdom is not buying this deck sealed");
-    if (singles != null) parts.push(`singles to CK: <span class="exit-num">$${singles.toFixed(2)}</span>`);
+    if (singles != null) parts.push(`singles to CK: <span class="exit-num">$${singles.toFixed(2)}</span> cash`);
     if (!parts.length) return "";
-    const title = `Card Kingdom's buylist today, cash before shipping and condition grading.${offer ? ` ${ckCreditText()}` : ""}`;
+    const title = `${offer ? `Sealed: Card Kingdom's cash offer today. ${ckCreditText()} ` : ""}${singles != null ? `Singles: ${CK_SINGLES_SELL_NOTE}` : ""}`.trim();
     return `<div class="deck-exits" title="${escapeHtml(title)}"><span class="exits-key">Exits</span> ${parts.join(" · ")}</div>`;
   }
   // The deck card's profile line, from crack[deck].profile: how many cards
@@ -4660,7 +4664,7 @@ a.fd-price:hover { text-decoration: underline; }
       const short = v => v === "Card Kingdom" ? "CK" : "TCG";
       const buyStr = buy ? `buy ~$${buy.value.toFixed(0)} ${short(buy.vendor)}` : "";
       let sellStr = "";
-      if (sell && sell.value != null) sellStr = `sell ~$${sell.value.toFixed(0)} CK buylist`;
+      if (sell && sell.value != null) sellStr = `sell <span class="crack-ck" title="${escapeHtml(CK_SINGLES_SELL_NOTE)}">~$${sell.value.toFixed(0)} CK cash</span>`;
       else if (sell && sell.estimate != null) sellStr = `sell <span class="crack-est" title="Estimate: 70% of TCGPlayer retail. Card Kingdom has no buylist total for this deck, so no profit is claimed.">~$${sell.estimate.toFixed(0)} est.</span>`;
       const both = [buyStr, sellStr].filter(Boolean).join(" / ");
       // Chase card breakdown: the few cards driving most of the value. Top
@@ -7894,7 +7898,7 @@ a.fd-price:hover { text-decoration: underline; }
       // A Game Edition's singles leave out its promo and game code: say so
       // beside the figure, not only in the Strategy row.
       ["Singles · buy (NM)", decks.map(d => { const b = crackBuyValue(d); if (b) { const p = []; if (b.tcg != null) p.push(`TCG $${b.tcg.toFixed(0)}`); if (b.ck != null) p.push(`CK $${b.ck.toFixed(0)}`); return p.join(" · ") + gameNote(d); } return NA; })],
-      ["Singles · sell", decks.map(d => { const sv = crackSellValue(d); if (sv) { const p = []; if (sv.ck != null) p.push(`CK buylist $${sv.ck.toFixed(0)}`); if (sv.estimate != null) p.push(`TCG est. $${sv.estimate.toFixed(0)}`); return p.join(" · ") + gameNote(d); } return NA; })],
+      ["Singles · sell", decks.map(d => { const sv = crackSellValue(d); if (sv) { const p = []; if (sv.ck != null) p.push(`CK buylist $${sv.ck.toFixed(0)} cash`); if (sv.estimate != null) p.push(`TCG est. $${sv.estimate.toFixed(0)}`); return p.join(" · ") + gameNote(d); } return NA; })],
       // Card Kingdom's live cash offer for the sealed deck, and its maximum.
       ["CK buys sealed", decks.map(d => {
         const o = ckSealedOffer(d);
