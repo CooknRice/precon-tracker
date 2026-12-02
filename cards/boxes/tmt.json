@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Teenage Mutant Ninja Turtles",
 "code":"TMT",
-"updated_at":"2026-12-01T17:31:55.591721+00:00",
+"updated_at":"2026-12-02T08:55:41.900261+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":55.19,"sources":["PZA","TMT"],"unresolved":0,"spread":{"boxes":10000,"mean":55.37,"p10":27.28,"p25":37.02,"p50":51.83,"p75":69.74,"p90":88.26,"bins":{"start":0.0,"width":10.0,"counts":[9,267,1098,1631,1672,1584,1257,930,633,412,240,115,87,29,23,8,3,2,0,0]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":252.76,"sources":["PZA","TMC","TMT"],"unresolved":0,"spread":{"boxes":10000,"mean":254.27,"p10":158.91,"p25":186.68,"p50":223.9,"p75":270.95,"p90":338.57,"bins":{"start":50.0,"width":50.0,"counts":[5,659,2729,3155,1853,714,326,162,126,107,60,27,9,6,2,2,1,0,0,57]}}}},
-"fetched":{"PZA":"2026-11-16","TMC":"2026-11-16","TMT":"2026-12-01"},
+"fetched":{"PZA":"2026-11-16","TMC":"2026-11-16","TMT":"2026-12-02"},
 "cards":[
 {"uuid":"030f738e-9d74-563d-acb5-381c63dfea6a","name":"Path to Exile","type":"Instant","mana":"{W}","mv":1,"colors":["W"],"rarity":"mythic","set":"PZA","num":"1","img":"ae0397e7-796b-412b-afec-d22759b610db","text":"Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.","keywords":[],"tcg_id":"679070","finishes":["nonfoil","foil"],"odds":{"play":{"nonfoil":{"pack":0.00178571,"copies":0.00178571}},"collector":{"nonfoil":{"pack":0.0375,"copies":0.0375},"foil":{"pack":0.0125,"copies":0.0125}}}},
 {"uuid":"06d5c1f5-b712-5209-a118-c2c707a94a7e","name":"Teleportation Circle","type":"Enchantment","mana":"{3}{W}","mv":4,"colors":["W"],"rarity":"mythic","set":"PZA","num":"2","img":"d4291f04-2f94-483f-93f6-db313ecffabf","text":"At the beginning of your end step, exile up to one target artifact or creature you control, then return that card to the battlefield under its owner's control.","keywords":[],"tcg_id":"679071","finishes":["nonfoil","foil"],"odds":{"play":{"nonfoil":{"pack":0.00178571,"copies":0.00178571}},"collector":{"nonfoil":{"pack":0.0375,"copies":0.0375},"foil":{"pack":0.0125,"copies":0.0125}}}},

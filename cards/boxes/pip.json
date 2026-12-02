@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Fallout Commander",
 "code":"PIP",
-"updated_at":"2026-12-01T17:31:55.591721+00:00",
+"updated_at":"2026-12-02T08:55:41.900261+00:00",
 "kinds":{"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":983.82,"sources":["PIP"],"unresolved":0,"spread":{"boxes":10000,"mean":985.54,"p10":833.39,"p25":886.98,"p50":954.62,"p75":1042.79,"p90":1148.46,"bins":{"start":600.0,"width":100.0,"counts":[8,418,2532,3526,1992,867,354,96,28,13,29,32,26,31,32,7,4,2,1,2]}}}},
-"fetched":{"PIP":"2026-12-01"},
+"fetched":{"PIP":"2026-12-02"},
 "cards":[
 {"uuid":"759ca3de-1758-59a2-bad8-d65070984712","name":"Caesar, Legion's Emperor","type":"Legendary Creature — Human Soldier","mana":"{1}{R}{W}{B}","mv":4,"colors":["W","B","R"],"rarity":"mythic","set":"PIP","num":"1","img":"246a7176-98bc-4f54-aa61-38747420f178","text":"Whenever you attack, you may sacrifice another creature. When you do, choose two —\n• Create two 1/1 red and white Soldier creature tokens with haste that are tapped and attacking.\n• You draw a card and you lose 1 life.\n• Caesar deals damage equal to the number of creature tokens you control to target opponent.","keywords":[],"tcg_id":"523039","finishes":["foil"],"odds":{"collector":{"foil":{"pack":0.0128274,"copies":0.0128524}}}},
 {"uuid":"0ec1782b-4274-5d6e-9b22-4fb3fb53d6ba","name":"Dogmeat, Ever Loyal","type":"Legendary Creature — Dog","mana":"{R}{G}{W}","mv":3,"colors":["W","R","G"],"rarity":"mythic","set":"PIP","num":"2","img":"86b45e3e-8460-4678-87d1-d74479936c83","text":"When Dogmeat enters, mill five cards, then return an Aura or Equipment card from your graveyard to your hand.\nWhenever a creature you control that's enchanted or equipped attacks, create a Junk token. (It's an artifact with \"{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.\")","keywords":["Mill"],"tcg_id":"523044","finishes":["foil"],"odds":{"collector":{"foil":{"pack":0.0125901,"copies":0.0126145}}}},

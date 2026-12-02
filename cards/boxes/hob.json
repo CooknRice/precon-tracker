@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"The Hobbit",
 "code":"HOB",
-"updated_at":"2026-12-01T17:31:55.591721+00:00",
+"updated_at":"2026-12-02T08:55:41.900261+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":59.19,"sources":["HOB"],"unresolved":0,"spread":{"boxes":10000,"mean":59.09,"p10":25.83,"p25":36.49,"p50":54.28,"p75":76.13,"p90":98.86,"bins":{"start":0.0,"width":10.0,"counts":[22,365,1176,1420,1459,1310,1188,902,702,506,350,191,150,107,65,36,28,9,5,9]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":435.64,"sources":["HOB","HOC"],"unresolved":0,"spread":{"boxes":10000,"mean":433.01,"p10":221.34,"p25":272.73,"p50":350.44,"p75":457.88,"p90":636.2,"bins":{"start":50.0,"width":50.0,"counts":[4,90,498,1135,1700,1556,1390,1008,669,420,320,300,245,216,166,94,58,38,24,69]}}}},
-"fetched":{"HOB":"2026-12-01","HOC":"2026-11-16"},
+"fetched":{"HOB":"2026-12-02","HOC":"2026-11-16"},
 "cards":[
 {"uuid":"ceec57cf-042d-514f-997c-54b47fc678d1","name":"Long-Bodied Grey Dog","type":"Creature — Dog","mana":"{3}","mv":3,"colors":[],"rarity":"common","set":"HOB","num":"1","img":"d1a1e520-1fe2-4529-8afb-c187bb80da3c","text":"Flash\nReach\nWhen this creature enters, create a tapped Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")","keywords":["Flash","Reach","Treasure"],"tcg_id":"709547","finishes":["nonfoil","foil"],"odds":{"play":{"nonfoil":{"pack":0.127701,"copies":0.129158},"foil":{"pack":0.0100673,"copies":0.0100673}},"collector":{"foil":{"pack":0.0746269,"copies":0.0746269}}}},
 {"uuid":"2c07880d-f8c0-51d2-8343-6abf4c247a2a","name":"Old Thrush","type":"Creature — Bird","mana":"{2}","mv":2,"colors":[],"rarity":"common","set":"HOB","num":"2","img":"3ad02b56-13ec-46ef-92bd-ae078b8bb517","text":"Flying\nWhen this creature enters, you gain 2 life. You may search your library for a basic land card, reveal it, then shuffle and put that card on top.","keywords":["Flying"],"tcg_id":"709550","finishes":["nonfoil","foil"],"odds":{"play":{"nonfoil":{"pack":0.127701,"copies":0.129158},"foil":{"pack":0.0100673,"copies":0.0100673}},"collector":{"foil":{"pack":0.0746269,"copies":0.0746269}}}},

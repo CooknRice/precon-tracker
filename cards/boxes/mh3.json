@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Modern Horizons 3",
 "code":"MH3",
-"updated_at":"2026-12-01T17:31:55.591721+00:00",
+"updated_at":"2026-12-02T08:55:41.900261+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":36,"pack_size":14.0,"ev":346.33,"sources":["M3C","MH3","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":346.08,"p10":261.42,"p25":297.2,"p50":340.83,"p75":387.73,"p90":436.3,"bins":{"start":140.0,"width":20.0,"counts":[3,8,39,112,259,537,725,966,1154,1146,1150,1047,814,653,466,339,199,141,98,144]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":616.52,"sources":["H2R","M3C","MH3","SPG"],"unresolved":0,"spread":{"boxes":10000,"mean":618.09,"p10":471.36,"p25":527.25,"p50":598.41,"p75":682.5,"p90":762.18,"bins":{"start":250.0,"width":50.0,"counts":[4,26,140,487,1017,1596,1770,1593,1288,921,548,313,143,64,19,11,4,3,0,53]}}}},
-"fetched":{"H2R":"2026-11-16","M3C":"2026-11-29","MH3":"2026-12-01","SPG":"2026-11-16"},
+"fetched":{"H2R":"2026-11-16","M3C":"2026-11-29","MH3":"2026-12-02","SPG":"2026-11-16"},
 "cards":[
 {"uuid":"3f66f95f-2ccd-5d0e-aa4c-85fda8de423e","name":"Abiding Grace","type":"Enchantment","mana":"{2}{W}","mv":3,"colors":["W"],"rarity":"uncommon","set":"H2R","num":"1","img":"1eaccb5a-76f9-4250-9bf0-0baa2d905868","text":"At the beginning of your end step, choose one —\n• You gain 1 life.\n• Return target creature card with mana value 1 from your graveyard to the battlefield.","keywords":[],"tcg_id":"552339","finishes":["nonfoil","foil"],"odds":{"collector":{"nonfoil":{"pack":0.0263158,"copies":0.0263158},"foil":{"pack":0.0263158,"copies":0.0263158}}}},
 {"uuid":"b2e21064-9e01-5de2-969b-8d411bcce970","name":"Esper Sentinel","type":"Artifact Creature — Human Soldier","mana":"{W}","mv":1,"colors":["W"],"rarity":"rare","set":"H2R","num":"2","img":"8b5a916f-a6f2-4e89-b38f-7e5bc0c2e032","text":"Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power.","keywords":[],"tcg_id":"552319","finishes":["nonfoil","foil"],"odds":{"collector":{"nonfoil":{"pack":0.0240964,"copies":0.0240964},"foil":{"pack":0.00946514,"copies":0.00946514}}}},

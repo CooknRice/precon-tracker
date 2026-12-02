@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Strixhaven: School of Mages (Commander 2021)",
 "code":"STX",
-"updated_at":"2026-12-01T17:31:55.591721+00:00",
+"updated_at":"2026-12-02T08:55:41.900261+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":98.47,"sources":["STA","STX"],"unresolved":0,"spread":{"boxes":10000,"mean":97.16,"p10":51.47,"p25":65.09,"p50":87.2,"p75":120.88,"p90":155.94,"bins":{"start":0.0,"width":20.0,"counts":[3,280,1608,2362,1872,1313,981,691,370,229,142,77,37,18,5,6,2,1,1,2]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":371.41,"sources":["C21","STA","STX"],"unresolved":0,"spread":{"boxes":10000,"mean":372.23,"p10":240.86,"p25":279.44,"p50":336.89,"p75":417.64,"p90":539.59,"bins":{"start":100.0,"width":50.0,"counts":[8,181,1099,2093,2159,1566,952,604,421,256,128,84,71,114,90,64,38,30,15,27]}}}},
-"fetched":{"C21":"2026-11-16","STA":"2026-11-16","STX":"2026-12-01"},
+"fetched":{"C21":"2026-11-16","STA":"2026-11-16","STX":"2026-12-02"},
 "cards":[
 {"uuid":"d449a9b7-bb66-57e3-8fc1-827334dc8713","name":"Breena, the Demagogue","type":"Legendary Creature — Bird Warlock","mana":"{1}{W}{B}","mv":3,"colors":["W","B"],"rarity":"mythic","set":"C21","num":"328","img":"7c4cb151-432e-4652-9ebd-b4640cc04c3b","text":"Flying\nWhenever a player attacks one of your opponents, if that opponent has more life than another of your opponents, that attacking player draws a card and you put two +1/+1 counters on a creature you control.","keywords":["Flying"],"tcg_id":"235530","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.00666667,"copies":0.00666667}}}},
 {"uuid":"6700dd4a-ea71-5e65-b81f-b17e9338ae2f","name":"Felisa, Fang of Silverquill","type":"Legendary Creature — Vampire Wizard","mana":"{2}{W}{B}","mv":4,"colors":["W","B"],"rarity":"mythic","set":"C21","num":"329","img":"229dec6e-7997-4954-bff7-c79dd4339211","text":"Flying\nMentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)\nWhenever a nontoken creature you control dies, if it had counters on it, create X tapped 2/1 white and black Inkling creature tokens with flying, where X is the number of counters it had on it.","keywords":["Flying","Mentor"],"tcg_id":"236610","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.00666667,"copies":0.00666667}}}},

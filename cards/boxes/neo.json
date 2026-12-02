@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Kamigawa: Neon Dynasty",
 "code":"NEO",
-"updated_at":"2026-12-01T17:31:55.591721+00:00",
+"updated_at":"2026-12-02T08:55:41.900261+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":149.95,"sources":["NEO"],"unresolved":0,"spread":{"boxes":10000,"mean":149.8,"p10":89.38,"p25":111.86,"p50":142.63,"p75":179.72,"p90":218.36,"bins":{"start":20.0,"width":20.0,"counts":[1,63,493,1087,1473,1657,1489,1260,889,625,383,225,153,101,61,15,12,9,2,2]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":289.42,"sources":["NEC","NEO"],"unresolved":0,"spread":{"boxes":10000,"mean":288.59,"p10":192.16,"p25":227.35,"p50":275.6,"p75":334.99,"p90":395.84,"bins":{"start":100.0,"width":25.0,"counts":[8,103,377,783,1117,1342,1243,1170,996,858,612,454,317,198,146,103,46,31,20,76]}}}},
-"fetched":{"NEC":"2026-11-16","NEO":"2026-12-01"},
+"fetched":{"NEC":"2026-11-16","NEO":"2026-12-02"},
 "cards":[
 {"uuid":"a2bf5495-14c1-5e59-9287-2e9371776502","name":"Myojin of Blooming Dawn","type":"Legendary Creature — Spirit","mana":"{5}{W}{W}{W}","mv":8,"colors":["W"],"rarity":"rare","set":"NEC","num":"31","img":"afd718b5-040b-4bb7-9f0c-b72373d786d4","text":"Myojin of Blooming Dawn enters with an indestructible counter on it if you cast it from your hand.\nRemove an indestructible counter from Myojin of Blooming Dawn: Create a 1/1 colorless Spirit creature token for each permanent you control.","keywords":[],"tcg_id":"262829","finishes":["nonfoil","foil"],"odds":{"collector":{"foil":{"pack":0.0133333,"copies":0.0133333}}}},
 {"uuid":"173e6228-dfc7-5f5f-b0d1-7786cd94bc83","name":"Yoshimaru, Ever Faithful","type":"Legendary Creature — Dog","mana":"{W}","mv":1,"colors":["W"],"rarity":"mythic","set":"NEC","num":"32","img":"aa409269-3698-42a2-8c51-75557b27a6f6","text":"Whenever another legendary permanent you control enters, put a +1/+1 counter on Yoshimaru.\nPartner (You can have two commanders if both have partner.)","keywords":["Partner"],"tcg_id":"262832","finishes":["nonfoil","foil"],"odds":{"collector":{"foil":{"pack":0.00666667,"copies":0.00666667}}}},

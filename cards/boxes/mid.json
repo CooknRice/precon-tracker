@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Innistrad: Midnight Hunt",
 "code":"MID",
-"updated_at":"2026-12-01T17:31:55.591721+00:00",
+"updated_at":"2026-12-02T08:55:41.900261+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":31.91,"sources":["MID"],"unresolved":0,"spread":{"boxes":10000,"mean":32.07,"p10":15.59,"p25":20.97,"p50":28.43,"p75":40.66,"p90":53.67,"bins":{"start":0.0,"width":5.0,"counts":[22,185,675,1299,1733,1547,1181,768,625,580,499,306,199,117,89,68,46,28,7,26]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":101.33,"sources":["MIC","MID"],"unresolved":0,"spread":{"boxes":10000,"mean":101.17,"p10":73.45,"p25":84.13,"p50":98.2,"p75":115.19,"p90":133.01,"bins":{"start":30.0,"width":10.0,"counts":[2,20,131,540,1138,1698,1795,1514,1145,823,538,305,161,93,47,25,12,8,3,2]}}}},
-"fetched":{"MIC":"2026-11-16","MID":"2026-12-01"},
+"fetched":{"MIC":"2026-11-16","MID":"2026-12-02"},
 "cards":[
 {"uuid":"6060855e-8f20-57a1-9c46-affa159e5276","name":"Leinore, Autumn Sovereign","type":"Legendary Creature — Human Noble","mana":"{2}{G}{W}","mv":4,"colors":["W","G"],"rarity":"mythic","set":"MIC","num":"39","img":"03533243-24cf-4e08-8999-311f23dda0ab","text":"Coven — At the beginning of combat on your turn, put a +1/+1 counter on up to one target creature you control. Then if you control three or more creatures with different powers, draw a card.","keywords":["Coven"],"tcg_id":"247931","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.0147059,"copies":0.0147059}}}},
 {"uuid":"93fe8b6a-fff4-513b-a681-1651c2edf0f5","name":"Wilhelt, the Rotcleaver","type":"Legendary Creature — Zombie Warrior","mana":"{2}{U}{B}","mv":4,"colors":["U","B"],"rarity":"mythic","set":"MIC","num":"40","img":"21eaf326-5586-4ff2-9d86-df49a0a62cca","text":"Whenever another Zombie you control dies, if it didn't have decayed, create a 2/2 black Zombie creature token with decayed. (It can't block. When it attacks, sacrifice it at end of combat.)\nAt the beginning of your end step, you may sacrifice a Zombie. If you do, draw a card.","keywords":[],"tcg_id":"247933","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.0147059,"copies":0.0147059}}}},
