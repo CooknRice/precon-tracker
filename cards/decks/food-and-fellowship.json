@@ -2,9 +2,9 @@
 "deck_id":"food-and-fellowship",
 "name":"Food and Fellowship",
 "source":"FoodAndFellowship_LTC",
-"updated_at":"2026-12-12T15:42:09.617324+00:00",
+"updated_at":"2026-12-13T14:33:49.507431+00:00",
 "totals":{"cards":100,"tcg":103.55,"cardkingdom":160.48,"missing":0},
-"fetched":{"LTC":"2026-11-16"},
+"fetched":{"LTC":"2026-12-13"},
 "cards":[
 {"uuid":"c564f782-dd17-5d66-8fae-1aa002b98c40","name":"Frodo, Adventurous Hobbit","qty":1,"board":"commander","type":"Legendary Creature — Halfling Scout","mana":"{W}{B}","mv":2,"colors":["W","B"],"rarity":"mythic","set":"LTC","num":"2","finish":"foil","img":"328df403-7428-4b17-bdd1-9759fc0f32d8","text":"Partner with Sam, Loyal Attendant\nVigilance\nWhenever Frodo attacks, if you gained 3 or more life this turn, the Ring tempts you. Then if Frodo is your Ring-bearer and the Ring has tempted you two or more times this game, draw a card.","keywords":["Partner","Partner with","Vigilance"],"new":true,"tcg_id":"498470"},
 {"uuid":"0a2891dc-d990-5e03-8c65-9cc0c6eb8413","name":"Sam, Loyal Attendant","qty":1,"board":"commander","type":"Legendary Creature — Halfling Peasant","mana":"{1}{G}{W}","mv":3,"colors":["W","G"],"rarity":"mythic","set":"LTC","num":"7","finish":"foil","img":"687a2b76-3f05-4732-bd9b-513d06d16300","text":"Partner with Frodo, Adventurous Hobbit (When this creature enters, target player may put Frodo into their hand from their library, then shuffle.)\nAt the beginning of combat on your turn, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nActivated abilities of Foods you control cost {1} less to activate.","keywords":["Food","Partner","Partner with"],"new":true,"tcg_id":"488279"},

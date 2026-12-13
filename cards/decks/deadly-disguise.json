@@ -2,9 +2,9 @@
 "deck_id":"deadly-disguise",
 "name":"Deadly Disguise",
 "source":"DeadlyDisguise_MKC",
-"updated_at":"2026-12-12T15:42:09.617324+00:00",
+"updated_at":"2026-12-13T14:33:49.507431+00:00",
 "totals":{"cards":100,"tcg":141.2,"cardkingdom":204.1,"missing":0},
-"fetched":{"MKC":"2026-11-16"},
+"fetched":{"MKC":"2026-12-13"},
 "cards":[
 {"uuid":"735d1016-e419-5dda-adf5-810c707acac9","name":"Kaust, Eyes of the Glade","qty":1,"board":"commander","type":"Legendary Creature — Dryad Detective","mana":"{R/W}{G}","mv":2,"colors":["W","R","G"],"rarity":"mythic","set":"MKC","num":"1","finish":"foil","img":"648c15d1-a2a2-4f59-9b0a-5448be3e990f","text":"Whenever a creature you control that was turned face up this turn deals combat damage to a player, draw a card.\n{T}: Turn target face-down attacking creature you control face up.","keywords":[],"new":true,"tcg_id":"532995"},
 {"uuid":"cbf4abba-324f-5b9c-b9d9-a032bdb41d56","name":"Duskana, the Rage Mother","qty":1,"board":"main","type":"Legendary Creature — Bear","mana":"{2}{R}{G}{W}","mv":5,"colors":["W","R","G"],"rarity":"mythic","set":"MKC","num":"5","finish":"foil","img":"31fa9d47-43d6-44b5-ab86-fc94a83eac26","text":"When Duskana enters, draw a card for each creature you control with base power and toughness 2/2.\nWhenever a creature you control with base power and toughness 2/2 attacks, it gets +3/+3 until end of turn.","keywords":[],"new":true,"tcg_id":"535823"},

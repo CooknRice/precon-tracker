@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Adventures in the Forgotten Realms",
 "code":"AFR",
-"updated_at":"2026-12-12T15:42:09.617324+00:00",
+"updated_at":"2026-12-13T14:33:49.507431+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":102.65,"sources":["AFR"],"unresolved":0,"spread":{"boxes":10000,"mean":102.08,"p10":61.98,"p25":75.16,"p50":94.58,"p75":122.0,"p90":152.26,"bins":{"start":20.0,"width":10.0,"counts":[6,59,206,552,1037,1279,1303,1173,960,779,633,503,415,315,210,169,121,92,56,132]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":201.14,"sources":["AFC","AFR"],"unresolved":0,"spread":{"boxes":10000,"mean":201.47,"p10":135.82,"p25":158.56,"p50":191.69,"p75":235.89,"p90":281.32,"bins":{"start":60.0,"width":20.0,"counts":[7,55,339,828,1392,1513,1449,1215,886,756,523,388,241,169,101,60,29,23,9,17]}}}},
-"fetched":{"AFC":"2026-12-09","AFR":"2026-12-12"},
+"fetched":{"AFC":"2026-12-09","AFR":"2026-12-13"},
 "cards":[
 {"uuid":"bd5e2622-76fd-5a12-bb61-79b1dab12e7c","name":"Fey Steed","type":"Creature — Elk","mana":"{2}{W}{W}","mv":4,"colors":["W"],"rarity":"rare","set":"AFC","num":"274","img":"bde3cd31-ccb8-4242-b893-0cbd12f6ae86","text":"Whenever this creature attacks, another target attacking creature you control gains indestructible until end of turn.\nWhenever a creature or planeswalker you control becomes the target of a spell or ability an opponent controls, you may draw a card.","keywords":[],"tcg_id":"244206","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.0192308,"copies":0.0192308}}}},
 {"uuid":"cb9128e2-4c5d-52b3-ac77-af38d2298d81","name":"Holy Avenger","type":"Artifact — Equipment","mana":"{2}{W}","mv":3,"colors":["W"],"rarity":"rare","set":"AFC","num":"275","img":"df8a2a1a-0c38-4cf7-9115-843d18ed884f","text":"Equipped creature has double strike.\nWhenever equipped creature deals combat damage, you may put an Aura card from your hand onto the battlefield attached to it.\nEquip {2}{W}","keywords":["Equip"],"tcg_id":"244208","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.0192308,"copies":0.0192308}}}},

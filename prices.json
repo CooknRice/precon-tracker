@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:42:09.617324+00:00",
+  "updated_at": "2026-12-13T14:33:49.507431+00:00",
   "deck_count": 142,
   "vendors": {
     "cardkingdom": {
@@ -194,7 +194,7 @@
         "status": "ok",
         "qty": 2,
         "buy": 40.0,
-        "buy_qty": 15
+        "buy_qty": 17
       },
       "turtle-power": {
         "price": 69.99,
@@ -216,13 +216,13 @@
         "status": "ok",
         "qty": 1,
         "buy": 26.0,
-        "buy_qty": 6
+        "buy_qty": 7
       },
       "counter-intelligence": {
         "price": 54.99,
         "url": "https://www.cardkingdom.com/mtg-sealed/edge-of-eternities-commander-deck-counter-intelligence",
         "status": "ok",
-        "qty": 52,
+        "qty": 51,
         "buy": null
       },
       "world-shaper": {
@@ -250,7 +250,7 @@
         "price": 69.99,
         "url": "https://www.cardkingdom.com/mtg-sealed/final-fantasy-commander-deck-limit-break",
         "status": "ok",
-        "qty": 59,
+        "qty": 58,
         "buy": null
       },
       "limit-break-collectors-edition": {
@@ -323,7 +323,7 @@
         "price": 79.99,
         "url": "https://www.cardkingdom.com/mtg-sealed/tarkir-dragonstorm-commander-deck-mardu-surge",
         "status": "ok",
-        "qty": 74,
+        "qty": 72,
         "buy": null
       },
       "temur-roar": {
@@ -360,7 +360,8 @@
         "url": "https://www.cardkingdom.com/mtg-sealed/duskmourn-house-of-horror-commander-deck-death-toll",
         "status": "ok",
         "qty": 1,
-        "buy": null
+        "buy": 39.0,
+        "buy_qty": 2
       },
       "jump-scare": {
         "price": 64.99,
@@ -375,7 +376,7 @@
         "status": "ok",
         "qty": 1,
         "buy": 162.0,
-        "buy_qty": 1
+        "buy_qty": 3
       },
       "family-matters": {
         "price": 54.99,
@@ -413,8 +414,9 @@
         "price": 54.99,
         "url": "https://www.cardkingdom.com/mtg-sealed/modern-horizons-3-commander-deck-creative-energy",
         "status": "ok",
-        "qty": 22,
-        "buy": null
+        "qty": 21,
+        "buy": 33.0,
+        "buy_qty": 1
       },
       "creative-energy-collectors-edition": {
         "price": 129.99,
@@ -430,7 +432,7 @@
         "status": "ok",
         "qty": 3,
         "buy": 130.0,
-        "buy_qty": 19
+        "buy_qty": 20
       },
       "eldrazi-incursion-collectors-edition": {
         "price": 429.99,
@@ -695,14 +697,16 @@
         "url": "https://www.cardkingdom.com/mtg-sealed/the-lord-of-the-rings-tales-of-middle-earth-commander-deck-elven-council",
         "status": "ok",
         "qty": 6,
-        "buy": null
+        "buy": 58.0,
+        "buy_qty": 1
       },
       "riders-of-rohan": {
         "price": 94.99,
         "url": "https://www.cardkingdom.com/mtg-sealed/the-lord-of-the-rings-tales-of-middle-earth-commander-deck-riders-of-rohan",
         "status": "ok",
         "qty": 1,
-        "buy": null
+        "buy": 61.0,
+        "buy_qty": 3
       },
       "call-for-backup": {
         "price": 109.99,
@@ -718,7 +722,7 @@
         "status": "ok",
         "qty": 3,
         "buy": 51.0,
-        "buy_qty": 9
+        "buy_qty": 10
       },
       "growing-threat": {
         "price": 99.99,
@@ -773,7 +777,7 @@
         "status": "ok",
         "qty": 4,
         "buy": 26.0,
-        "buy_qty": 1
+        "buy_qty": 2
       },
       "token-triumph": {
         "price": 34.99,
@@ -781,7 +785,7 @@
         "status": "ok",
         "qty": 4,
         "buy": 22.0,
-        "buy_qty": 2
+        "buy_qty": 3
       },
       "chaos-incarnate": {
         "price": 39.99,
@@ -789,7 +793,7 @@
         "status": "ok",
         "qty": 4,
         "buy": 26.0,
-        "buy_qty": 7
+        "buy_qty": 8
       },
       "draconic-destruction": {
         "price": 59.99,
@@ -851,7 +855,8 @@
         "url": "https://www.cardkingdom.com/mtg-sealed/warhammer-40000-commander-deck-tyranid-swarm",
         "status": "ok",
         "qty": 1,
-        "buy": null
+        "buy": 150.0,
+        "buy_qty": 1
       },
       "tyranid-swarm-collectors-edition": {
         "price": 449.99,
@@ -867,7 +872,7 @@
         "status": "ok",
         "qty": 1,
         "buy": 132.0,
-        "buy_qty": 12
+        "buy_qty": 13
       },
       "the-ruinous-powers-collectors-edition": {
         "price": 379.99,
@@ -954,7 +959,7 @@
         "status": "ok",
         "qty": 3,
         "buy": 84.0,
-        "buy_qty": 20
+        "buy_qty": 21
       },
       "bedecked-brokers": {
         "price": 89.99,
@@ -1000,9 +1005,9 @@
         "price": 79.99,
         "url": "https://www.cardkingdom.com/mtg-sealed/innistrad-midnight-hunt-commander-deck-coven-counters",
         "status": "ok",
-        "qty": 1,
+        "qty": 0,
         "buy": 52.0,
-        "buy_qty": 24
+        "buy_qty": 25
       },
       "undead-unleashed": {
         "price": 149.99,
@@ -1083,23 +1088,23 @@
     },
     "tcgplayer": {
       "federation-fleet": {
-        "price": 43.95,
-        "price_low": 40.0,
+        "price": 43.97,
+        "price_low": 35.9,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706167/magic-star-trek-commander-deck-federation-fleet",
         "status": "ok",
         "snippet": "Star Trek Commander Deck - Federation Fleet"
       },
       "federation-fleet-collectors-edition": {
-        "price": 112.85,
-        "price_low": 106.75,
+        "price": 112.47,
+        "price_low": 110.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706177/magic-star-trek-commander-deck-federation-fleet-collector-s-edition",
         "status": "ok",
         "snippet": "Star Trek Commander Deck - Federation Fleet (Collector's Edition)"
       },
       "landing-party": {
-        "price": 50.83,
+        "price": 50.95,
         "price_low": 50.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706168/magic-star-trek-commander-deck-landing-party",
@@ -1107,7 +1112,7 @@
         "snippet": "Star Trek Commander Deck - Landing Party"
       },
       "landing-party-collectors-edition": {
-        "price": 107.98,
+        "price": 107.46,
         "price_low": 100.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706175/magic-star-trek-commander-deck-landing-party-collector-s-edition",
@@ -1115,15 +1120,15 @@
         "snippet": "Star Trek Commander Deck - Landing Party (Collector's Edition)"
       },
       "klingon-fury": {
-        "price": 33.77,
-        "price_low": 29.91,
+        "price": 33.55,
+        "price_low": 24.9,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706169/magic-star-trek-commander-deck-klingon-fury",
         "status": "ok",
         "snippet": "Star Trek Commander Deck - Klingon Fury"
       },
       "klingon-fury-collectors-edition": {
-        "price": 72.23,
+        "price": 72.02,
         "price_low": 69.64,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706174/magic-star-trek-commander-deck-klingon-fury-collector-s-edition",
@@ -1131,47 +1136,47 @@
         "snippet": "Star Trek Commander Deck - Klingon Fury (Collector's Edition)"
       },
       "we-are-the-borg": {
-        "price": 73.41,
-        "price_low": 65.0,
+        "price": 70.94,
+        "price_low": 66.74,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706171/magic-star-trek-commander-deck-we-are-the-borg",
         "status": "ok",
         "snippet": "Star Trek Commander Deck - We Are the Borg"
       },
       "we-are-the-borg-collectors-edition": {
-        "price": 168.83,
-        "price_low": 155.0,
+        "price": 165.11,
+        "price_low": 157.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706173/magic-star-trek-commander-deck-we-are-the-borg-collector-s-edition",
         "status": "ok",
         "snippet": "Star Trek Commander Deck - We Are the Borg (Collector's Edition)"
       },
       "multiverse-reforged": {
-        "price": 45.34,
-        "price_low": 40.0,
+        "price": 49.08,
+        "price_low": 44.35,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/692989/magic-reality-fracture-commander-deck-multiverse-reforged",
         "status": "ok",
         "snippet": "Reality Fracture Commander Deck - Multiverse Reforged"
       },
       "calling-all-angels": {
-        "price": 37.54,
-        "price_low": 33.7,
+        "price": 37.53,
+        "price_low": 36.87,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/693140/magic-foundations-commander-deck-calling-all-angels",
         "status": "ok",
         "snippet": "Foundations Commander Deck - Calling All Angels"
       },
       "keen-engineering": {
-        "price": 24.35,
-        "price_low": 22.95,
+        "price": 24.26,
+        "price_low": 21.14,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/693141/magic-foundations-commander-deck-keen-engineering",
         "status": "ok",
         "snippet": "Foundations Commander Deck - Keen Engineering"
       },
       "wretched-ranks": {
-        "price": 31.04,
+        "price": 29.39,
         "price_low": 22.85,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/693142/magic-foundations-commander-deck-wretched-ranks",
@@ -1179,23 +1184,23 @@
         "snippet": "Foundations Commander Deck - Wretched Ranks"
       },
       "reign-of-dragons": {
-        "price": 44.41,
-        "price_low": 35.0,
+        "price": 42.62,
+        "price_low": 39.69,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/693143/magic-foundations-commander-deck-reign-of-dragons",
         "status": "ok",
         "snippet": "Foundations Commander Deck - Reign of Dragons"
       },
       "tramplesaurus-rex": {
-        "price": 53.53,
-        "price_low": 41.94,
+        "price": 49.97,
+        "price_low": 41.67,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/693144/magic-foundations-commander-deck-tramplesaurus-rex",
         "status": "ok",
         "snippet": "Foundations Commander Deck - Tramplesaurus Rex"
       },
       "avengers-assemble": {
-        "price": 47.25,
+        "price": 48.17,
         "price_low": 39.95,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675634/magic-marvel-super-heroes-commander-deck-avengers-assemble",
@@ -1203,15 +1208,15 @@
         "snippet": "Marvel Super Heroes Commander Deck - Avengers Assemble"
       },
       "avengers-assemble-collectors-edition": {
-        "price": 93.81,
-        "price_low": 93.0,
+        "price": 93.84,
+        "price_low": 93.92,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675627/magic-marvel-super-heroes-commander-deck-avengers-assemble-collector-s-edition",
         "status": "ok",
         "snippet": "Marvel Super Heroes Commander Deck - Avengers Assemble (Collector's Edition)"
       },
       "wakanda-forever": {
-        "price": 42.25,
+        "price": 42.67,
         "price_low": 35.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675633/magic-marvel-super-heroes-commander-deck-wakanda-forever",
@@ -1219,15 +1224,15 @@
         "snippet": "Marvel Super Heroes Commander Deck - Wakanda Forever"
       },
       "wakanda-forever-collectors-edition": {
-        "price": 73.9,
-        "price_low": 70.0,
+        "price": 73.55,
+        "price_low": 72.9,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675628/magic-marvel-super-heroes-commander-deck-wakanda-forever-collector-s-edition",
         "status": "ok",
         "snippet": "Marvel Super Heroes Commander Deck - Wakanda Forever (Collector's Edition)"
       },
       "the-fantastic-four": {
-        "price": 38.1,
+        "price": 38.31,
         "price_low": 34.25,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675632/magic-marvel-super-heroes-commander-deck-the-fantastic-four",
@@ -1235,7 +1240,7 @@
         "snippet": "Marvel Super Heroes Commander Deck - The Fantastic Four"
       },
       "the-fantastic-four-collectors-edition": {
-        "price": 72.04,
+        "price": 71.81,
         "price_low": 65.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675629/magic-marvel-super-heroes-commander-deck-the-fantastic-four-collector-s-edition",
@@ -1243,7 +1248,7 @@
         "snippet": "Marvel Super Heroes Commander Deck - The Fantastic Four (Collector's Edition)"
       },
       "doom-prevails": {
-        "price": 67.27,
+        "price": 68.01,
         "price_low": 61.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675631/magic-marvel-super-heroes-commander-deck-doom-prevails",
@@ -1251,15 +1256,15 @@
         "snippet": "Marvel Super Heroes Commander Deck - Doom Prevails"
       },
       "doom-prevails-collectors-edition": {
-        "price": 147.87,
-        "price_low": 135.0,
+        "price": 147.73,
+        "price_low": 146.88,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675630/magic-marvel-super-heroes-commander-deck-doom-prevails-collector-s-edition",
         "status": "ok",
         "snippet": "Marvel Super Heroes Commander Deck - Doom Prevails (Collector's Edition)"
       },
       "quandrix-unlimited": {
-        "price": 42.96,
+        "price": 43.24,
         "price_low": 40.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675571/magic-secrets-of-strixhaven-commander-deck-quandrix-unlimited",
@@ -1267,7 +1272,7 @@
         "snippet": "Secrets of Strixhaven Commander Deck - Quandrix Unlimited"
       },
       "silverquill-influence": {
-        "price": 65.02,
+        "price": 65.37,
         "price_low": 57.15,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675567/magic-secrets-of-strixhaven-commander-deck-silverquill-influence",
@@ -1283,7 +1288,7 @@
         "snippet": "Secrets of Strixhaven Commander Deck - Prismari Artistry"
       },
       "lorehold-spirit": {
-        "price": 44.79,
+        "price": 45.25,
         "price_low": 36.79,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675570/magic-secrets-of-strixhaven-commander-deck-lorehold-spirit",
@@ -1291,7 +1296,7 @@
         "snippet": "Secrets of Strixhaven Commander Deck - Lorehold Spirit"
       },
       "witherbloom-pestilence": {
-        "price": 63.35,
+        "price": 63.11,
         "price_low": 49.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675569/magic-secrets-of-strixhaven-commander-deck-witherbloom-pestilence",
@@ -1299,7 +1304,7 @@
         "snippet": "Secrets of Strixhaven Commander Deck - Witherbloom Pestilence"
       },
       "turtle-power": {
-        "price": 54.21,
+        "price": 53.72,
         "price_low": 37.94,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/657865/magic-teenage-mutant-ninja-turtles-commander-deck-turtle-power",
@@ -1307,15 +1312,15 @@
         "snippet": "Teenage Mutant Ninja Turtles Commander Deck - Turtle Power!"
       },
       "dance-of-the-elements": {
-        "price": 46.13,
-        "price_low": 30.01,
+        "price": 45.09,
+        "price_low": 39.96,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/656352/magic-lorwyn-eclipsed-commander-deck-dance-of-the-elements",
         "status": "ok",
         "snippet": "Lorwyn Eclipsed Commander Deck - Dance of the Elements"
       },
       "blight-curse": {
-        "price": 39.17,
+        "price": 39.21,
         "price_low": 34.15,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/656354/magic-lorwyn-eclipsed-commander-deck-blight-curse",
@@ -1323,7 +1328,7 @@
         "snippet": "Lorwyn Eclipsed Commander Deck - Blight Curse"
       },
       "counter-intelligence": {
-        "price": 45.96,
+        "price": 45.58,
         "price_low": 35.98,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619677/magic-edge-of-eternities-commander-deck-counter-intelligence",
@@ -1331,7 +1336,7 @@
         "snippet": "Edge of Eternities Commander Deck - Counter Intelligence"
       },
       "world-shaper": {
-        "price": 47.3,
+        "price": 48.72,
         "price_low": 45.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619676/magic-edge-of-eternities-commander-deck-world-shaper",
@@ -1339,23 +1344,23 @@
         "snippet": "Edge of Eternities Commander Deck - World Shaper"
       },
       "revival-trance": {
-        "price": 32.0,
-        "price_low": 29.04,
+        "price": 32.55,
+        "price_low": 29.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/618903/magic-final-fantasy-commander-deck-final-fantasy-vi-revival-trance",
         "status": "ok",
         "snippet": "FINAL FANTASY Commander Deck - FINAL FANTASY VI Revival Trance"
       },
       "revival-trance-collectors-edition": {
-        "price": 116.46,
-        "price_low": 110.0,
+        "price": 115.83,
+        "price_low": 117.74,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/618908/magic-final-fantasy-commander-deck-final-fantasy-vi-revival-trance-collector-s-edition",
         "status": "ok",
         "snippet": "FINAL FANTASY Commander Deck - FINAL FANTASY VI Revival Trance (Collector's Edition)"
       },
       "limit-break": {
-        "price": 54.25,
+        "price": 53.33,
         "price_low": 40.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/618904/magic-final-fantasy-commander-deck-final-fantasy-vii-limit-break",
@@ -1371,15 +1376,15 @@
         "snippet": "FINAL FANTASY Commander Deck - FINAL FANTASY VII Limit Break (Collector's Edition)"
       },
       "limit-break-game-edition": {
-        "price": 80.54,
-        "price_low": 72.74,
+        "price": 80.01,
+        "price_low": 85.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/656732/magic-final-fantasy-commander-deck-final-fantasy-vii-limit-break-game-edition",
         "status": "ok",
         "snippet": "FINAL FANTASY Commander Deck - FINAL FANTASY VII Limit Break (Game Edition)"
       },
       "counter-blitz": {
-        "price": 42.18,
+        "price": 41.92,
         "price_low": 34.4,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/618905/magic-final-fantasy-commander-deck-final-fantasy-x-counter-blitz",
@@ -1387,7 +1392,7 @@
         "snippet": "FINAL FANTASY Commander Deck - FINAL FANTASY X Counter Blitz"
       },
       "counter-blitz-collectors-edition": {
-        "price": 156.98,
+        "price": 156.51,
         "price_low": 136.01,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/618910/magic-final-fantasy-commander-deck-final-fantasy-x-counter-blitz-collector-s-edition",
@@ -1395,7 +1400,7 @@
         "snippet": "FINAL FANTASY Commander Deck - FINAL FANTASY X Counter Blitz (Collector's Edition)"
       },
       "scions-and-spellcraft": {
-        "price": 53.37,
+        "price": 54.08,
         "price_low": 43.96,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/618906/magic-final-fantasy-commander-deck-final-fantasy-xiv-scions-spellcraft",
@@ -1403,15 +1408,15 @@
         "snippet": "FINAL FANTASY Commander Deck - FINAL FANTASY XIV Scions & Spellcraft"
       },
       "scions-and-spellcraft-collectors-edition": {
-        "price": 222.5,
-        "price_low": 219.99,
+        "price": 222.05,
+        "price_low": 224.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/618911/magic-final-fantasy-commander-deck-final-fantasy-xiv-scions-spellcraft-collector-s-edition",
         "status": "ok",
         "snippet": "FINAL FANTASY Commander Deck - FINAL FANTASY XIV Scions & Spellcraft (Collector's Edition)"
       },
       "jeskai-striker": {
-        "price": 41.65,
+        "price": 42.05,
         "price_low": 35.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619665/magic-tarkir-dragonstorm-commander-deck-jeskai-striker",
@@ -1419,7 +1424,7 @@
         "snippet": "Tarkir: Dragonstorm Commander Deck - Jeskai Striker"
       },
       "abzan-armor": {
-        "price": 63.14,
+        "price": 63.62,
         "price_low": 54.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619664/magic-tarkir-dragonstorm-commander-deck-abzan-armor",
@@ -1427,7 +1432,7 @@
         "snippet": "Tarkir: Dragonstorm Commander Deck - Abzan Armor"
       },
       "sultai-arisen": {
-        "price": 89.78,
+        "price": 89.62,
         "price_low": 82.49,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619666/magic-tarkir-dragonstorm-commander-deck-sultai-arisen",
@@ -1435,7 +1440,7 @@
         "snippet": "Tarkir: Dragonstorm Commander Deck - Sultai Arisen"
       },
       "mardu-surge": {
-        "price": 54.29,
+        "price": 56.0,
         "price_low": 35.86,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619667/magic-tarkir-dragonstorm-commander-deck-mardu-surge",
@@ -1443,7 +1448,7 @@
         "snippet": "Tarkir: Dragonstorm Commander Deck - Mardu Surge"
       },
       "temur-roar": {
-        "price": 81.57,
+        "price": 81.19,
         "price_low": 80.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619668/magic-tarkir-dragonstorm-commander-deck-temur-roar",
@@ -1451,7 +1456,7 @@
         "snippet": "Tarkir: Dragonstorm Commander Deck - Temur Roar"
       },
       "living-energy": {
-        "price": 28.17,
+        "price": 28.37,
         "price_low": 22.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/604258/magic-aetherdrift-commander-deck-living-energy",
@@ -1467,7 +1472,7 @@
         "snippet": "Aetherdrift Commander Deck - Eternal Might"
       },
       "miracle-worker": {
-        "price": 71.59,
+        "price": 72.32,
         "price_low": 67.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/557253/magic-duskmourn-house-of-horror-commander-deck-miracle-worker",
@@ -1483,7 +1488,7 @@
         "snippet": "Duskmourn: House of Horror Commander Deck - Death Toll"
       },
       "jump-scare": {
-        "price": 59.93,
+        "price": 59.76,
         "price_low": 55.95,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/557255/magic-duskmourn-house-of-horror-commander-deck-jump-scare",
@@ -1491,7 +1496,7 @@
         "snippet": "Duskmourn: House of Horror Commander Deck - Jump Scare!"
       },
       "endless-punishment": {
-        "price": 230.82,
+        "price": 233.74,
         "price_low": 223.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/557256/magic-duskmourn-house-of-horror-commander-deck-endless-punishment",
@@ -1507,7 +1512,7 @@
         "snippet": "Bloomburrow Commander Deck - Family Matters"
       },
       "squirreled-away": {
-        "price": 96.06,
+        "price": 97.94,
         "price_low": 85.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541249/magic-bloomburrow-commander-deck-squirreled-away",
@@ -1515,7 +1520,7 @@
         "snippet": "Bloomburrow Commander Deck - Squirreled Away"
       },
       "animated-army": {
-        "price": 87.81,
+        "price": 87.18,
         "price_low": 80.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541246/magic-bloomburrow-commander-deck-animated-army",
@@ -1523,7 +1528,7 @@
         "snippet": "Bloomburrow Commander Deck - Animated Army"
       },
       "peace-offering-blb": {
-        "price": 124.71,
+        "price": 126.7,
         "price_low": 121.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541248/magic-bloomburrow-commander-deck-peace-offering",
@@ -1531,7 +1536,7 @@
         "snippet": "Bloomburrow Commander Deck - Peace Offering"
       },
       "creative-energy": {
-        "price": 44.96,
+        "price": 45.49,
         "price_low": 42.02,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541194/magic-modern-horizons-3-commander-deck-creative-energy",
@@ -1547,8 +1552,8 @@
         "snippet": "Modern Horizons 3 Commander Deck - Creative Energy (Collector's Edition)"
       },
       "eldrazi-incursion": {
-        "price": 176.58,
-        "price_low": 178.7,
+        "price": 179.07,
+        "price_low": 178.37,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541195/magic-modern-horizons-3-commander-deck-eldrazi-incursion",
         "status": "ok",
@@ -1563,7 +1568,7 @@
         "snippet": "Modern Horizons 3 Commander Deck - Eldrazi Incursion (Collector's Edition)"
       },
       "graveyard-overdrive": {
-        "price": 58.97,
+        "price": 59.86,
         "price_low": 59.05,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541192/magic-modern-horizons-3-commander-deck-graveyard-overdrive",
@@ -1572,14 +1577,14 @@
       },
       "graveyard-overdrive-collectors-edition": {
         "price": 150.9,
-        "price_low": 146.89,
+        "price_low": 155.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541197/magic-modern-horizons-3-commander-deck-graveyard-overdrive-collector-s-edition",
         "status": "ok",
         "snippet": "Modern Horizons 3 Commander Deck - Graveyard Overdrive (Collector's Edition)"
       },
       "tricky-terrain": {
-        "price": 85.57,
+        "price": 85.72,
         "price_low": 80.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541193/magic-modern-horizons-3-commander-deck-tricky-terrain",
@@ -1587,15 +1592,15 @@
         "snippet": "Modern Horizons 3 Commander Deck - Tricky Terrain"
       },
       "tricky-terrain-collectors-edition": {
-        "price": 277.22,
-        "price_low": 215.0,
+        "price": 261.9,
+        "price_low": 229.95,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541198/magic-modern-horizons-3-commander-deck-tricky-terrain-collector-s-edition",
         "status": "ok",
         "snippet": "Modern Horizons 3 Commander Deck - Tricky Terrain (Collector's Edition)"
       },
       "most-wanted": {
-        "price": 166.66,
+        "price": 166.18,
         "price_low": 157.89,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541103/magic-outlaws-of-thunder-junction-commander-deck-most-wanted",
@@ -1603,15 +1608,15 @@
         "snippet": "Outlaws of Thunder Junction Commander Deck - Most Wanted"
       },
       "grand-larceny": {
-        "price": 210.9,
-        "price_low": 205.86,
+        "price": 211.18,
+        "price_low": 206.86,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541102/magic-outlaws-of-thunder-junction-commander-deck-grand-larceny",
         "status": "ok",
         "snippet": "Outlaws of Thunder Junction Commander Deck - Grand Larceny"
       },
       "quick-draw": {
-        "price": 185.83,
+        "price": 185.96,
         "price_low": 187.49,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541099/magic-outlaws-of-thunder-junction-commander-deck-quick-draw",
@@ -1619,15 +1624,15 @@
         "snippet": "Outlaws of Thunder Junction Commander Deck - Quick Draw"
       },
       "desert-bloom": {
-        "price": 117.22,
-        "price_low": 110.0,
+        "price": 117.82,
+        "price_low": 121.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541100/magic-outlaws-of-thunder-junction-commander-deck-desert-bloom",
         "status": "ok",
         "snippet": "Outlaws of Thunder Junction Commander Deck - Desert Bloom"
       },
       "scrappy-survivors": {
-        "price": 68.79,
+        "price": 69.15,
         "price_low": 61.41,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/522899/magic-universes-beyond-fallout-scrappy-survivors-commander-deck",
@@ -1635,15 +1640,15 @@
         "snippet": "Universes Beyond: Fallout - Scrappy Survivors Commander Deck"
       },
       "mutant-menace": {
-        "price": 116.07,
-        "price_low": 107.99,
+        "price": 118.46,
+        "price_low": 109.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/522902/magic-universes-beyond-fallout-mutant-menace-commander-deck",
         "status": "ok",
         "snippet": "Universes Beyond: Fallout - Mutant Menace Commander Deck"
       },
       "hail-caesar": {
-        "price": 70.41,
+        "price": 71.27,
         "price_low": 62.16,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/522903/magic-universes-beyond-fallout-hail-caesar-commander-deck",
@@ -1651,8 +1656,8 @@
         "snippet": "Universes Beyond: Fallout - Hail, Caesar Commander Deck"
       },
       "science": {
-        "price": 38.56,
-        "price_low": 32.32,
+        "price": 38.36,
+        "price_low": 35.23,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/522905/magic-universes-beyond-fallout-science-commander-deck",
         "status": "ok",
@@ -1675,7 +1680,7 @@
         "snippet": "Murders at Karlov Manor Commander Deck - Revenant Recon"
       },
       "blame-game": {
-        "price": 145.56,
+        "price": 146.64,
         "price_low": 147.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/529980/magic-murders-at-karlov-manor-commander-deck-blame-game",
@@ -1683,7 +1688,7 @@
         "snippet": "Murders at Karlov Manor Commander Deck - Blame Game"
       },
       "deadly-disguise": {
-        "price": 92.61,
+        "price": 92.41,
         "price_low": 84.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/529977/magic-murders-at-karlov-manor-commander-deck-deadly-disguise",
@@ -1691,15 +1696,15 @@
         "snippet": "Murders at Karlov Manor Commander Deck - Deadly Disguise"
       },
       "ahoy-mateys": {
-        "price": 47.06,
-        "price_low": 44.0,
+        "price": 46.84,
+        "price_low": 43.04,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/517513/magic-the-lost-caverns-of-ixalan-commander-deck-ahoy-mateys",
         "status": "ok",
         "snippet": "The Lost Caverns of Ixalan Commander Deck - Ahoy Mateys"
       },
       "veloci-ramp-tor": {
-        "price": 140.53,
+        "price": 140.59,
         "price_low": 135.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/517516/magic-the-lost-caverns-of-ixalan-commander-deck-veloci-ramp-tor",
@@ -1707,7 +1712,7 @@
         "snippet": "The Lost Caverns of Ixalan Commander Deck - Veloci-Ramp-Tor"
       },
       "blood-rites": {
-        "price": 96.06,
+        "price": 95.87,
         "price_low": 85.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/517514/magic-the-lost-caverns-of-ixalan-commander-deck-blood-rites",
@@ -1715,7 +1720,7 @@
         "snippet": "The Lost Caverns of Ixalan Commander Deck - Blood Rites"
       },
       "explorers-of-the-deep": {
-        "price": 127.39,
+        "price": 130.78,
         "price_low": 128.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/517515/magic-the-lost-caverns-of-ixalan-commander-deck-explorers-of-the-deep",
@@ -1723,7 +1728,7 @@
         "snippet": "The Lost Caverns of Ixalan Commander Deck - Explorers of the Deep"
       },
       "blast-from-the-past": {
-        "price": 55.55,
+        "price": 55.69,
         "price_low": 52.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/496071/magic-universes-beyond-doctor-who-blast-from-the-past-commander-deck",
@@ -1731,7 +1736,7 @@
         "snippet": "Universes Beyond: Doctor Who - Blast From the Past Commander Deck"
       },
       "timey-wimey": {
-        "price": 157.74,
+        "price": 159.67,
         "price_low": 155.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/496072/magic-universes-beyond-doctor-who-timey-wimey-commander-deck",
@@ -1747,7 +1752,7 @@
         "snippet": "Universes Beyond: Doctor Who - Paradox Power Commander Deck"
       },
       "masters-of-evil": {
-        "price": 116.47,
+        "price": 117.24,
         "price_low": 120.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/496070/magic-universes-beyond-doctor-who-masters-of-evil-commander-deck",
@@ -1755,15 +1760,15 @@
         "snippet": "Universes Beyond: Doctor Who - Masters of Evil Commander Deck"
       },
       "virtue-and-valor": {
-        "price": 118.93,
-        "price_low": 105.0,
+        "price": 118.33,
+        "price_low": 108.89,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/496044/magic-wilds-of-eldraine-commander-deck-virtue-and-valor",
         "status": "ok",
         "snippet": "Wilds of Eldraine Commander Deck - Virtue and Valor"
       },
       "fae-dominion": {
-        "price": 269.77,
+        "price": 273.48,
         "price_low": 300.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/496043/magic-wilds-of-eldraine-commander-deck-fae-dominion",
@@ -1772,38 +1777,38 @@
       },
       "sliver-swarm": {
         "price": 346.42,
-        "price_low": 335.9,
+        "price_low": 335.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484933/magic-commander-masters-commander-deck-sliver-swarm",
         "status": "ok",
         "snippet": "Commander Masters Commander Deck - Sliver Swarm"
       },
       "eldrazi-unbound": {
-        "price": 414.09,
-        "price_low": 414.0,
+        "price": 413.65,
+        "price_low": 415.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484931/magic-commander-masters-commander-deck-eldrazi-unbound",
         "status": "ok",
         "snippet": "Commander Masters Commander Deck - Eldrazi Unbound"
       },
       "enduring-enchantments": {
-        "price": 136.43,
-        "price_low": 145.0,
+        "price": 136.67,
+        "price_low": 149.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484932/magic-commander-masters-commander-deck-enduring-enchantments",
         "status": "ok",
         "snippet": "Commander Masters Commander Deck - Enduring Enchantments"
       },
       "planeswalker-party": {
-        "price": 211.77,
-        "price_low": 210.0,
+        "price": 212.51,
+        "price_low": 211.92,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484930/magic-commander-masters-commander-deck-planeswalker-party",
         "status": "ok",
         "snippet": "Commander Masters Commander Deck - Planeswalker Party"
       },
       "the-hosts-of-mordor": {
-        "price": 133.81,
+        "price": 133.97,
         "price_low": 120.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/488293/magic-the-lord-of-the-rings-tales-of-middle-earth-commander-deck-the-hosts-of-mordor",
@@ -1811,7 +1816,7 @@
         "snippet": "The Lord of the Rings: Tales of Middle-earth Commander Deck - The Hosts of Mordor"
       },
       "food-and-fellowship": {
-        "price": 113.92,
+        "price": 112.95,
         "price_low": 70.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/488294/magic-the-lord-of-the-rings-tales-of-middle-earth-commander-deck-food-and-fellowship",
@@ -1819,7 +1824,7 @@
         "snippet": "The Lord of the Rings: Tales of Middle-earth Commander Deck - Food and Fellowship"
       },
       "elven-council": {
-        "price": 68.17,
+        "price": 69.73,
         "price_low": 60.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/488295/magic-the-lord-of-the-rings-tales-of-middle-earth-commander-deck-elven-council",
@@ -1827,7 +1832,7 @@
         "snippet": "The Lord of the Rings: Tales of Middle-earth Commander Deck - Elven Council"
       },
       "riders-of-rohan": {
-        "price": 83.18,
+        "price": 83.63,
         "price_low": 70.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/488296/magic-the-lord-of-the-rings-tales-of-middle-earth-commander-deck-riders-of-rohan",
@@ -1835,15 +1840,15 @@
         "snippet": "The Lord of the Rings: Tales of Middle-earth Commander Deck - Riders of Rohan"
       },
       "call-for-backup": {
-        "price": 87.89,
-        "price_low": 93.0,
+        "price": 87.73,
+        "price_low": 92.29,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484587/magic-march-of-the-machine-commander-deck-call-for-backup",
         "status": "ok",
         "snippet": "March of the Machine Commander Deck - Call For Backup"
       },
       "divine-convocation": {
-        "price": 73.76,
+        "price": 74.96,
         "price_low": 94.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484588/magic-march-of-the-machine-commander-deck-divine-convocation",
@@ -1859,7 +1864,7 @@
         "snippet": "March of the Machine Commander Deck - Growing Threat"
       },
       "cavalry-charge": {
-        "price": 146.9,
+        "price": 147.66,
         "price_low": 145.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484589/magic-march-of-the-machine-commander-deck-cavalry-charge",
@@ -1867,7 +1872,7 @@
         "snippet": "March of the Machine Commander Deck - Cavalry Charge"
       },
       "tinker-time": {
-        "price": 55.52,
+        "price": 55.46,
         "price_low": 45.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484591/magic-march-of-the-machine-commander-deck-tinker-time",
@@ -1875,7 +1880,7 @@
         "snippet": "March of the Machine Commander Deck - Tinker Time"
       },
       "rebellion-rising": {
-        "price": 93.19,
+        "price": 93.67,
         "price_low": 89.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/475567/magic-phyrexia-all-will-be-one-commander-deck-rebellion-rising",
@@ -1899,15 +1904,15 @@
         "snippet": "Starter Commander Deck - First Flight"
       },
       "grave-danger": {
-        "price": 33.32,
-        "price_low": 29.49,
+        "price": 33.43,
+        "price_low": 29.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/448432/magic-starter-commander-deck-grave-danger",
         "status": "ok",
         "snippet": "Starter Commander Deck - Grave Danger"
       },
       "token-triumph": {
-        "price": 31.94,
+        "price": 32.39,
         "price_low": 27.46,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/448433/magic-starter-commander-deck-token-triumph",
@@ -1915,7 +1920,7 @@
         "snippet": "Starter Commander Deck - Token Triumph"
       },
       "chaos-incarnate": {
-        "price": 38.57,
+        "price": 38.98,
         "price_low": 34.97,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/448435/magic-starter-commander-deck-chaos-incarnate",
@@ -1923,7 +1928,7 @@
         "snippet": "Starter Commander Deck - Chaos Incarnate"
       },
       "draconic-destruction": {
-        "price": 49.6,
+        "price": 49.74,
         "price_low": 37.49,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/448436/magic-starter-commander-deck-draconic-destruction",
@@ -1939,16 +1944,16 @@
         "snippet": "The Brothers' War Commander Deck - Urza's Iron Alliance"
       },
       "mishras-burnished-banner": {
-        "price": 98.56,
-        "price_low": 99.99,
+        "price": 99.15,
+        "price_low": 100.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/449723/magic-the-brothers-war-commander-deck-mishra-s-burnished-banner",
         "status": "ok",
         "snippet": "The Brothers' War Commander Deck - Mishra's Burnished Banner"
       },
       "forces-of-the-imperium": {
-        "price": 232.56,
-        "price_low": 216.96,
+        "price": 234.19,
+        "price_low": 249.75,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/272320/magic-universes-beyond-warhammer-40-000-forces-of-the-imperium-commander-deck",
         "status": "ok",
@@ -1971,8 +1976,8 @@
         "snippet": "Universes Beyond: Warhammer 40,000 - Necron Dynasties Commander Deck"
       },
       "necron-dynasties-collectors-edition": {
-        "price": 667.94,
-        "price_low": 589.99,
+        "price": 651.78,
+        "price_low": 590.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/272311/magic-universes-beyond-warhammer-40-000-necron-dynasties-commander-deck-collector-s-edition",
         "status": "ok",
@@ -2004,15 +2009,15 @@
       },
       "the-ruinous-powers-collectors-edition": {
         "price": 402.31,
-        "price_low": 382.0,
+        "price_low": 378.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/272317/magic-universes-beyond-warhammer-40-000-the-ruinous-powers-commander-deck-collector-s-edition",
         "status": "ok",
         "snippet": "Universes Beyond: Warhammer 40,000 - The Ruinous Powers Commander Deck (Collector's Edition)"
       },
       "legends-legacy": {
-        "price": 153.71,
-        "price_low": 160.0,
+        "price": 153.67,
+        "price_low": 168.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/279817/magic-dominaria-united-commander-deck-legends-legacy",
         "status": "ok",
@@ -2020,7 +2025,7 @@
       },
       "painbow": {
         "price": 103.24,
-        "price_low": 89.0,
+        "price_low": 83.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/279816/magic-dominaria-united-commander-deck-painbow",
         "status": "ok",
@@ -2035,7 +2040,7 @@
         "snippet": "Commander Legends: Battle for Baldur's Gate - Party Time Commander Deck"
       },
       "mind-flayarrrs": {
-        "price": 297.16,
+        "price": 297.08,
         "price_low": 294.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/267027/magic-commander-legends-battle-for-baldur-s-gate-mind-flayarrrs-commander-deck",
@@ -2051,7 +2056,7 @@
         "snippet": "Commander Legends: Battle for Baldur's Gate - Exit from Exile Commander Deck"
       },
       "draconic-dissent": {
-        "price": 141.74,
+        "price": 141.36,
         "price_low": 139.5,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/267030/magic-commander-legends-battle-for-baldur-s-gate-draconic-dissent-commander-deck",
@@ -2060,7 +2065,7 @@
       },
       "obscura-operation": {
         "price": 85.39,
-        "price_low": 70.0,
+        "price_low": 69.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/265392/magic-streets-of-new-capenna-commander-deck-obscura-operation",
         "status": "ok",
@@ -2099,7 +2104,7 @@
         "snippet": "Streets of New Capenna Commander Deck - Bedecked Brokers"
       },
       "upgrades-unleashed": {
-        "price": 81.74,
+        "price": 82.19,
         "price_low": 79.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/262520/magic-kamigawa-neon-dynasty-commander-deck-upgrades-unleashed",
@@ -2108,15 +2113,15 @@
       },
       "buckle-up": {
         "price": 105.07,
-        "price_low": 99.99,
+        "price_low": 92.5,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/262517/magic-kamigawa-neon-dynasty-commander-deck-buckle-up",
         "status": "ok",
         "snippet": "Kamigawa: Neon Dynasty Commander Deck - Buckle Up"
       },
       "vampiric-bloodline": {
-        "price": 144.25,
-        "price_low": 134.95,
+        "price": 143.23,
+        "price_low": 119.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/246466/magic-innistrad-crimson-vow-commander-deck-vampiric-bloodline",
         "status": "ok",
@@ -2124,15 +2129,15 @@
       },
       "spirit-squadron": {
         "price": 71.84,
-        "price_low": 74.99,
+        "price_low": 67.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/246465/magic-innistrad-crimson-vow-commander-deck-spirit-squadron",
         "status": "ok",
         "snippet": "Innistrad: Crimson Vow Commander Deck - Spirit Squadron"
       },
       "coven-counters": {
-        "price": 67.36,
-        "price_low": 65.0,
+        "price": 66.67,
+        "price_low": 56.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/246460/magic-innistrad-midnight-hunt-commander-deck-coven-counters",
         "status": "ok",
@@ -2140,14 +2145,14 @@
       },
       "undead-unleashed": {
         "price": 151.62,
-        "price_low": 148.85,
+        "price_low": 148.8,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/246461/magic-innistrad-midnight-hunt-commander-deck-undead-unleashed",
         "status": "ok",
         "snippet": "Innistrad: Midnight Hunt Commander Deck - Undead Unleashed"
       },
       "aura-of-courage": {
-        "price": 84.17,
+        "price": 83.75,
         "price_low": 70.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/238759/magic-adventures-in-the-forgotten-realms-aura-of-courage-commander-deck",
@@ -2187,7 +2192,7 @@
         "snippet": "Commander 2021 Deck - Silverquill Statement"
       },
       "prismari-performance": {
-        "price": 61.31,
+        "price": 61.27,
         "price_low": 57.13,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/235089/magic-commander-2021-deck-prismari-performance",
@@ -2203,7 +2208,7 @@
         "snippet": "Commander 2021 Deck - Witherbloom Witchcraft"
       },
       "lorehold-legacies": {
-        "price": 59.85,
+        "price": 60.17,
         "price_low": 46.5,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/235092/magic-commander-2021-deck-lorehold-legacies",
@@ -2211,8 +2216,8 @@
         "snippet": "Commander 2021 Deck - Lorehold Legacies"
       },
       "quantum-quandrix": {
-        "price": 71.85,
-        "price_low": 66.55,
+        "price": 71.67,
+        "price_low": 67.54,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/235090/magic-commander-2021-deck-quantum-quandrix",
         "status": "ok",
@@ -2231,11 +2236,11 @@
         "we-are-the-borg"
       ],
       "deck_count": 4,
-      "price": 206.58,
+      "price": 208.47,
       "price_low": 193.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 201.96,
+      "individual_total": 199.41,
       "savings": null,
       "url": "https://www.tcgplayer.com/product/706179/magic-star-trek-commander-deck-case",
       "snippet": "Star Trek Commander Deck Case",
@@ -2243,25 +2248,25 @@
         {
           "deck_id": "federation-fleet",
           "vendor": "tcgplayer",
-          "price": 43.95,
+          "price": 43.97,
           "kind": "Market"
         },
         {
           "deck_id": "landing-party",
           "vendor": "tcgplayer",
-          "price": 50.83,
+          "price": 50.95,
           "kind": "Market"
         },
         {
           "deck_id": "klingon-fury",
           "vendor": "tcgplayer",
-          "price": 33.77,
+          "price": 33.55,
           "kind": "Market"
         },
         {
           "deck_id": "we-are-the-borg",
           "vendor": "tcgplayer",
-          "price": 73.41,
+          "price": 70.94,
           "kind": "Market"
         }
       ],
@@ -2278,43 +2283,43 @@
         "tramplesaurus-rex"
       ],
       "deck_count": 5,
-      "price": 144.83,
-      "price_low": 140.0,
+      "price": 144.96,
+      "price_low": 137.86,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 190.87,
-      "savings": 46.04,
+      "individual_total": 183.77,
+      "savings": 38.81,
       "url": "https://www.tcgplayer.com/product/707496/magic-foundations-commander-decks-set-of-5",
       "snippet": "Foundations Commander Decks [Set of 5]",
       "components": [
         {
           "deck_id": "calling-all-angels",
           "vendor": "tcgplayer",
-          "price": 37.54,
+          "price": 37.53,
           "kind": "Market"
         },
         {
           "deck_id": "keen-engineering",
           "vendor": "tcgplayer",
-          "price": 24.35,
+          "price": 24.26,
           "kind": "Market"
         },
         {
           "deck_id": "wretched-ranks",
           "vendor": "tcgplayer",
-          "price": 31.04,
+          "price": 29.39,
           "kind": "Market"
         },
         {
           "deck_id": "reign-of-dragons",
           "vendor": "tcgplayer",
-          "price": 44.41,
+          "price": 42.62,
           "kind": "Market"
         },
         {
           "deck_id": "tramplesaurus-rex",
           "vendor": "tcgplayer",
-          "price": 53.53,
+          "price": 49.97,
           "kind": "Market"
         }
       ],
@@ -2334,33 +2339,33 @@
       "price_low": 166.95,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 194.87,
-      "savings": 18.63,
+      "individual_total": 197.16,
+      "savings": 20.92,
       "url": "https://www.tcgplayer.com/product/675635/magic-marvel-super-heroes-commander-deck-case",
       "snippet": "Marvel Super Heroes Commander Deck Case",
       "components": [
         {
           "deck_id": "avengers-assemble",
           "vendor": "tcgplayer",
-          "price": 47.25,
+          "price": 48.17,
           "kind": "Market"
         },
         {
           "deck_id": "wakanda-forever",
           "vendor": "tcgplayer",
-          "price": 42.25,
+          "price": 42.67,
           "kind": "Market"
         },
         {
           "deck_id": "the-fantastic-four",
           "vendor": "tcgplayer",
-          "price": 38.1,
+          "price": 38.31,
           "kind": "Market"
         },
         {
           "deck_id": "doom-prevails",
           "vendor": "tcgplayer",
-          "price": 67.27,
+          "price": 68.01,
           "kind": "Market"
         }
       ],
@@ -2377,25 +2382,25 @@
         "witherbloom-pestilence"
       ],
       "deck_count": 5,
-      "price": 224.54,
+      "price": 224.53,
       "price_low": 219.57,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 267.53,
-      "savings": 42.99,
+      "individual_total": 268.38,
+      "savings": 43.85,
       "url": "https://www.tcgplayer.com/product/675572/magic-secrets-of-strixhaven-commander-deck-case",
       "snippet": "Secrets of Strixhaven Commander Deck Case",
       "components": [
         {
           "deck_id": "quandrix-unlimited",
           "vendor": "tcgplayer",
-          "price": 42.96,
+          "price": 43.24,
           "kind": "Market"
         },
         {
           "deck_id": "silverquill-influence",
           "vendor": "tcgplayer",
-          "price": 65.02,
+          "price": 65.37,
           "kind": "Market"
         },
         {
@@ -2407,13 +2412,13 @@
         {
           "deck_id": "lorehold-spirit",
           "vendor": "tcgplayer",
-          "price": 44.79,
+          "price": 45.25,
           "kind": "Market"
         },
         {
           "deck_id": "witherbloom-pestilence",
           "vendor": "tcgplayer",
-          "price": 63.35,
+          "price": 63.11,
           "kind": "Market"
         }
       ],
@@ -2427,25 +2432,25 @@
         "blight-curse"
       ],
       "deck_count": 2,
-      "price": 78.58,
+      "price": 78.32,
       "price_low": 74.98,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 85.3,
-      "savings": 6.72,
+      "individual_total": 84.3,
+      "savings": 5.98,
       "url": "https://www.tcgplayer.com/product/656923/magic-lorwyn-eclipsed-commander-decks-set-of-2",
       "snippet": "Lorwyn Eclipsed Commander Decks [Set of 2]",
       "components": [
         {
           "deck_id": "dance-of-the-elements",
           "vendor": "tcgplayer",
-          "price": 46.13,
+          "price": 45.09,
           "kind": "Market"
         },
         {
           "deck_id": "blight-curse",
           "vendor": "tcgplayer",
-          "price": 39.17,
+          "price": 39.21,
           "kind": "Market"
         }
       ],
@@ -2459,25 +2464,25 @@
         "world-shaper"
       ],
       "deck_count": 2,
-      "price": 82.81,
+      "price": 82.83,
       "price_low": 78.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 93.26,
-      "savings": 10.45,
+      "individual_total": 94.3,
+      "savings": 11.47,
       "url": "https://www.tcgplayer.com/product/636222/magic-edge-of-eternities-commander-decks-set-of-2",
       "snippet": "Edge of Eternities Commander Decks [Set of 2]",
       "components": [
         {
           "deck_id": "counter-intelligence",
           "vendor": "tcgplayer",
-          "price": 45.96,
+          "price": 45.58,
           "kind": "Market"
         },
         {
           "deck_id": "world-shaper",
           "vendor": "tcgplayer",
-          "price": 47.3,
+          "price": 48.72,
           "kind": "Market"
         }
       ],
@@ -2493,37 +2498,37 @@
         "scions-and-spellcraft"
       ],
       "deck_count": 4,
-      "price": 142.52,
+      "price": 143.79,
       "price_low": 143.49,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 181.8,
-      "savings": 38.31,
+      "individual_total": 181.88,
+      "savings": 38.09,
       "url": "https://www.tcgplayer.com/product/618907/magic-final-fantasy-commander-deck-display",
       "snippet": "FINAL FANTASY Commander Deck Display",
       "components": [
         {
           "deck_id": "revival-trance",
           "vendor": "tcgplayer",
-          "price": 32.0,
+          "price": 32.55,
           "kind": "Market"
         },
         {
           "deck_id": "limit-break",
           "vendor": "tcgplayer",
-          "price": 54.25,
+          "price": 53.33,
           "kind": "Market"
         },
         {
           "deck_id": "counter-blitz",
           "vendor": "tcgplayer",
-          "price": 42.18,
+          "price": 41.92,
           "kind": "Market"
         },
         {
           "deck_id": "scions-and-spellcraft",
           "vendor": "tcgplayer",
-          "price": 53.37,
+          "price": 54.08,
           "kind": "Market"
         }
       ],
@@ -2540,43 +2545,43 @@
         "temur-roar"
       ],
       "deck_count": 5,
-      "price": 251.14,
+      "price": 251.92,
       "price_low": 239.99,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 330.43,
-      "savings": 79.29,
+      "individual_total": 332.48,
+      "savings": 80.56,
       "url": "https://www.tcgplayer.com/product/619669/magic-tarkir-dragonstorm-commander-deck-case",
       "snippet": "Tarkir: Dragonstorm Commander Deck Case",
       "components": [
         {
           "deck_id": "jeskai-striker",
           "vendor": "tcgplayer",
-          "price": 41.65,
+          "price": 42.05,
           "kind": "Market"
         },
         {
           "deck_id": "abzan-armor",
           "vendor": "tcgplayer",
-          "price": 63.14,
+          "price": 63.62,
           "kind": "Market"
         },
         {
           "deck_id": "sultai-arisen",
           "vendor": "tcgplayer",
-          "price": 89.78,
+          "price": 89.62,
           "kind": "Market"
         },
         {
           "deck_id": "mardu-surge",
           "vendor": "tcgplayer",
-          "price": 54.29,
+          "price": 56.0,
           "kind": "Market"
         },
         {
           "deck_id": "temur-roar",
           "vendor": "tcgplayer",
-          "price": 81.57,
+          "price": 81.19,
           "kind": "Market"
         }
       ],
@@ -2594,15 +2599,15 @@
       "price_low": 62.49,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 69.43,
-      "savings": 6.92,
+      "individual_total": 69.63,
+      "savings": 7.12,
       "url": "https://www.tcgplayer.com/product/609612/magic-aetherdrift-commander-decks-set-of-2",
       "snippet": "Aetherdrift Commander Decks [Set of 2]",
       "components": [
         {
           "deck_id": "living-energy",
           "vendor": "tcgplayer",
-          "price": 28.17,
+          "price": 28.37,
           "kind": "Market"
         },
         {
@@ -2628,15 +2633,15 @@
       "price_low": 329.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 416.12,
-      "savings": 62.73,
+      "individual_total": 419.6,
+      "savings": 66.21,
       "url": "https://www.tcgplayer.com/product/557257/magic-duskmourn-house-of-horror-commander-deck-display",
       "snippet": "Duskmourn: House of Horror - Commander Deck Display",
       "components": [
         {
           "deck_id": "miracle-worker",
           "vendor": "tcgplayer",
-          "price": 71.59,
+          "price": 72.32,
           "kind": "Market"
         },
         {
@@ -2648,13 +2653,13 @@
         {
           "deck_id": "jump-scare",
           "vendor": "tcgplayer",
-          "price": 59.93,
+          "price": 59.76,
           "kind": "Market"
         },
         {
           "deck_id": "endless-punishment",
           "vendor": "tcgplayer",
-          "price": 230.82,
+          "price": 233.74,
           "kind": "Market"
         }
       ],
@@ -2670,12 +2675,12 @@
         "peace-offering-blb"
       ],
       "deck_count": 4,
-      "price": 265.77,
-      "price_low": 270.0,
+      "price": 269.3,
+      "price_low": 274.99,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 353.03,
-      "savings": 83.03,
+      "individual_total": 356.27,
+      "savings": 81.28,
       "url": "https://www.tcgplayer.com/product/541250/magic-bloomburrow-commander-deck-display",
       "snippet": "Bloomburrow Commander Deck Display",
       "components": [
@@ -2688,19 +2693,19 @@
         {
           "deck_id": "squirreled-away",
           "vendor": "tcgplayer",
-          "price": 96.06,
+          "price": 97.94,
           "kind": "Market"
         },
         {
           "deck_id": "animated-army",
           "vendor": "tcgplayer",
-          "price": 87.81,
+          "price": 87.18,
           "kind": "Market"
         },
         {
           "deck_id": "peace-offering-blb",
           "vendor": "tcgplayer",
-          "price": 124.71,
+          "price": 126.7,
           "kind": "Market"
         }
       ],
@@ -2720,33 +2725,33 @@
       "price_low": 330.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 368.28,
-      "savings": 27.21,
+      "individual_total": 370.14,
+      "savings": 29.07,
       "url": "https://www.tcgplayer.com/product/541196/magic-modern-horizons-3-commander-deck-display",
       "snippet": "Modern Horizons 3 Commander Deck Display",
       "components": [
         {
           "deck_id": "creative-energy",
           "vendor": "tcgplayer",
-          "price": 44.96,
+          "price": 45.49,
           "kind": "Market"
         },
         {
           "deck_id": "eldrazi-incursion",
           "vendor": "tcgplayer",
-          "price": 178.7,
-          "kind": "lowest listing"
+          "price": 179.07,
+          "kind": "Market"
         },
         {
           "deck_id": "graveyard-overdrive",
           "vendor": "tcgplayer",
-          "price": 59.05,
-          "kind": "lowest listing"
+          "price": 59.86,
+          "kind": "Market"
         },
         {
           "deck_id": "tricky-terrain",
           "vendor": "tcgplayer",
-          "price": 85.57,
+          "price": 85.72,
           "kind": "Market"
         }
       ],
@@ -2766,21 +2771,21 @@
       "price_low": 664.69,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 682.27,
-      "savings": 17.58,
+      "individual_total": 686.84,
+      "savings": 22.15,
       "url": "https://www.tcgplayer.com/product/541105/magic-outlaws-of-thunder-junction-commander-deck-display",
       "snippet": "Outlaws of Thunder Junction Commander Deck Display",
       "components": [
         {
           "deck_id": "most-wanted",
           "vendor": "tcgplayer",
-          "price": 166.66,
+          "price": 166.18,
           "kind": "Market"
         },
         {
           "deck_id": "grand-larceny",
           "vendor": "tcgplayer",
-          "price": 210.9,
+          "price": 211.18,
           "kind": "Market"
         },
         {
@@ -2792,8 +2797,8 @@
         {
           "deck_id": "desert-bloom",
           "vendor": "tcgplayer",
-          "price": 117.22,
-          "kind": "Market"
+          "price": 121.99,
+          "kind": "lowest listing"
         }
       ],
       "individual_basis": "cheapest_payable"
@@ -2808,37 +2813,37 @@
         "science"
       ],
       "deck_count": 4,
-      "price": 236.89,
+      "price": 236.3,
       "price_low": 225.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 293.83,
-      "savings": 56.94,
+      "individual_total": 297.24,
+      "savings": 60.94,
       "url": "https://www.tcgplayer.com/product/524616/magic-universes-beyond-fallout-commander-deck-case",
       "snippet": "Universes Beyond: Fallout Commander Deck Case",
       "components": [
         {
           "deck_id": "scrappy-survivors",
           "vendor": "tcgplayer",
-          "price": 68.79,
+          "price": 69.15,
           "kind": "Market"
         },
         {
           "deck_id": "mutant-menace",
           "vendor": "tcgplayer",
-          "price": 116.07,
+          "price": 118.46,
           "kind": "Market"
         },
         {
           "deck_id": "hail-caesar",
           "vendor": "tcgplayer",
-          "price": 70.41,
+          "price": 71.27,
           "kind": "Market"
         },
         {
           "deck_id": "science",
           "vendor": "tcgplayer",
-          "price": 38.56,
+          "price": 38.36,
           "kind": "Market"
         }
       ],
@@ -2858,8 +2863,8 @@
       "price_low": 389.99,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 420.54,
-      "savings": 15.12,
+      "individual_total": 420.34,
+      "savings": 14.92,
       "url": "https://www.tcgplayer.com/product/529981/magic-murders-at-karlov-manor-commander-deck-case",
       "snippet": "Murders at Karlov Manor Commander Deck Case",
       "components": [
@@ -2884,7 +2889,7 @@
         {
           "deck_id": "deadly-disguise",
           "vendor": "tcgplayer",
-          "price": 92.61,
+          "price": 92.41,
           "kind": "Market"
         }
       ],
@@ -2900,38 +2905,38 @@
         "explorers-of-the-deep"
       ],
       "deck_count": 4,
-      "price": 307.53,
-      "price_low": 304.99,
+      "price": 308.26,
+      "price_low": 305.8,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 411.65,
-      "savings": 104.12,
+      "individual_total": 414.08,
+      "savings": 105.82,
       "url": "https://www.tcgplayer.com/product/517517/magic-the-lost-caverns-of-ixalan-commander-deck-case",
       "snippet": "The Lost Caverns of Ixalan Commander Deck Case",
       "components": [
         {
           "deck_id": "ahoy-mateys",
           "vendor": "tcgplayer",
-          "price": 47.06,
+          "price": 46.84,
           "kind": "Market"
         },
         {
           "deck_id": "veloci-ramp-tor",
           "vendor": "tcgplayer",
-          "price": 140.53,
+          "price": 140.59,
           "kind": "Market"
         },
         {
           "deck_id": "blood-rites",
           "vendor": "tcgplayer",
-          "price": 96.06,
+          "price": 95.87,
           "kind": "Market"
         },
         {
           "deck_id": "explorers-of-the-deep",
           "vendor": "tcgplayer",
-          "price": 128.0,
-          "kind": "lowest listing"
+          "price": 130.78,
+          "kind": "Market"
         }
       ],
       "individual_basis": "cheapest_payable"
@@ -2950,21 +2955,21 @@
       "price_low": 360.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 390.58,
-      "savings": 30.58,
+      "individual_total": 392.65,
+      "savings": 32.65,
       "url": "https://www.tcgplayer.com/product/496074/magic-universes-beyond-doctor-who-commander-deck-display",
       "snippet": "Universes Beyond: Doctor Who - Commander Deck Display",
       "components": [
         {
           "deck_id": "blast-from-the-past",
           "vendor": "tcgplayer",
-          "price": 55.55,
+          "price": 55.69,
           "kind": "Market"
         },
         {
           "deck_id": "timey-wimey",
           "vendor": "tcgplayer",
-          "price": 157.74,
+          "price": 159.67,
           "kind": "Market"
         },
         {
@@ -2994,7 +2999,7 @@
       "price_low": 399.95,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 398.92,
+      "individual_total": 398.32,
       "savings": null,
       "url": "https://www.tcgplayer.com/product/496045/magic-wilds-of-eldraine-commander-decks-set-of-2",
       "snippet": "Wilds of Eldraine Commander Decks [Set of 2]",
@@ -3002,7 +3007,7 @@
         {
           "deck_id": "virtue-and-valor",
           "vendor": "tcgplayer",
-          "price": 118.93,
+          "price": 118.33,
           "kind": "Market"
         },
         {
@@ -3028,8 +3033,8 @@
       "price_low": 995.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 1117.28,
-      "savings": 122.28,
+      "individual_total": 1123.92,
+      "savings": 128.92,
       "url": "https://www.tcgplayer.com/product/484934/magic-commander-masters-commander-decks-set-of-4",
       "snippet": "Commander Masters Commander Decks [Set of 4]",
       "components": [
@@ -3042,19 +3047,19 @@
         {
           "deck_id": "eldrazi-unbound",
           "vendor": "tcgplayer",
-          "price": 414.09,
-          "kind": "Market"
+          "price": 415.0,
+          "kind": "lowest listing"
         },
         {
           "deck_id": "enduring-enchantments",
           "vendor": "tcgplayer",
-          "price": 145.0,
+          "price": 149.99,
           "kind": "lowest listing"
         },
         {
           "deck_id": "planeswalker-party",
           "vendor": "tcgplayer",
-          "price": 211.77,
+          "price": 212.51,
           "kind": "Market"
         }
       ],
@@ -3070,37 +3075,37 @@
         "riders-of-rohan"
       ],
       "deck_count": 4,
-      "price": 297.36,
-      "price_low": 304.99,
+      "price": 297.78,
+      "price_low": 303.5,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 399.08,
-      "savings": 94.09,
+      "individual_total": 400.28,
+      "savings": 96.78,
       "url": "https://www.tcgplayer.com/product/488297/magic-the-lord-of-the-rings-tales-of-middle-earth-commander-decks-set-of-4",
       "snippet": "The Lord of the Rings: Tales of Middle-earth Commander Decks [Set of 4]",
       "components": [
         {
           "deck_id": "the-hosts-of-mordor",
           "vendor": "tcgplayer",
-          "price": 133.81,
+          "price": 133.97,
           "kind": "Market"
         },
         {
           "deck_id": "food-and-fellowship",
           "vendor": "tcgplayer",
-          "price": 113.92,
+          "price": 112.95,
           "kind": "Market"
         },
         {
           "deck_id": "elven-council",
           "vendor": "tcgplayer",
-          "price": 68.17,
+          "price": 69.73,
           "kind": "Market"
         },
         {
           "deck_id": "riders-of-rohan",
           "vendor": "tcgplayer",
-          "price": 83.18,
+          "price": 83.63,
           "kind": "Market"
         }
       ],
@@ -3121,15 +3126,15 @@
       "price_low": 409.01,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 475.41,
-      "savings": 24.96,
+      "individual_total": 475.4,
+      "savings": 24.95,
       "url": "https://www.tcgplayer.com/product/484593/magic-march-of-the-machine-commander-decks-set-of-5",
       "snippet": "March of the Machine Commander Decks [Set of 5]",
       "components": [
         {
           "deck_id": "call-for-backup",
           "vendor": "tcgplayer",
-          "price": 93.0,
+          "price": 92.29,
           "kind": "lowest listing"
         },
         {
@@ -3147,13 +3152,13 @@
         {
           "deck_id": "cavalry-charge",
           "vendor": "tcgplayer",
-          "price": 146.9,
+          "price": 147.66,
           "kind": "Market"
         },
         {
           "deck_id": "tinker-time",
           "vendor": "tcgplayer",
-          "price": 55.52,
+          "price": 55.46,
           "kind": "Market"
         }
       ],
@@ -3171,7 +3176,7 @@
       "price_low": 410.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 408.08,
+      "individual_total": 408.56,
       "savings": null,
       "url": "https://www.tcgplayer.com/product/475568/magic-phyrexia-all-will-be-one-commander-decks-set-of-2",
       "snippet": "Phyrexia: All Will Be One Commander Decks [Set of 2]",
@@ -3179,7 +3184,7 @@
         {
           "deck_id": "rebellion-rising",
           "vendor": "tcgplayer",
-          "price": 93.19,
+          "price": 93.67,
           "kind": "Market"
         },
         {
@@ -3206,8 +3211,8 @@
       "price_low": 132.78,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 180.07,
-      "savings": 40.4,
+      "individual_total": 181.18,
+      "savings": 41.51,
       "url": "https://www.tcgplayer.com/product/448437/magic-starter-commander-deck-set-of-5",
       "snippet": "Starter Commander Deck - Set of 5",
       "components": [
@@ -3220,25 +3225,25 @@
         {
           "deck_id": "grave-danger",
           "vendor": "tcgplayer",
-          "price": 33.32,
+          "price": 33.43,
           "kind": "Market"
         },
         {
           "deck_id": "token-triumph",
           "vendor": "tcgplayer",
-          "price": 31.94,
+          "price": 32.39,
           "kind": "Market"
         },
         {
           "deck_id": "chaos-incarnate",
           "vendor": "tcgplayer",
-          "price": 38.57,
+          "price": 38.98,
           "kind": "Market"
         },
         {
           "deck_id": "draconic-destruction",
           "vendor": "tcgplayer",
-          "price": 49.6,
+          "price": 49.74,
           "kind": "Market"
         }
       ],
@@ -3256,7 +3261,7 @@
       "price_low": 349.99,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 249.98,
+      "individual_total": 249.99,
       "savings": null,
       "url": "https://www.tcgplayer.com/product/449724/magic-the-brothers-war-commander-deck-set-of-2",
       "snippet": "The Brothers' War Commander Deck - Set of 2",
@@ -3270,7 +3275,7 @@
         {
           "deck_id": "mishras-burnished-banner",
           "vendor": "tcgplayer",
-          "price": 99.99,
+          "price": 100.0,
           "kind": "lowest listing"
         }
       ],
@@ -3290,16 +3295,16 @@
       "price_low": 824.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 1052.53,
-      "savings": 228.51,
+      "individual_total": 1069.72,
+      "savings": 245.7,
       "url": "https://www.tcgplayer.com/product/272321/magic-universes-beyond-warhammer-40-000-commander-deck-case",
       "snippet": "Universes Beyond: Warhammer 40,000 - Commander Deck Case",
       "components": [
         {
           "deck_id": "forces-of-the-imperium",
           "vendor": "tcgplayer",
-          "price": 232.56,
-          "kind": "Market"
+          "price": 249.75,
+          "kind": "lowest listing"
         },
         {
           "deck_id": "necron-dynasties",
@@ -3334,7 +3339,7 @@
       "price_low": 386.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 263.24,
+      "individual_total": 272.23,
       "savings": null,
       "url": "https://www.tcgplayer.com/product/279540/magic-dominaria-united-commander-decks-set-of-2",
       "snippet": "Dominaria United - Commander Decks [Set of 2]",
@@ -3342,7 +3347,7 @@
         {
           "deck_id": "legends-legacy",
           "vendor": "tcgplayer",
-          "price": 160.0,
+          "price": 168.99,
           "kind": "lowest listing"
         },
         {
@@ -3368,8 +3373,8 @@
       "price_low": 689.99,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 753.72,
-      "savings": 48.66,
+      "individual_total": 753.26,
+      "savings": 48.2,
       "url": "https://www.tcgplayer.com/product/271583/magic-commander-legends-battle-for-baldur-s-gate-commander-deck-display",
       "snippet": "Commander Legends: Battle for Baldur's Gate - Commander Deck Display",
       "components": [
@@ -3382,7 +3387,7 @@
         {
           "deck_id": "mind-flayarrrs",
           "vendor": "tcgplayer",
-          "price": 297.16,
+          "price": 297.08,
           "kind": "Market"
         },
         {
@@ -3394,7 +3399,7 @@
         {
           "deck_id": "draconic-dissent",
           "vendor": "tcgplayer",
-          "price": 141.74,
+          "price": 141.36,
           "kind": "Market"
         }
       ],
@@ -3465,7 +3470,7 @@
       "price_low": 174.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 186.81,
+      "individual_total": 187.26,
       "savings": null,
       "url": "https://www.tcgplayer.com/product/257578/magic-kamigawa-neon-dynasty-commander-decks-set-of-2",
       "snippet": "Kamigawa: Neon Dynasty - Commander Decks [Set of 2]",
@@ -3473,7 +3478,7 @@
         {
           "deck_id": "upgrades-unleashed",
           "vendor": "tcgplayer",
-          "price": 81.74,
+          "price": 82.19,
           "kind": "Market"
         },
         {
@@ -3497,22 +3502,22 @@
       "price_low": 208.85,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 219.24,
-      "savings": 10.39,
+      "individual_total": 215.07,
+      "savings": 6.22,
       "url": "https://www.tcgplayer.com/product/250501/magic-innistrad-crimson-vow-commander-decks-set-of-2",
       "snippet": "Innistrad: Crimson Vow - Commander Decks [Set of 2]",
       "components": [
         {
           "deck_id": "vampiric-bloodline",
           "vendor": "tcgplayer",
-          "price": 144.25,
+          "price": 143.23,
           "kind": "Market"
         },
         {
           "deck_id": "spirit-squadron",
           "vendor": "tcgplayer",
-          "price": 74.99,
-          "kind": "lowest listing"
+          "price": 71.84,
+          "kind": "Market"
         }
       ],
       "individual_basis": "cheapest_payable"
@@ -3529,15 +3534,15 @@
       "price_low": 203.95,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 217.35,
-      "savings": 1.65,
+      "individual_total": 216.66,
+      "savings": 0.96,
       "url": "https://www.tcgplayer.com/product/247600/magic-innistrad-midnight-hunt-commander-decks-set-of-2",
       "snippet": "Innistrad: Midnight Hunt - Commander Decks [Set of 2]",
       "components": [
         {
           "deck_id": "coven-counters",
           "vendor": "tcgplayer",
-          "price": 67.36,
+          "price": 66.67,
           "kind": "Market"
         },
         {
@@ -3563,15 +3568,15 @@
       "price_low": 340.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 432.37,
-      "savings": 52.84,
+      "individual_total": 431.95,
+      "savings": 52.42,
       "url": "https://www.tcgplayer.com/product/238784/magic-adventures-in-the-forgotten-realms-commander-deck-display",
       "snippet": "Adventures in the Forgotten Realms - Commander Deck Display",
       "components": [
         {
           "deck_id": "aura-of-courage",
           "vendor": "tcgplayer",
-          "price": 84.17,
+          "price": 83.75,
           "kind": "Market"
         },
         {
@@ -3610,8 +3615,8 @@
       "price_low": 312.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 356.3,
-      "savings": 5.82,
+      "individual_total": 356.44,
+      "savings": 5.96,
       "url": "https://www.tcgplayer.com/product/235087/magic-commander-2021-set-of-5",
       "snippet": "Commander 2021 - Set of 5",
       "components": [
@@ -3636,13 +3641,13 @@
         {
           "deck_id": "lorehold-legacies",
           "vendor": "tcgplayer",
-          "price": 59.85,
+          "price": 60.17,
           "kind": "Market"
         },
         {
           "deck_id": "quantum-quandrix",
           "vendor": "tcgplayer",
-          "price": 71.85,
+          "price": 71.67,
           "kind": "Market"
         }
       ],
@@ -3659,37 +3664,37 @@
         "we-are-the-borg-collectors-edition"
       ],
       "deck_count": 4,
-      "price": 458.35,
+      "price": 456.76,
       "price_low": 419.99,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 461.89,
-      "savings": 3.54,
+      "individual_total": 457.06,
+      "savings": 0.3,
       "url": "https://www.tcgplayer.com/product/706181/magic-star-trek-commander-deck-case-collector-s-edition",
       "snippet": "Star Trek Commander Deck Case (Collector's Edition)",
       "components": [
         {
           "deck_id": "federation-fleet-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 112.85,
+          "price": 112.47,
           "kind": "Market"
         },
         {
           "deck_id": "landing-party-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 107.98,
+          "price": 107.46,
           "kind": "Market"
         },
         {
           "deck_id": "klingon-fury-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 72.23,
+          "price": 72.02,
           "kind": "Market"
         },
         {
           "deck_id": "we-are-the-borg-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 168.83,
+          "price": 165.11,
           "kind": "Market"
         }
       ],
@@ -3710,33 +3715,33 @@
       "price_low": 304.93,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 387.62,
-      "savings": 29.62,
+      "individual_total": 387.01,
+      "savings": 29.01,
       "url": "https://www.tcgplayer.com/product/675636/magic-marvel-super-heroes-commander-deck-case-collector-s-edition",
       "snippet": "Marvel Super Heroes Commander Deck Case (Collector's Edition)",
       "components": [
         {
           "deck_id": "avengers-assemble-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 93.81,
-          "kind": "Market"
+          "price": 93.92,
+          "kind": "lowest listing"
         },
         {
           "deck_id": "wakanda-forever-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 73.9,
+          "price": 73.55,
           "kind": "Market"
         },
         {
           "deck_id": "the-fantastic-four-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 72.04,
+          "price": 71.81,
           "kind": "Market"
         },
         {
           "deck_id": "doom-prevails-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 147.87,
+          "price": 147.73,
           "kind": "Market"
         }
       ],
@@ -3754,19 +3759,19 @@
       ],
       "deck_count": 4,
       "price": 698.14,
-      "price_low": 650.99,
+      "price_low": 650.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 705.66,
-      "savings": 7.52,
+      "individual_total": 708.96,
+      "savings": 10.82,
       "url": "https://www.tcgplayer.com/product/618912/magic-final-fantasy-commander-deck-display-collector-s-edition",
       "snippet": "FINAL FANTASY Commander Deck Display (Collector's Edition)",
       "components": [
         {
           "deck_id": "revival-trance-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 116.46,
-          "kind": "Market"
+          "price": 117.74,
+          "kind": "lowest listing"
         },
         {
           "deck_id": "limit-break-collectors-edition",
@@ -3777,14 +3782,14 @@
         {
           "deck_id": "counter-blitz-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 156.98,
+          "price": 156.51,
           "kind": "Market"
         },
         {
           "deck_id": "scions-and-spellcraft-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 222.5,
-          "kind": "Market"
+          "price": 224.99,
+          "kind": "lowest listing"
         }
       ],
       "individual_basis": "cheapest_payable"
@@ -3804,8 +3809,8 @@
       "price_low": 779.99,
       "price_source": "Market",
       "contents_source": "mtgjson",
-      "individual_total": 932.61,
-      "savings": 121.71,
+      "individual_total": 921.39,
+      "savings": 110.49,
       "url": "https://www.tcgplayer.com/product/541202/magic-modern-horizons-3-commander-deck-display-collector-s-edition",
       "snippet": "Modern Horizons 3 Commander Deck Display (Collector's Edition)",
       "components": [
@@ -3824,13 +3829,13 @@
         {
           "deck_id": "graveyard-overdrive-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 150.9,
-          "kind": "Market"
+          "price": 155.0,
+          "kind": "lowest listing"
         },
         {
           "deck_id": "tricky-terrain-collectors-edition",
           "vendor": "tcgplayer",
-          "price": 277.22,
+          "price": 261.9,
           "kind": "Market"
         }
       ],
@@ -3848,7 +3853,7 @@
       ],
       "deck_count": 4,
       "price": 2081.4,
-      "price_low": 1675.0,
+      "price_low": 1655.0,
       "price_source": "Market",
       "contents_source": "mtgjson",
       "individual_total": 1917.47,
@@ -3889,7 +3894,7 @@
       "tcg": 60.27,
       "cardkingdom": 91.02,
       "sell_tcg": 42.19,
-      "sell_cardkingdom": 24.12,
+      "sell_cardkingdom": 24.58,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -3957,7 +3962,7 @@
       "tcg": 98.94,
       "cardkingdom": 129.92,
       "sell_tcg": 69.26,
-      "sell_cardkingdom": 46.03,
+      "sell_cardkingdom": 47.56,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4025,7 +4030,7 @@
       "tcg": 56.57,
       "cardkingdom": 84.97,
       "sell_tcg": 39.6,
-      "sell_cardkingdom": 24.43,
+      "sell_cardkingdom": 24.85,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4059,7 +4064,7 @@
       "tcg": 135.05,
       "cardkingdom": 111.98,
       "sell_tcg": 94.54,
-      "sell_cardkingdom": 35.09,
+      "sell_cardkingdom": 33.45,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4093,7 +4098,7 @@
       "tcg": 84.58,
       "cardkingdom": 104.03,
       "sell_tcg": 59.21,
-      "sell_cardkingdom": 40.46,
+      "sell_cardkingdom": 40.52,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4161,7 +4166,7 @@
       "tcg": 79.15,
       "cardkingdom": 142.4,
       "sell_tcg": 55.4,
-      "sell_cardkingdom": 39.65,
+      "sell_cardkingdom": 40.34,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4195,7 +4200,7 @@
       "tcg": 61.62,
       "cardkingdom": 102.29,
       "sell_tcg": 43.13,
-      "sell_cardkingdom": 20.06,
+      "sell_cardkingdom": 20.39,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4229,7 +4234,7 @@
       "tcg": 56.95,
       "cardkingdom": 104.85,
       "sell_tcg": 39.87,
-      "sell_cardkingdom": 21.73,
+      "sell_cardkingdom": 21.28,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4263,7 +4268,7 @@
       "tcg": 61.1,
       "cardkingdom": 115.44,
       "sell_tcg": 42.77,
-      "sell_cardkingdom": 30.34,
+      "sell_cardkingdom": 31.24,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4297,7 +4302,7 @@
       "tcg": 66.71,
       "cardkingdom": 111.34,
       "sell_tcg": 46.7,
-      "sell_cardkingdom": 25.01,
+      "sell_cardkingdom": 26.3,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4331,7 +4336,7 @@
       "tcg": 82.6,
       "cardkingdom": 144.1,
       "sell_tcg": 57.82,
-      "sell_cardkingdom": 47.83,
+      "sell_cardkingdom": 47.81,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4365,7 +4370,7 @@
       "tcg": 72.53,
       "cardkingdom": 115.45,
       "sell_tcg": 50.77,
-      "sell_cardkingdom": 31.25,
+      "sell_cardkingdom": 31.44,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4399,7 +4404,7 @@
       "tcg": 151.62,
       "cardkingdom": 181.65,
       "sell_tcg": 106.13,
-      "sell_cardkingdom": 28.71,
+      "sell_cardkingdom": 34.88,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4433,7 +4438,7 @@
       "tcg": 70.6,
       "cardkingdom": 122.42,
       "sell_tcg": 49.42,
-      "sell_cardkingdom": 25.45,
+      "sell_cardkingdom": 26.83,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4467,7 +4472,7 @@
       "tcg": 121.5,
       "cardkingdom": 150.26,
       "sell_tcg": 85.05,
-      "sell_cardkingdom": 32.85,
+      "sell_cardkingdom": 32.44,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4501,7 +4506,7 @@
       "tcg": 63.49,
       "cardkingdom": 110.87,
       "sell_tcg": 44.44,
-      "sell_cardkingdom": 18.29,
+      "sell_cardkingdom": 19.56,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4535,7 +4540,7 @@
       "tcg": 141.65,
       "cardkingdom": 159.97,
       "sell_tcg": 99.16,
-      "sell_cardkingdom": 18.73,
+      "sell_cardkingdom": 24.01,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4569,7 +4574,7 @@
       "tcg": 96.85,
       "cardkingdom": 150.66,
       "sell_tcg": 67.8,
-      "sell_cardkingdom": 44.75,
+      "sell_cardkingdom": 46.94,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4637,7 +4642,7 @@
       "tcg": 75.53,
       "cardkingdom": 124.4,
       "sell_tcg": 52.87,
-      "sell_cardkingdom": 34.51,
+      "sell_cardkingdom": 34.83,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4671,7 +4676,7 @@
       "tcg": 100.34,
       "cardkingdom": 155.53,
       "sell_tcg": 70.24,
-      "sell_cardkingdom": 44.59,
+      "sell_cardkingdom": 44.75,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4705,7 +4710,7 @@
       "tcg": 90.0,
       "cardkingdom": 153.22,
       "sell_tcg": 63.0,
-      "sell_cardkingdom": 29.93,
+      "sell_cardkingdom": 28.62,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4739,7 +4744,7 @@
       "tcg": 79.05,
       "cardkingdom": 132.93,
       "sell_tcg": 55.34,
-      "sell_cardkingdom": 37.0,
+      "sell_cardkingdom": 37.82,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4773,7 +4778,7 @@
       "tcg": 81.96,
       "cardkingdom": 155.32,
       "sell_tcg": 57.37,
-      "sell_cardkingdom": 38.32,
+      "sell_cardkingdom": 39.49,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4807,7 +4812,7 @@
       "tcg": 71.95,
       "cardkingdom": 131.82,
       "sell_tcg": 50.36,
-      "sell_cardkingdom": 33.26,
+      "sell_cardkingdom": 32.64,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4841,7 +4846,7 @@
       "tcg": 71.89,
       "cardkingdom": 121.22,
       "sell_tcg": 50.32,
-      "sell_cardkingdom": 31.81,
+      "sell_cardkingdom": 31.37,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4875,7 +4880,7 @@
       "tcg": 57.43,
       "cardkingdom": 96.03,
       "sell_tcg": 40.2,
-      "sell_cardkingdom": 18.07,
+      "sell_cardkingdom": 17.88,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4909,7 +4914,7 @@
       "tcg": 82.58,
       "cardkingdom": 130.97,
       "sell_tcg": 57.81,
-      "sell_cardkingdom": 25.0,
+      "sell_cardkingdom": 25.94,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4943,7 +4948,7 @@
       "tcg": 64.58,
       "cardkingdom": 109.47,
       "sell_tcg": 45.21,
-      "sell_cardkingdom": 19.91,
+      "sell_cardkingdom": 20.27,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -4977,7 +4982,7 @@
       "tcg": 48.51,
       "cardkingdom": 93.53,
       "sell_tcg": 33.96,
-      "sell_cardkingdom": 17.3,
+      "sell_cardkingdom": 16.92,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5045,7 +5050,7 @@
       "tcg": 63.83,
       "cardkingdom": 108.34,
       "sell_tcg": 44.68,
-      "sell_cardkingdom": 21.56,
+      "sell_cardkingdom": 21.61,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5113,7 +5118,7 @@
       "tcg": 63.83,
       "cardkingdom": 108.34,
       "sell_tcg": 44.68,
-      "sell_cardkingdom": 21.56,
+      "sell_cardkingdom": 21.61,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5147,7 +5152,7 @@
       "tcg": 58.45,
       "cardkingdom": 108.0,
       "sell_tcg": 40.91,
-      "sell_cardkingdom": 22.75,
+      "sell_cardkingdom": 20.4,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5219,7 +5224,7 @@
       "tcg": 60.16,
       "cardkingdom": 112.44,
       "sell_tcg": 42.11,
-      "sell_cardkingdom": 23.5,
+      "sell_cardkingdom": 24.95,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5253,7 +5258,7 @@
       "tcg": 324.85,
       "cardkingdom": 334.15,
       "sell_tcg": 227.4,
-      "sell_cardkingdom": 121.95,
+      "sell_cardkingdom": 129.57,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 97,
@@ -5287,7 +5292,7 @@
       "tcg": 72.77,
       "cardkingdom": 124.11,
       "sell_tcg": 50.94,
-      "sell_cardkingdom": 29.66,
+      "sell_cardkingdom": 30.87,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5321,7 +5326,7 @@
       "tcg": 87.5,
       "cardkingdom": 145.47,
       "sell_tcg": 61.25,
-      "sell_cardkingdom": 44.97,
+      "sell_cardkingdom": 45.57,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5357,7 +5362,7 @@
       "tcg": 106.05,
       "cardkingdom": 175.37,
       "sell_tcg": 74.23,
-      "sell_cardkingdom": 56.42,
+      "sell_cardkingdom": 51.78,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5391,7 +5396,7 @@
       "tcg": 84.08,
       "cardkingdom": 139.96,
       "sell_tcg": 58.86,
-      "sell_cardkingdom": 35.17,
+      "sell_cardkingdom": 36.69,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5425,7 +5430,7 @@
       "tcg": 76.66,
       "cardkingdom": 120.26,
       "sell_tcg": 53.66,
-      "sell_cardkingdom": 32.02,
+      "sell_cardkingdom": 32.26,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5459,7 +5464,7 @@
       "tcg": 58.92,
       "cardkingdom": 103.77,
       "sell_tcg": 41.24,
-      "sell_cardkingdom": 22.56,
+      "sell_cardkingdom": 24.25,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5493,7 +5498,7 @@
       "tcg": 48.41,
       "cardkingdom": 88.94,
       "sell_tcg": 33.89,
-      "sell_cardkingdom": 19.21,
+      "sell_cardkingdom": 19.81,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5527,7 +5532,7 @@
       "tcg": 103.27,
       "cardkingdom": 170.7,
       "sell_tcg": 72.29,
-      "sell_cardkingdom": 54.15,
+      "sell_cardkingdom": 56.39,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5561,7 +5566,7 @@
       "tcg": 91.51,
       "cardkingdom": 146.72,
       "sell_tcg": 64.06,
-      "sell_cardkingdom": 47.94,
+      "sell_cardkingdom": 46.88,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5595,7 +5600,7 @@
       "tcg": 96.61,
       "cardkingdom": 133.07,
       "sell_tcg": 67.63,
-      "sell_cardkingdom": 57.43,
+      "sell_cardkingdom": 58.42,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5629,7 +5634,7 @@
       "tcg": 199.47,
       "cardkingdom": 257.56,
       "sell_tcg": 139.63,
-      "sell_cardkingdom": 99.34,
+      "sell_cardkingdom": 99.28,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5663,7 +5668,7 @@
       "tcg": 63.94,
       "cardkingdom": 114.43,
       "sell_tcg": 44.76,
-      "sell_cardkingdom": 25.93,
+      "sell_cardkingdom": 29.93,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5697,7 +5702,7 @@
       "tcg": 110.74,
       "cardkingdom": 174.08,
       "sell_tcg": 77.52,
-      "sell_cardkingdom": 47.45,
+      "sell_cardkingdom": 49.15,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5731,7 +5736,7 @@
       "tcg": 93.51,
       "cardkingdom": 159.76,
       "sell_tcg": 65.46,
-      "sell_cardkingdom": 46.56,
+      "sell_cardkingdom": 45.4,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5765,7 +5770,7 @@
       "tcg": 96.15,
       "cardkingdom": 163.68,
       "sell_tcg": 67.3,
-      "sell_cardkingdom": 52.38,
+      "sell_cardkingdom": 53.55,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5799,7 +5804,7 @@
       "tcg": 78.61,
       "cardkingdom": 120.94,
       "sell_tcg": 55.03,
-      "sell_cardkingdom": 31.65,
+      "sell_cardkingdom": 33.39,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5871,7 +5876,7 @@
       "tcg": 156.84,
       "cardkingdom": 199.38,
       "sell_tcg": 109.79,
-      "sell_cardkingdom": 56.33,
+      "sell_cardkingdom": 57.7,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5905,7 +5910,7 @@
       "tcg": 466.18,
       "cardkingdom": 552.49,
       "sell_tcg": 326.33,
-      "sell_cardkingdom": 202.05,
+      "sell_cardkingdom": 208.25,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -5939,7 +5944,7 @@
       "tcg": 98.96,
       "cardkingdom": 157.15,
       "sell_tcg": 69.27,
-      "sell_cardkingdom": 43.42,
+      "sell_cardkingdom": 44.13,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6007,7 +6012,7 @@
       "tcg": 152.58,
       "cardkingdom": 195.7,
       "sell_tcg": 106.81,
-      "sell_cardkingdom": 60.2,
+      "sell_cardkingdom": 57.36,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6075,7 +6080,7 @@
       "tcg": 142.38,
       "cardkingdom": 180.01,
       "sell_tcg": 99.67,
-      "sell_cardkingdom": 65.21,
+      "sell_cardkingdom": 68.12,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6109,7 +6114,7 @@
       "tcg": 146.27,
       "cardkingdom": 189.79,
       "sell_tcg": 102.39,
-      "sell_cardkingdom": 72.26,
+      "sell_cardkingdom": 72.42,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6143,7 +6148,7 @@
       "tcg": 120.39,
       "cardkingdom": 151.01,
       "sell_tcg": 84.27,
-      "sell_cardkingdom": 42.04,
+      "sell_cardkingdom": 41.38,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6177,7 +6182,7 @@
       "tcg": 101.68,
       "cardkingdom": 128.1,
       "sell_tcg": 71.18,
-      "sell_cardkingdom": 33.44,
+      "sell_cardkingdom": 31.86,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6211,7 +6216,7 @@
       "tcg": 93.93,
       "cardkingdom": 149.83,
       "sell_tcg": 65.75,
-      "sell_cardkingdom": 32.65,
+      "sell_cardkingdom": 31.74,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6245,7 +6250,7 @@
       "tcg": 98.75,
       "cardkingdom": 155.54,
       "sell_tcg": 69.12,
-      "sell_cardkingdom": 39.7,
+      "sell_cardkingdom": 39.83,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6279,7 +6284,7 @@
       "tcg": 74.98,
       "cardkingdom": 126.08,
       "sell_tcg": 52.49,
-      "sell_cardkingdom": 25.28,
+      "sell_cardkingdom": 26.14,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6313,7 +6318,7 @@
       "tcg": 68.35,
       "cardkingdom": 122.59,
       "sell_tcg": 47.85,
-      "sell_cardkingdom": 19.98,
+      "sell_cardkingdom": 17.77,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6347,7 +6352,7 @@
       "tcg": 135.19,
       "cardkingdom": 170.25,
       "sell_tcg": 94.63,
-      "sell_cardkingdom": 62.55,
+      "sell_cardkingdom": 62.93,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6383,7 +6388,7 @@
       "tcg": 140.19,
       "cardkingdom": 189.81,
       "sell_tcg": 98.13,
-      "sell_cardkingdom": 66.69,
+      "sell_cardkingdom": 68.59,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6417,7 +6422,7 @@
       "tcg": 163.02,
       "cardkingdom": 212.64,
       "sell_tcg": 114.11,
-      "sell_cardkingdom": 70.06,
+      "sell_cardkingdom": 72.01,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6451,7 +6456,7 @@
       "tcg": 141.2,
       "cardkingdom": 204.1,
       "sell_tcg": 98.84,
-      "sell_cardkingdom": 86.34,
+      "sell_cardkingdom": 90.32,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6488,7 +6493,7 @@
       "tcg": 82.53,
       "cardkingdom": 130.11,
       "sell_tcg": 57.77,
-      "sell_cardkingdom": 39.7,
+      "sell_cardkingdom": 40.13,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6522,7 +6527,7 @@
       "tcg": 134.45,
       "cardkingdom": 197.06,
       "sell_tcg": 94.11,
-      "sell_cardkingdom": 62.67,
+      "sell_cardkingdom": 62.93,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6556,7 +6561,7 @@
       "tcg": 153.33,
       "cardkingdom": 215.23,
       "sell_tcg": 107.33,
-      "sell_cardkingdom": 86.82,
+      "sell_cardkingdom": 87.08,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6590,7 +6595,7 @@
       "tcg": 97.13,
       "cardkingdom": 151.66,
       "sell_tcg": 67.99,
-      "sell_cardkingdom": 47.2,
+      "sell_cardkingdom": 41.57,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6624,7 +6629,7 @@
       "tcg": 100.57,
       "cardkingdom": 133.18,
       "sell_tcg": 70.4,
-      "sell_cardkingdom": 21.25,
+      "sell_cardkingdom": 21.62,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6658,7 +6663,7 @@
       "tcg": 149.76,
       "cardkingdom": 182.55,
       "sell_tcg": 104.83,
-      "sell_cardkingdom": 56.88,
+      "sell_cardkingdom": 59.8,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6694,7 +6699,7 @@
       "tcg": 103.78,
       "cardkingdom": 146.46,
       "sell_tcg": 72.65,
-      "sell_cardkingdom": 22.09,
+      "sell_cardkingdom": 22.87,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6728,7 +6733,7 @@
       "tcg": 181.83,
       "cardkingdom": 239.19,
       "sell_tcg": 127.28,
-      "sell_cardkingdom": 57.92,
+      "sell_cardkingdom": 57.97,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6762,7 +6767,7 @@
       "tcg": 117.6,
       "cardkingdom": 169.94,
       "sell_tcg": 82.32,
-      "sell_cardkingdom": 58.06,
+      "sell_cardkingdom": 55.8,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6796,7 +6801,7 @@
       "tcg": 147.72,
       "cardkingdom": 211.81,
       "sell_tcg": 103.4,
-      "sell_cardkingdom": 80.66,
+      "sell_cardkingdom": 83.56,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6830,7 +6835,7 @@
       "tcg": 192.4,
       "cardkingdom": 243.94,
       "sell_tcg": 134.68,
-      "sell_cardkingdom": 101.04,
+      "sell_cardkingdom": 100.8,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6864,7 +6869,7 @@
       "tcg": 274.09,
       "cardkingdom": 352.63,
       "sell_tcg": 191.86,
-      "sell_cardkingdom": 140.18,
+      "sell_cardkingdom": 143.02,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6898,7 +6903,7 @@
       "tcg": 140.74,
       "cardkingdom": 204.24,
       "sell_tcg": 98.52,
-      "sell_cardkingdom": 72.88,
+      "sell_cardkingdom": 72.77,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6932,7 +6937,7 @@
       "tcg": 214.26,
       "cardkingdom": 277.4,
       "sell_tcg": 149.98,
-      "sell_cardkingdom": 90.68,
+      "sell_cardkingdom": 99.21,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -6968,7 +6973,7 @@
       "tcg": 133.39,
       "cardkingdom": 189.68,
       "sell_tcg": 93.37,
-      "sell_cardkingdom": 62.4,
+      "sell_cardkingdom": 63.66,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7004,7 +7009,7 @@
       "tcg": 103.55,
       "cardkingdom": 160.48,
       "sell_tcg": 72.48,
-      "sell_cardkingdom": 53.2,
+      "sell_cardkingdom": 55.79,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7038,7 +7043,7 @@
       "tcg": 102.53,
       "cardkingdom": 159.02,
       "sell_tcg": 71.77,
-      "sell_cardkingdom": 44.19,
+      "sell_cardkingdom": 45.17,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7072,7 +7077,7 @@
       "tcg": 81.94,
       "cardkingdom": 127.34,
       "sell_tcg": 57.36,
-      "sell_cardkingdom": 31.83,
+      "sell_cardkingdom": 33.71,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7106,7 +7111,7 @@
       "tcg": 102.54,
       "cardkingdom": 140.78,
       "sell_tcg": 71.78,
-      "sell_cardkingdom": 38.65,
+      "sell_cardkingdom": 47.23,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7140,7 +7145,7 @@
       "tcg": 90.58,
       "cardkingdom": 123.25,
       "sell_tcg": 63.41,
-      "sell_cardkingdom": 36.76,
+      "sell_cardkingdom": 38.51,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7174,7 +7179,7 @@
       "tcg": 88.09,
       "cardkingdom": 125.78,
       "sell_tcg": 61.66,
-      "sell_cardkingdom": 36.2,
+      "sell_cardkingdom": 34.78,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7208,7 +7213,7 @@
       "tcg": 96.06,
       "cardkingdom": 132.04,
       "sell_tcg": 67.24,
-      "sell_cardkingdom": 46.96,
+      "sell_cardkingdom": 48.25,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7242,7 +7247,7 @@
       "tcg": 74.79,
       "cardkingdom": 104.64,
       "sell_tcg": 52.35,
-      "sell_cardkingdom": 31.85,
+      "sell_cardkingdom": 33.59,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7276,7 +7281,7 @@
       "tcg": 113.37,
       "cardkingdom": 153.14,
       "sell_tcg": 79.36,
-      "sell_cardkingdom": 40.58,
+      "sell_cardkingdom": 41.03,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7310,7 +7315,7 @@
       "tcg": 144.99,
       "cardkingdom": 196.28,
       "sell_tcg": 101.49,
-      "sell_cardkingdom": 67.11,
+      "sell_cardkingdom": 68.21,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7344,7 +7349,7 @@
       "tcg": 39.56,
       "cardkingdom": 80.03,
       "sell_tcg": 27.69,
-      "sell_cardkingdom": 13.98,
+      "sell_cardkingdom": 14.35,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7378,7 +7383,7 @@
       "tcg": 36.5,
       "cardkingdom": 67.21,
       "sell_tcg": 25.55,
-      "sell_cardkingdom": 11.31,
+      "sell_cardkingdom": 11.16,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7412,7 +7417,7 @@
       "tcg": 37.93,
       "cardkingdom": 81.89,
       "sell_tcg": 26.55,
-      "sell_cardkingdom": 19.26,
+      "sell_cardkingdom": 18.46,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7446,7 +7451,7 @@
       "tcg": 56.44,
       "cardkingdom": 96.9,
       "sell_tcg": 39.51,
-      "sell_cardkingdom": 19.44,
+      "sell_cardkingdom": 18.75,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7480,7 +7485,7 @@
       "tcg": 44.73,
       "cardkingdom": 73.01,
       "sell_tcg": 31.31,
-      "sell_cardkingdom": 11.88,
+      "sell_cardkingdom": 11.46,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7514,7 +7519,7 @@
       "tcg": 131.05,
       "cardkingdom": 203.35,
       "sell_tcg": 91.73,
-      "sell_cardkingdom": 71.86,
+      "sell_cardkingdom": 77.02,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7548,7 +7553,7 @@
       "tcg": 140.19,
       "cardkingdom": 213.46,
       "sell_tcg": 98.13,
-      "sell_cardkingdom": 66.06,
+      "sell_cardkingdom": 68.69,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7582,7 +7587,7 @@
       "tcg": 174.44,
       "cardkingdom": 271.9,
       "sell_tcg": 122.11,
-      "sell_cardkingdom": 128.62,
+      "sell_cardkingdom": 129.46,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7650,7 +7655,7 @@
       "tcg": 245.38,
       "cardkingdom": 301.51,
       "sell_tcg": 171.77,
-      "sell_cardkingdom": 142.83,
+      "sell_cardkingdom": 139.64,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7718,7 +7723,7 @@
       "tcg": 146.75,
       "cardkingdom": 220.24,
       "sell_tcg": 102.72,
-      "sell_cardkingdom": 94.54,
+      "sell_cardkingdom": 93.84,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7786,7 +7791,7 @@
       "tcg": 166.65,
       "cardkingdom": 269.0,
       "sell_tcg": 116.66,
-      "sell_cardkingdom": 101.91,
+      "sell_cardkingdom": 103.71,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7854,7 +7859,7 @@
       "tcg": 159.12,
       "cardkingdom": 212.76,
       "sell_tcg": 111.38,
-      "sell_cardkingdom": 63.69,
+      "sell_cardkingdom": 72.3,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7888,7 +7893,7 @@
       "tcg": 92.56,
       "cardkingdom": 146.84,
       "sell_tcg": 64.79,
-      "sell_cardkingdom": 45.94,
+      "sell_cardkingdom": 48.02,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7922,7 +7927,7 @@
       "tcg": 128.46,
       "cardkingdom": 174.4,
       "sell_tcg": 89.92,
-      "sell_cardkingdom": 51.88,
+      "sell_cardkingdom": 50.91,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7956,7 +7961,7 @@
       "tcg": 170.15,
       "cardkingdom": 246.51,
       "sell_tcg": 119.1,
-      "sell_cardkingdom": 59.26,
+      "sell_cardkingdom": 60.67,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -7990,7 +7995,7 @@
       "tcg": 152.16,
       "cardkingdom": 214.74,
       "sell_tcg": 106.51,
-      "sell_cardkingdom": 88.42,
+      "sell_cardkingdom": 89.93,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8026,7 +8031,7 @@
       "tcg": 172.26,
       "cardkingdom": 241.97,
       "sell_tcg": 120.58,
-      "sell_cardkingdom": 80.12,
+      "sell_cardkingdom": 85.26,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8060,7 +8065,7 @@
       "tcg": 106.87,
       "cardkingdom": 142.43,
       "sell_tcg": 74.81,
-      "sell_cardkingdom": 49.78,
+      "sell_cardkingdom": 50.98,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8094,7 +8099,7 @@
       "tcg": 95.62,
       "cardkingdom": 126.37,
       "sell_tcg": 66.93,
-      "sell_cardkingdom": 41.55,
+      "sell_cardkingdom": 42.71,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8128,7 +8133,7 @@
       "tcg": 90.91,
       "cardkingdom": 131.25,
       "sell_tcg": 63.64,
-      "sell_cardkingdom": 43.9,
+      "sell_cardkingdom": 44.42,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8162,7 +8167,7 @@
       "tcg": 136.6,
       "cardkingdom": 181.11,
       "sell_tcg": 95.62,
-      "sell_cardkingdom": 71.65,
+      "sell_cardkingdom": 73.7,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8196,7 +8201,7 @@
       "tcg": 94.68,
       "cardkingdom": 122.93,
       "sell_tcg": 66.28,
-      "sell_cardkingdom": 41.52,
+      "sell_cardkingdom": 42.52,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8230,7 +8235,7 @@
       "tcg": 89.92,
       "cardkingdom": 123.16,
       "sell_tcg": 62.94,
-      "sell_cardkingdom": 31.17,
+      "sell_cardkingdom": 31.7,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8264,7 +8269,7 @@
       "tcg": 79.8,
       "cardkingdom": 115.72,
       "sell_tcg": 55.86,
-      "sell_cardkingdom": 33.78,
+      "sell_cardkingdom": 34.05,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8298,7 +8303,7 @@
       "tcg": 79.05,
       "cardkingdom": 127.27,
       "sell_tcg": 55.34,
-      "sell_cardkingdom": 38.99,
+      "sell_cardkingdom": 39.07,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8332,7 +8337,7 @@
       "tcg": 58.08,
       "cardkingdom": 103.25,
       "sell_tcg": 40.66,
-      "sell_cardkingdom": 29.79,
+      "sell_cardkingdom": 31.11,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8366,7 +8371,7 @@
       "tcg": 48.79,
       "cardkingdom": 95.95,
       "sell_tcg": 34.15,
-      "sell_cardkingdom": 22.02,
+      "sell_cardkingdom": 23.02,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8400,7 +8405,7 @@
       "tcg": 77.33,
       "cardkingdom": 118.69,
       "sell_tcg": 54.13,
-      "sell_cardkingdom": 29.89,
+      "sell_cardkingdom": 32.19,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8434,7 +8439,7 @@
       "tcg": 113.63,
       "cardkingdom": 158.1,
       "sell_tcg": 79.54,
-      "sell_cardkingdom": 60.14,
+      "sell_cardkingdom": 59.91,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8468,7 +8473,7 @@
       "tcg": 103.97,
       "cardkingdom": 172.68,
       "sell_tcg": 72.78,
-      "sell_cardkingdom": 67.03,
+      "sell_cardkingdom": 65.78,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8502,7 +8507,7 @@
       "tcg": 102.37,
       "cardkingdom": 149.7,
       "sell_tcg": 71.66,
-      "sell_cardkingdom": 50.18,
+      "sell_cardkingdom": 50.81,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8536,7 +8541,7 @@
       "tcg": 107.44,
       "cardkingdom": 166.26,
       "sell_tcg": 75.21,
-      "sell_cardkingdom": 57.91,
+      "sell_cardkingdom": 60.51,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8570,7 +8575,7 @@
       "tcg": 100.29,
       "cardkingdom": 164.86,
       "sell_tcg": 70.2,
-      "sell_cardkingdom": 49.67,
+      "sell_cardkingdom": 50.35,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8604,7 +8609,7 @@
       "tcg": 77.36,
       "cardkingdom": 116.03,
       "sell_tcg": 54.15,
-      "sell_cardkingdom": 34.38,
+      "sell_cardkingdom": 35.61,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8638,7 +8643,7 @@
       "tcg": 82.16,
       "cardkingdom": 133.23,
       "sell_tcg": 57.51,
-      "sell_cardkingdom": 39.22,
+      "sell_cardkingdom": 39.58,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8672,7 +8677,7 @@
       "tcg": 88.87,
       "cardkingdom": 138.32,
       "sell_tcg": 62.21,
-      "sell_cardkingdom": 52.04,
+      "sell_cardkingdom": 54.02,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8706,7 +8711,7 @@
       "tcg": 80.13,
       "cardkingdom": 128.6,
       "sell_tcg": 56.09,
-      "sell_cardkingdom": 31.97,
+      "sell_cardkingdom": 30.98,
       "sell_tcg_estimated": true,
       "card_count": 100,
       "priced": 100,
@@ -8744,7 +8749,7 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Adventures in the Forgotten Realms - Draft Booster Box",
-        "price": 244.4,
+        "price": 245.52,
         "price_low": 239.01,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/238730/magic-adventures-in-the-forgotten-realms-draft-booster-box",
@@ -8800,8 +8805,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Aetherdrift - Play Booster Display",
-        "price": 108.04,
-        "price_low": 100.62,
+        "price": 106.74,
+        "price_low": 99.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/604250/magic-aetherdrift-play-booster-display",
         "set_release": "2025-02-14",
@@ -8826,7 +8831,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Aetherdrift - Collector Booster Display",
-        "price": 306.85,
+        "price": 307.45,
         "price_low": 300.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/604253/magic-aetherdrift-collector-booster-display",
@@ -8841,7 +8846,7 @@
           "boxes": 10000
         },
         "ck_price": 324.99,
-        "ck_qty": 21,
+        "ck_qty": 20,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/aetherdrift-collector-booster-box",
         "ck_buy": null,
         "cards_file": "cards/boxes/dft.json",
@@ -8854,8 +8859,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Universes Beyond: Assassin's Creed - Collector Booster Display",
-        "price": 538.23,
-        "price_low": 515.98,
+        "price": 536.79,
+        "price_low": 499.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541225/magic-universes-beyond-assassin-s-creed-collector-booster-display",
         "set_release": "2024-07-05",
@@ -8883,8 +8888,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Bloomburrow - Play Booster Display",
-        "price": 222.18,
-        "price_low": 210.0,
+        "price": 222.67,
+        "price_low": 212.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541235/magic-bloomburrow-play-booster-display",
         "set_release": "2024-08-02",
@@ -8939,7 +8944,7 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Commander Legends: Battle for Baldur's Gate - Draft Booster Box",
-        "price": 315.63,
+        "price": 316.36,
         "price_low": 305.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/267019/magic-commander-legends-battle-for-baldur-s-gate-draft-booster-box",
@@ -8967,7 +8972,7 @@
         "label": "Collector Booster Box",
         "name": "Commander Legends: Battle for Baldur's Gate - Collector Booster Display",
         "price": 608.85,
-        "price_low": 598.98,
+        "price_low": 609.97,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/267023/magic-commander-legends-battle-for-baldur-s-gate-collector-booster-display",
         "set_release": "2022-06-10",
@@ -8995,7 +9000,7 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Commander Masters - Draft Booster Box",
-        "price": 536.26,
+        "price": 536.27,
         "price_low": 539.97,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484924/magic-commander-masters-draft-booster-box",
@@ -9022,7 +9027,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Commander Masters - Collector Booster Box",
-        "price": 568.11,
+        "price": 571.27,
         "price_low": 500.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484929/magic-commander-masters-collector-booster-box",
@@ -9040,7 +9045,7 @@
         "ck_qty": 0,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/commander-masters-collector-booster-box",
         "ck_buy": 422.0,
-        "ck_buy_qty": 8,
+        "ck_buy_qty": 7,
         "cards_file": "cards/boxes/cmm.json",
         "cards_kind": "collector"
       }
@@ -9051,8 +9056,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "FINAL FANTASY - Play Booster Display",
-        "price": 297.74,
-        "price_low": 290.0,
+        "price": 303.53,
+        "price_low": 294.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/618890/magic-final-fantasy-play-booster-display",
         "set_release": "2025-06-13",
@@ -9066,10 +9071,10 @@
           "boxes": 10000
         },
         "ck_price": 324.99,
-        "ck_qty": 6,
+        "ck_qty": 4,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/final-fantasy-play-booster-box",
         "ck_buy": 195.0,
-        "ck_buy_qty": 11,
+        "ck_buy_qty": 12,
         "cards_file": "cards/boxes/fin.json",
         "cards_kind": "play"
       },
@@ -9093,10 +9098,10 @@
           "boxes": 10000
         },
         "ck_price": 1999.99,
-        "ck_qty": 3,
+        "ck_qty": 2,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/final-fantasy-collector-booster-box",
         "ck_buy": 1300.0,
-        "ck_buy_qty": 19,
+        "ck_buy_qty": 20,
         "cards_file": "cards/boxes/fin.json",
         "cards_kind": "collector"
       }
@@ -9107,7 +9112,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Universes Beyond: Doctor Who - Collector Booster Display",
-        "price": 743.18,
+        "price": 739.25,
         "price_low": 674.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/496076/magic-universes-beyond-doctor-who-collector-booster-display",
@@ -9136,7 +9141,7 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Dominaria United - Draft Booster Box",
-        "price": 179.85,
+        "price": 180.45,
         "price_low": 184.89,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/275403/magic-dominaria-united-draft-booster-box",
@@ -9219,8 +9224,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Duskmourn: House of Horror - Play Booster Display",
-        "price": 206.74,
-        "price_low": 205.0,
+        "price": 207.33,
+        "price_low": 201.44,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/557241/magic-duskmourn-house-of-horror-play-booster-display",
         "set_release": "2024-09-27",
@@ -9237,7 +9242,7 @@
         "ck_qty": 8,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/duskmourn-house-of-horror-play-booster-box",
         "ck_buy": 150.0,
-        "ck_buy_qty": 13,
+        "ck_buy_qty": 15,
         "cards_file": "cards/boxes/dsk.json",
         "cards_kind": "play"
       },
@@ -9246,8 +9251,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Duskmourn: House of Horror - Collector Booster Display",
-        "price": 795.31,
-        "price_low": 762.89,
+        "price": 792.29,
+        "price_low": 765.89,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/557244/magic-duskmourn-house-of-horror-collector-booster-display",
         "set_release": "2024-09-27",
@@ -9275,7 +9280,7 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Edge of Eternities - Play Booster Display",
-        "price": 209.54,
+        "price": 210.97,
         "price_low": 182.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619674/magic-edge-of-eternities-play-booster-display",
@@ -9290,9 +9295,10 @@
           "boxes": 10000
         },
         "ck_price": 279.99,
-        "ck_qty": 1,
+        "ck_qty": 0,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/edge-of-eternities-play-booster-box",
-        "ck_buy": null,
+        "ck_buy": 175.0,
+        "ck_buy_qty": 1,
         "cards_file": "cards/boxes/eoe.json",
         "cards_kind": "play"
       },
@@ -9301,8 +9307,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Edge of Eternities - Collector Booster Display",
-        "price": 731.34,
-        "price_low": 738.75,
+        "price": 730.32,
+        "price_low": 735.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619672/magic-edge-of-eternities-collector-booster-display",
         "set_release": "2025-08-01",
@@ -9360,7 +9366,7 @@
         "label": "Draft Booster Box",
         "name": "Innistrad: Crimson Vow - Draft Booster Box",
         "price": 141.8,
-        "price_low": 141.65,
+        "price_low": 141.8,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/246467/magic-innistrad-crimson-vow-draft-booster-box",
         "set_release": "2021-11-19",
@@ -9386,7 +9392,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Innistrad: Crimson Vow - Collector Booster Display",
-        "price": 322.36,
+        "price": 322.01,
         "price_low": 308.8,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/246457/magic-innistrad-crimson-vow-collector-booster-display",
@@ -9415,7 +9421,7 @@
         "label": "Draft Booster Box",
         "name": "Innistrad: Midnight Hunt - Draft Booster Box",
         "price": 149.85,
-        "price_low": 139.99,
+        "price_low": 147.87,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/244379/magic-innistrad-midnight-hunt-draft-booster-box",
         "set_release": "2021-09-24",
@@ -9432,7 +9438,7 @@
         "ck_qty": 12,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/innistrad-midnight-hunt-draft-booster-box",
         "ck_buy": 90.0,
-        "ck_buy_qty": 12,
+        "ck_buy_qty": 9,
         "cards_file": "cards/boxes/mid.json",
         "cards_kind": "draft"
       },
@@ -9469,8 +9475,8 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Kamigawa: Neon Dynasty - Draft Booster Box",
-        "price": 306.4,
-        "price_low": 335.0,
+        "price": 310.96,
+        "price_low": 335.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/257557/magic-kamigawa-neon-dynasty-draft-booster-box",
         "set_release": "2022-02-18",
@@ -9487,7 +9493,7 @@
         "ck_qty": 1,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/kamigawa-neon-dynasty-draft-booster-box",
         "ck_buy": 227.0,
-        "ck_buy_qty": 13,
+        "ck_buy_qty": 14,
         "cards_file": "cards/boxes/neo.json",
         "cards_kind": "draft"
       },
@@ -9496,8 +9502,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Kamigawa: Neon Dynasty - Collector Booster Display",
-        "price": 620.69,
-        "price_low": 622.01,
+        "price": 622.21,
+        "price_low": 619.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/257563/magic-kamigawa-neon-dynasty-collector-booster-display",
         "set_release": "2022-02-18",
@@ -9525,8 +9531,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Lorwyn Eclipsed - Play Booster Display",
-        "price": 105.19,
-        "price_low": 96.0,
+        "price": 102.96,
+        "price_low": 100.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/656312/magic-lorwyn-eclipsed-play-booster-display",
         "set_release": "2026-01-23",
@@ -9551,7 +9557,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Lorwyn Eclipsed - Collector Booster Display",
-        "price": 401.34,
+        "price": 397.74,
         "price_low": 365.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/656322/magic-lorwyn-eclipsed-collector-booster-display",
@@ -9579,7 +9585,7 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "March of the Machine - Draft Booster Box",
-        "price": 154.24,
+        "price": 154.38,
         "price_low": 150.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/475575/magic-march-of-the-machine-draft-booster-box",
@@ -9606,7 +9612,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "March of the Machine - Collector Booster Display",
-        "price": 859.02,
+        "price": 857.22,
         "price_low": 850.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/475584/magic-march-of-the-machine-collector-booster-display",
@@ -9626,7 +9632,7 @@
         "label": "Jumpstart Box",
         "name": "March of the Machine - Jumpstart Booster Display",
         "price": 145.22,
-        "price_low": 154.49,
+        "price_low": 138.9,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/475582/magic-march-of-the-machine-jumpstart-booster-display",
         "set_release": "2023-04-21",
@@ -9654,7 +9660,7 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Marvel Super Heroes - Play Booster Display",
-        "price": 105.07,
+        "price": 104.65,
         "price_low": 95.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675603/magic-marvel-super-heroes-play-booster-display",
@@ -9680,7 +9686,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Marvel Super Heroes - Collector Booster Display",
-        "price": 433.4,
+        "price": 431.75,
         "price_low": 412.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675606/magic-marvel-super-heroes-collector-booster-display",
@@ -9707,8 +9713,8 @@
         "kind": "jumpstart",
         "label": "Jumpstart Box",
         "name": "Marvel Super Heroes - Jumpstart Booster Display",
-        "price": 100.43,
-        "price_low": 95.22,
+        "price": 100.33,
+        "price_low": 99.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675623/magic-marvel-super-heroes-jumpstart-booster-display",
         "set_release": "2026-06-26",
@@ -9735,8 +9741,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Modern Horizons 3 - Play Booster Display",
-        "price": 308.96,
-        "price_low": 307.97,
+        "price": 309.32,
+        "price_low": 295.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541164/magic-modern-horizons-3-play-booster-display",
         "set_release": "2024-06-14",
@@ -9762,7 +9768,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Modern Horizons 3 - Collector Booster Display",
-        "price": 906.71,
+        "price": 907.01,
         "price_low": 881.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541179/magic-modern-horizons-3-collector-booster-display",
@@ -9791,7 +9797,7 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Murders at Karlov Manor - Play Booster Display",
-        "price": 139.43,
+        "price": 140.09,
         "price_low": 135.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/529964/magic-murders-at-karlov-manor-play-booster-display",
@@ -9818,8 +9824,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Murders at Karlov Manor - Collector Booster Display",
-        "price": 389.26,
-        "price_low": 374.99,
+        "price": 388.9,
+        "price_low": 372.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/529968/magic-murders-at-karlov-manor-collector-booster-display",
         "set_release": "2024-02-09",
@@ -9847,8 +9853,8 @@
         "kind": "booster",
         "label": "Booster Box",
         "name": "Mystery Booster Commander Edition - Booster Display",
-        "price": 647.27,
-        "price_low": 650.0,
+        "price": 658.09,
+        "price_low": 698.97,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/709724/magic-mystery-booster-commander-edition-booster-display",
         "set_release": "2026-10-19",
@@ -9871,8 +9877,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Outlaws of Thunder Junction - Play Booster Display",
-        "price": 193.81,
-        "price_low": 189.99,
+        "price": 196.28,
+        "price_low": 185.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541084/magic-outlaws-of-thunder-junction-play-booster-display",
         "set_release": "2024-04-19",
@@ -9889,7 +9895,7 @@
         "ck_qty": 2,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/outlaws-of-thunder-junction-play-booster-box",
         "ck_buy": 135.0,
-        "ck_buy_qty": 21,
+        "ck_buy_qty": 23,
         "cards_file": "cards/boxes/otj.json",
         "cards_kind": "play"
       },
@@ -9898,7 +9904,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Outlaws of Thunder Junction - Collector Booster Display",
-        "price": 473.01,
+        "price": 472.05,
         "price_low": 469.89,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/541090/magic-outlaws-of-thunder-junction-collector-booster-display",
@@ -9916,7 +9922,7 @@
         "ck_qty": 6,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/outlaws-of-thunder-junction-collector-booster-box",
         "ck_buy": 300.0,
-        "ck_buy_qty": 2,
+        "ck_buy_qty": 1,
         "cards_file": "cards/boxes/otj.json",
         "cards_kind": "collector"
       }
@@ -9927,7 +9933,7 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Phyrexia: All Will Be One - Draft Booster Box",
-        "price": 285.09,
+        "price": 285.76,
         "price_low": 275.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/451869/magic-phyrexia-all-will-be-one-draft-booster-box",
@@ -10010,8 +10016,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Reality Fracture - Play Booster Display",
-        "price": 117.73,
-        "price_low": 114.7,
+        "price": 118.08,
+        "price_low": 117.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/692980/magic-reality-fracture-play-booster-display",
         "set_release": "2026-10-02",
@@ -10036,7 +10042,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Reality Fracture - Collector Booster Display",
-        "price": 365.41,
+        "price": 370.79,
         "price_low": 361.97,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/692983/magic-reality-fracture-collector-booster-display",
@@ -10064,8 +10070,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Secrets of Strixhaven - Play Booster Display",
-        "price": 146.6,
-        "price_low": 139.99,
+        "price": 146.16,
+        "price_low": 140.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675555/magic-secrets-of-strixhaven-play-booster-display",
         "set_release": "2026-04-24",
@@ -10091,8 +10097,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Secrets of Strixhaven - Collector Booster Display",
-        "price": 508.26,
-        "price_low": 520.0,
+        "price": 507.78,
+        "price_low": 476.84,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/675558/magic-secrets-of-strixhaven-collector-booster-display",
         "set_release": "2026-04-24",
@@ -10120,8 +10126,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Star Trek - Play Booster Display",
-        "price": 108.13,
-        "price_low": 103.96,
+        "price": 107.09,
+        "price_low": 101.96,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706138/magic-star-trek-play-booster-display",
         "set_release": "2026-11-13",
@@ -10146,8 +10152,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Star Trek - Collector Booster Display",
-        "price": 382.63,
-        "price_low": 370.0,
+        "price": 385.18,
+        "price_low": 383.1,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/706142/magic-star-trek-collector-booster-display",
         "set_release": "2026-11-13",
@@ -10175,7 +10181,7 @@
         "label": "Draft Booster Box",
         "name": "Streets of New Capenna - Draft Booster Box",
         "price": 143.56,
-        "price_low": 129.99,
+        "price_low": 132.98,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/264760/magic-streets-of-new-capenna-draft-booster-box",
         "set_release": "2022-04-29",
@@ -10230,8 +10236,8 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Strixhaven: School of Mages - Draft Booster Box",
-        "price": 186.12,
-        "price_low": 179.49,
+        "price": 185.59,
+        "price_low": 179.89,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/233249/magic-strixhaven-school-of-mages-draft-booster-box",
         "set_release": "2021-04-23",
@@ -10245,10 +10251,10 @@
           "boxes": 10000
         },
         "ck_price": 179.99,
-        "ck_qty": 13,
+        "ck_qty": 12,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/strixhaven-school-of-mages-draft-booster-box",
         "ck_buy": 99.0,
-        "ck_buy_qty": 9,
+        "ck_buy_qty": 10,
         "cards_file": "cards/boxes/stx.json",
         "cards_kind": "draft"
       },
@@ -10257,7 +10263,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Strixhaven: School of Mages - Collector Booster Display",
-        "price": 617.93,
+        "price": 615.08,
         "price_low": 570.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/233232/magic-strixhaven-school-of-mages-collector-booster-display",
@@ -10286,7 +10292,7 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Tarkir: Dragonstorm - Play Booster Display",
-        "price": 159.12,
+        "price": 158.55,
         "price_low": 152.35,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619645/magic-tarkir-dragonstorm-play-booster-display",
@@ -10304,7 +10310,7 @@
         "ck_qty": 0,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/tarkir-dragonstorm-play-booster-box",
         "ck_buy": 146.0,
-        "ck_buy_qty": 6,
+        "ck_buy_qty": 8,
         "cards_file": "cards/boxes/tdm.json",
         "cards_kind": "play"
       },
@@ -10313,8 +10319,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Tarkir: Dragonstorm - Collector Booster Display",
-        "price": 493.56,
-        "price_low": 507.63,
+        "price": 513.78,
+        "price_low": 499.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/619649/magic-tarkir-dragonstorm-collector-booster-display",
         "set_release": "2025-04-11",
@@ -10331,7 +10337,7 @@
         "ck_qty": 8,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/tarkir-dragonstorm-collector-booster-box",
         "ck_buy": 442.0,
-        "ck_buy_qty": 16,
+        "ck_buy_qty": 15,
         "cards_file": "cards/boxes/tdm.json",
         "cards_kind": "collector"
       }
@@ -10342,7 +10348,7 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "Teenage Mutant Ninja Turtles - Play Booster Display",
-        "price": 107.38,
+        "price": 107.3,
         "price_low": 101.22,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/657849/magic-teenage-mutant-ninja-turtles-play-booster-display",
@@ -10368,7 +10374,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Teenage Mutant Ninja Turtles - Collector Booster Display",
-        "price": 486.35,
+        "price": 486.24,
         "price_low": 412.49,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/657852/magic-teenage-mutant-ninja-turtles-collector-booster-display",
@@ -10397,8 +10403,8 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "The Brothers' War - Draft Booster Box",
-        "price": 220.29,
-        "price_low": 219.5,
+        "price": 220.03,
+        "price_low": 219.89,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/282226/magic-the-brothers-war-draft-booster-box",
         "set_release": "2022-11-18",
@@ -10412,10 +10418,10 @@
           "boxes": 10000
         },
         "ck_price": 224.99,
-        "ck_qty": 9,
+        "ck_qty": 7,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/the-brothers-war-draft-booster-box",
         "ck_buy": 123.0,
-        "ck_buy_qty": 16,
+        "ck_buy_qty": 18,
         "cards_file": "cards/boxes/bro.json",
         "cards_kind": "draft"
       },
@@ -10479,8 +10485,8 @@
         "kind": "play",
         "label": "Play Booster Box",
         "name": "The Hobbit - Play Booster Display",
-        "price": 137.81,
-        "price_low": 125.0,
+        "price": 137.41,
+        "price_low": 124.39,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/692960/magic-the-hobbit-play-booster-display",
         "set_release": "2026-08-14",
@@ -10505,7 +10511,7 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "The Hobbit - Collector Booster Display",
-        "price": 590.36,
+        "price": 582.22,
         "price_low": 538.94,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/692963/magic-the-hobbit-collector-booster-display",
@@ -10520,7 +10526,7 @@
           "boxes": 10000
         },
         "ck_price": 749.99,
-        "ck_qty": 7,
+        "ck_qty": 6,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/the-hobbit-collector-booster-box",
         "ck_buy": 450.0,
         "ck_buy_qty": 7,
@@ -10534,7 +10540,7 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Universes Beyond: The Lord of the Rings: Tales of Middle-earth - Draft Booster Box",
-        "price": 381.11,
+        "price": 379.31,
         "price_low": 351.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484906/magic-universes-beyond-the-lord-of-the-rings-tales-of-middle-earth-draft-booster-box",
@@ -10560,8 +10566,8 @@
         "kind": "collector",
         "label": "Collector Booster Box",
         "name": "Universes Beyond: The Lord of the Rings: Tales of Middle-earth - Collector Booster Display",
-        "price": 1915.79,
-        "price_low": 1738.0,
+        "price": 1889.43,
+        "price_low": 1733.01,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484912/magic-universes-beyond-the-lord-of-the-rings-tales-of-middle-earth-collector-booster-display",
         "set_release": "2023-06-23",
@@ -10586,7 +10592,7 @@
         "kind": "jumpstart",
         "label": "Jumpstart Box",
         "name": "Universes Beyond: The Lord of the Rings: Tales of Middle-earth - Jumpstart Booster Box",
-        "price": 205.06,
+        "price": 201.9,
         "price_low": 189.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/484915/magic-universes-beyond-the-lord-of-the-rings-tales-of-middle-earth-jumpstart-booster-box",
@@ -10615,8 +10621,8 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "The Lost Caverns of Ixalan - Draft Booster Display",
-        "price": 269.55,
-        "price_low": 260.0,
+        "price": 269.37,
+        "price_low": 265.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/516619/magic-the-lost-caverns-of-ixalan-draft-booster-display",
         "set_release": "2023-11-17",
@@ -10633,7 +10639,7 @@
         "ck_qty": 4,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/the-lost-caverns-of-ixalan-draft-booster-box",
         "ck_buy": 168.0,
-        "ck_buy_qty": 17,
+        "ck_buy_qty": 19,
         "cards_file": "cards/boxes/lci.json",
         "cards_kind": "draft"
       },
@@ -10643,7 +10649,7 @@
         "label": "Collector Booster Box",
         "name": "The Lost Caverns of Ixalan - Collector Booster Display",
         "price": 1182.71,
-        "price_low": 1091.89,
+        "price_low": 1089.99,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/516614/magic-the-lost-caverns-of-ixalan-collector-booster-display",
         "set_release": "2023-11-17",
@@ -10659,8 +10665,7 @@
         "ck_price": 1399.99,
         "ck_qty": 0,
         "ck_url": "https://www.cardkingdom.com/mtg-sealed/the-lost-caverns-of-ixalan-collector-booster-box",
-        "ck_buy": 800.0,
-        "ck_buy_qty": 1,
+        "ck_buy": null,
         "cards_file": "cards/boxes/lci.json",
         "cards_kind": "collector"
       }
@@ -10671,7 +10676,7 @@
         "kind": "draft",
         "label": "Draft Booster Box",
         "name": "Wilds of Eldraine - Draft Booster Display",
-        "price": 318.22,
+        "price": 317.16,
         "price_low": 309.0,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/496035/magic-wilds-of-eldraine-draft-booster-display",
@@ -10699,7 +10704,7 @@
         "label": "Collector Booster Box",
         "name": "Wilds of Eldraine - Collector Booster Display",
         "price": 958.33,
-        "price_low": 994.96,
+        "price_low": 994.95,
         "price_source": "Market",
         "url": "https://www.tcgplayer.com/product/496041/magic-wilds-of-eldraine-collector-booster-display",
         "set_release": "2023-09-08",
@@ -10730,7 +10735,7 @@
     "box_toppers": false
   },
   "upstream": {
-    "tcgcsv": "2026-12-11T20:06:12+00:00",
+    "tcgcsv": "2026-12-12T20:06:23+00:00",
     "mtgjson": "2026-12-12"
   }
 }

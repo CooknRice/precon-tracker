@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Innistrad: Crimson Vow",
 "code":"VOW",
-"updated_at":"2026-12-12T15:42:09.617324+00:00",
+"updated_at":"2026-12-13T14:33:49.507431+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":63.01,"sources":["VOW"],"unresolved":0,"spread":{"boxes":10000,"mean":63.13,"p10":43.85,"p25":51.8,"p50":62.01,"p75":73.02,"p90":83.95,"bins":{"start":20.0,"width":5.0,"counts":[8,48,154,351,589,932,1166,1261,1263,1139,944,713,523,351,239,127,82,48,33,29]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":128.28,"sources":["VOC","VOW"],"unresolved":0,"spread":{"boxes":10000,"mean":127.87,"p10":97.18,"p25":110.67,"p50":126.36,"p75":143.47,"p90":160.6,"bins":{"start":40.0,"width":10.0,"counts":[1,4,36,123,355,750,1137,1564,1617,1476,1092,798,496,284,161,68,22,12,3,1]}}}},
-"fetched":{"VOC":"2026-11-16","VOW":"2026-12-12"},
+"fetched":{"VOC":"2026-12-13","VOW":"2026-12-13"},
 "cards":[
 {"uuid":"8ff8dbe3-2532-5d34-a050-f51c06d41c75","name":"Millicent, Restless Revenant","type":"Legendary Creature — Spirit Soldier","mana":"{5}{W}{U}","mv":7,"colors":["W","U"],"rarity":"mythic","set":"VOC","num":"39","img":"520904b2-6358-4419-b66b-62566c2b49b3","text":"Affinity for Spirits (This spell costs {1} less to cast for each Spirit you control.)\nFlying\nWhenever Millicent or another nontoken Spirit you control dies or deals combat damage to a player, create a 1/1 white Spirit creature token with flying.","keywords":["Affinity","Flying"],"tcg_id":"253819","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.0142857,"copies":0.0142857}}}},
 {"uuid":"14bea86d-33f3-58ae-9b48-ea6f1fa05a8d","name":"Strefan, Maurer Progenitor","type":"Legendary Creature — Vampire Noble","mana":"{2}{B}{R}","mv":4,"colors":["B","R"],"rarity":"mythic","set":"VOC","num":"40","img":"6d37e626-1f2e-4c26-a6a3-93eaddee1233","text":"Flying\nAt the beginning of your end step, create a Blood token for each player who lost life this turn.\nWhenever Strefan attacks, you may sacrifice two Blood tokens. If you do, you may put a Vampire card from your hand onto the battlefield tapped and attacking. It gains indestructible until end of turn.","keywords":["Flying"],"tcg_id":"253820","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.0142857,"copies":0.0142857}}}},

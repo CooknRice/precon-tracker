@@ -2,9 +2,9 @@
 "deck_id":"revenant-recon",
 "name":"Revenant Recon",
 "source":"RevenantRecon_MKC",
-"updated_at":"2026-12-12T15:42:09.617324+00:00",
+"updated_at":"2026-12-13T14:33:49.507431+00:00",
 "totals":{"cards":100,"tcg":140.19,"cardkingdom":189.81,"missing":0},
-"fetched":{"MKC":"2026-11-16"},
+"fetched":{"MKC":"2026-12-13"},
 "cards":[
 {"uuid":"60c2cf99-b7d8-5c2c-9efc-cf027302253c","name":"Mirko, Obsessive Theorist","qty":1,"board":"commander","type":"Legendary Creature — Vampire Detective","mana":"{1}{U}{B}","mv":3,"colors":["U","B"],"rarity":"mythic","set":"MKC","num":"2","finish":"foil","img":"690acbbf-5e92-4323-b939-31bdb07f9905","text":"Flying, vigilance\nWhenever you surveil, put a +1/+1 counter on Mirko.\nAt the beginning of your end step, you may return target creature card with power less than Mirko's from your graveyard to the battlefield with a finality counter on it. (If it would die, exile it instead.)","keywords":["Flying","Vigilance"],"new":true,"tcg_id":"532994"},
 {"uuid":"b9033f60-bdd3-5fd6-b291-f35e10524654","name":"Marvo, Deep Operative","qty":1,"board":"main","type":"Legendary Creature — Octopus Rogue","mana":"{3}{U}{B}","mv":5,"colors":["U","B"],"rarity":"mythic","set":"MKC","num":"7","finish":"foil","img":"8fdb30c1-0551-48b7-8bcb-d7e0dbb6690a","text":"Whenever Marvo attacks, clash with defending player. (Each clashing player reveals the top card of their library, then puts that card on their choice of the top or bottom. A player wins if their card had a greater mana value.)\nWhenever you win a clash, draw a card. Then you may cast a spell from your hand with mana value 8 or less without paying its mana cost.","keywords":["Clash"],"new":true,"tcg_id":"535718"},
