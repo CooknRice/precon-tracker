@@ -1,12 +1,12 @@
 {
-  "name": "MTG Tracker",
-  "short_name": "MTG Tracker",
-  "description": "Daily prices for Commander precons from 2021 onward, including preorders, plus sealed booster boxes and set bundles for those sets and a few others, checked at TCGplayer and Card Kingdom, with price history and buy signals.",
+  "name": "Precon Tracker",
+  "short_name": "Precon Tracker",
+  "description": "Daily prices for Commander precons from 2021 onward, Gundam Card Game starter decks and booster boxes, plus sealed booster boxes and set bundles, checked at TCGplayer and Card Kingdom, with price history and buy signals.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#15120e",
-  "theme_color": "#15120e",
+  "background_color": "#0a0e13",
+  "theme_color": "#0a0e13",
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

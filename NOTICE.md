@@ -1,6 +1,6 @@
 # Notices and data attribution
 
-MTG Tracker republishes data derived from the sources below. Where each number
+Precon Tracker republishes data derived from the sources below. Where each number
 comes from, and how it is computed, is in [`DATA-SOURCES.md`](DATA-SOURCES.md).
 
 ## MTGJSON
@@ -45,6 +45,10 @@ Source: [mtgjson/mtgjson LICENSE.txt](https://github.com/mtgjson/mtgjson/blob/ma
   public mirror of TCGplayer's catalog and prices. The weekly history in
   `history_long.json` (2024-02-09 on) comes from TCGCSV's daily
   [price archive](https://tcgcsv.com/faq), each archive file downloaded once.
+  The Gundam Card Game prices (`prices.json` `gundam`), the card details and
+  prices in `cards/gundam`, and the weekly Gundam history (2025-02-28 on,
+  read from those same stored archive files) come from TCGCSV too, category
+  86.
   TCGCSV's FAQ sets no attribution rules and says permission is implicit; it
   adds that a link thanking TCGCSV is always appreciated, so: thank you,
   [TCGCSV](https://tcgcsv.com/). Its FAQ in turn thanks Hoodwill for sharing
@@ -67,6 +71,21 @@ from [Scryfall](https://scryfall.com/)'s image server (`cards.scryfall.io`)
 and shown whole, as Scryfall's image guidelines ask. Nothing is copied into
 this repository.
 
+## Bandai (Gundam Card Game)
+
+The Gundam Card Game product names, release dates and MSRPs in
+`gundam.json` are taken by hand from Bandai's English product pages
+([gundam-gcg.com](https://www.gundam-gcg.com/en/products/)), and each card
+list row links to that card's page on Bandai's card list. No Bandai card
+image, card text or other content is copied: Bandai's site forbids it. The
+per card counts of the starter decks, which Bandai does not publish, were
+checked against community decklists (Gamepedia, Cardsrealm, exburst.dev and
+the wikiwiki.jp fan wiki); each card list names its sources.
+
+Precon Tracker is unofficial and not approved or endorsed by Bandai. GUNDAM
+CARD GAME is a product of Bandai; the Gundam names belong to their owners
+(Bandai's site credits ©SUNRISE and ©SUNRISE･MBS).
+
 ## Wizards of the Coast
 
 Product names, release dates and face commanders in `decks.json`,
@@ -84,7 +103,7 @@ this site from the Magic: The Gathering Comprehensive Rules (effective
 flags on cards and decks follow Wizards of the Coast's Commander Game
 Changers list, as MTGJSON publishes it.
 
-MTG Tracker is unofficial Fan Content permitted under the
+Precon Tracker is unofficial Fan Content permitted under the
 [Fan Content Policy](https://company.wizards.com/en/legal/fancontentpolicy).
 Not approved/endorsed by Wizards. Portions of the materials used are property
 of Wizards of the Coast. ©Wizards of the Coast LLC.

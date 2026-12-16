@@ -30,6 +30,7 @@ import math
 import random
 import re
 import statistics
+import sys
 import time
 import traceback
 import urllib.parse
@@ -4226,12 +4227,140 @@ def fetch_ck_phase(decks: list) -> tuple[dict, dict]:
     return ck_sealed, ck_results
 
 
+GUNDAM_CATALOG = "gundam.json"
+GUNDAM_CARD_FILE_RE = re.compile(r"^gundam-[a-z0-9]+\.json$")
+
+
+def run_gundam_phase(root: Path, previous: dict, updated_at: str) -> dict:
+    """Phase 5, the Gundam Card Game (gundam.py): {"block": prices.json
+    "gundam" or None (Gundam off), "keep": card file names to keep in
+    cards/gundam or None (delete none), "ids": catalog ids or None
+    (unknown)}. Never raises. When the module fails, or its block holds a
+    value prices.json cannot carry (allow_nan=False), gundam_fallback leaves
+    what a full TCGCSV outage would. It runs after every Magic phase and
+    touches no Magic result."""
+    try:
+        import gundam
+        run = gundam.run_phase(sys.modules[__name__], root, previous, updated_at)
+        if run["block"] is not None:
+            json.dumps(run["block"], allow_nan=False)
+        return run
+    except Exception as e:
+        print(f"::warning::Gundam phase failed (not fatal), the previous Gundam data is kept "
+              f"as in a TCGCSV outage: {type(e).__name__}: {e}", flush=True)
+        traceback.print_exc()
+    try:
+        return gundam_fallback(root, previous, updated_at)
+    except Exception as e:
+        # The last resort, so the Magic run always goes on: no Gundam block
+        # this run, no card file deleted, every series kept.
+        print(f"::warning::Gundam fallback failed too (not fatal), no Gundam data this run: "
+              f"{type(e).__name__}: {e}", flush=True)
+        traceback.print_exc()
+        return {"block": None, "keep": None, "ids": None}
+
+
+def gundam_fallback(root: Path, previous: dict, updated_at: str) -> dict:
+    """run_gundam_phase's result when gundam.py cannot run (or cannot read
+    gundam.json): what a full TCGCSV outage leaves, built here so it works
+    without the module. The catalog is read with plain json: a missing
+    gundam.json turns Gundam off (no block, every card file goes, ids []);
+    an unreadable one falls back to the previous block's ids. Each catalog
+    product keeps its previous entry, carried while CARRY_MAX_DAYS allows
+    (carry_forward, same TCGplayer product only), else gets an
+    "unavailable" entry; each deck with a decklist keeps its previous
+    singles value the same way, else has none. A carried value points at
+    its card file only while that file is the one an earlier run wrote (not
+    one this run started), and every other Gundam card file goes."""
+    prev = previous.get("gundam") if isinstance(previous, dict) and isinstance(previous.get("gundam"), dict) else {}
+    prev_products = prev.get("products") if isinstance(prev.get("products"), dict) else {}
+    prev_crack = prev.get("crack") if isinstance(prev.get("crack"), dict) else {}
+    prev_at = previous.get("updated_at") if isinstance(previous, dict) else None
+    path = Path(root) / GUNDAM_CATALOG
+    if not path.exists():
+        print(f"Gundam: no {GUNDAM_CATALOG}, Gundam is off: its data and card files go", flush=True)
+        return {"block": None, "keep": set(), "ids": []}
+    try:
+        cat = [p for p in json.loads(path.read_text(encoding="utf-8"))["products"] if isinstance(p, dict)]
+        url = {p["id"]: f"https://www.tcgplayer.com/product/{int(p['tcgplayer']['productId'])}"
+               for p in cat if isinstance(p.get("id"), str) and isinstance(p.get("tcgplayer"), dict)
+               and isinstance(p["tcgplayer"].get("productId"), int)}
+        ids = [p["id"] for p in cat if p.get("id") in url]
+        decks = [p["id"] for p in cat if p.get("id") in url and isinstance(p.get("decklist"), dict)
+                 and p["decklist"].get("cards")]
+        if not ids:
+            raise ValueError("no product in the catalog shape")
+    except Exception as e:
+        print(f"::warning::Gundam: {GUNDAM_CATALOG} cannot be read ({type(e).__name__}: {e}); the previous "
+              f"block's products are kept", flush=True)
+        url = {k: v.get("url") for k, v in prev_products.items() if isinstance(v, dict)}
+        ids = list(prev_products) or None
+        decks = list(prev_crack)
+    products: dict = {}
+    same = {k: v for k, v in prev_products.items() if isinstance(v, dict) and v.get("url") == url.get(k)}
+    carry_forward(products, same, ids or [], prev_at)
+    block = {"products": {}, "crack": {}}
+    for k in ids or []:
+        if k in products:
+            block["products"][k] = products[k]
+        elif isinstance(url.get(k), str):
+            block["products"][k] = {"price": None, "price_low": None, "price_market": None,
+                                    "price_source": None, "url": url[k], "status": "unavailable"}
+    crack: dict = {}
+    carry_forward(crack, prev_crack, decks, prev_at)
+    keep = set()
+    for did in decks:
+        entry = crack.get(did)
+        if entry is None:
+            continue
+        rel = f"cards/gundam/{did}.json"
+        try:
+            written = json.loads((Path(root) / rel).read_text(encoding="utf-8")).get("updated_at")
+        except (OSError, ValueError, AttributeError):
+            written = None
+        if entry.get("cards_file") == rel and written and written != updated_at:
+            keep.add(f"{did}.json")
+        else:
+            entry.pop("cards_file", None)
+        block["crack"][did] = entry
+    print(f"Gundam: {sum(1 for e in block['products'].values() if e.get('carried_from'))} of "
+          f"{len(block['products'])} products and {len(block['crack'])} singles values carried", flush=True)
+    return {"block": block, "keep": keep, "ids": ids}
+
+
+def prune_gundam_files(root: Path, keep) -> list:
+    """Delete the Gundam card files prices.json no longer points at: in
+    cards/gundam, every file named like one (gundam-<code>.json) that is not
+    in `keep`, once prices.json is written. `keep` None deletes nothing.
+    Built here so it works without gundam.py. Never raises; returns the
+    paths removed."""
+    removed: list = []
+    if keep is None:
+        return removed
+    try:
+        folder = Path(root) / "cards" / "gundam"
+        for f in sorted(folder.iterdir()) if folder.is_dir() else ():
+            if GUNDAM_CARD_FILE_RE.match(f.name) and f.name not in keep and f.is_file() and not f.is_symlink():
+                try:
+                    f.unlink()
+                except OSError as e:
+                    print(f"  gundam: could not delete {f}: {e}", flush=True)
+                    continue
+                removed.append(f"cards/gundam/{f.name}")
+    except Exception as e:
+        print(f"::warning::Gundam card file cleanup stopped (not fatal): {type(e).__name__}: {e}", flush=True)
+    if removed:
+        print(f"Gundam: deleted {len(removed)} card files nothing points at: {', '.join(removed)}", flush=True)
+    return removed
+
+
 def update_long_history(path: Path, prices: dict, decks: list, run_date: str,
-                        previous: dict | None = None) -> int:
+                        previous: dict | None = None, gundam_ids=None) -> int:
     """Add this run's weekly points to history_long.json (history_long.py:
     update_weekly, then save when the doc changed). Never raises: a missing
     module or any error is logged and the run goes on. Returns the points
-    added.
+    added. `gundam_ids` (the Gundam catalog ids, None when unknown) lets
+    update_weekly drop the series of Gundam products no longer tracked.
 
     The doc can change without a new point: update_weekly also moves the
     series of renamed decks and drops untracked ones, and on a day without
@@ -4266,7 +4395,7 @@ def update_long_history(path: Path, prices: dict, decks: list, run_date: str,
         except Exception as e:
             print(f"  Long history: product check skipped: {e}", flush=True)
         added = history_long.update_weekly(doc, prices, decks, run_date,
-                                           box_sets=set(box_sets(decks)))
+                                           box_sets=set(box_sets(decks)), gundam_ids=gundam_ids)
         changed = old_text is not None and history_long.dump(doc) != old_text
         if added or changed:
             history_long.save(path, doc)
@@ -4414,6 +4543,13 @@ def main() -> None:
         point_at_card_files(out_path.parent, crack_results, box_results, previous,
                             {}, set(box_results))
 
+    # Phase 5, the Gundam Card Game (gundam.py): after every Magic fetch and
+    # card list, so its requests never take run time from them. It writes
+    # its own card files (cards/gundam) and never touches a Magic result; on
+    # any failure the previous Gundam data stays.
+    print("\n=== Phase 5: Gundam Card Game (TCGCSV category 86) ===", flush=True)
+    gundam_run = run_gundam_phase(out_path.parent, previous, updated_at)
+
     output = {
         "updated_at": updated_at,
         "deck_count": len(decks),
@@ -4436,6 +4572,9 @@ def main() -> None:
         # freshness gate checks the snapshot actually used.
         "upstream": upstream,
     }
+    # Last, so every Magic key keeps its place in the file.
+    if gundam_run["block"] is not None:
+        output["gundam"] = gundam_run["block"]
     n_links = enforce_vendor_hosts(output, decks)
     if n_links:
         print(f"Links: replaced {n_links} off site vendor links with search links", flush=True)
@@ -4446,6 +4585,7 @@ def main() -> None:
     # Stale card files go only now that prices.json no longer points at them.
     if keep_cards:
         prune_card_files(out_path.parent, keep_cards)
+    prune_gundam_files(out_path.parent, gundam_run["keep"])
     # Card to box index, from the box files prices.json now points at.
     if healthy:
         try:
@@ -4488,7 +4628,7 @@ def main() -> None:
     # partial scrape can't permanently pollute the rolling series.
     if healthy:
         update_history(decks, tcg_results, box_results, ck_results, history_path,
-                       previous=previous)
+                       previous=previous, gundam_run=gundam_run)
     else:
         print("Skipping history update (degraded run).", flush=True)
 
@@ -4496,7 +4636,7 @@ def main() -> None:
     # Optional: a missing module or any error only logs.
     if healthy:
         update_long_history(Path(__file__).parent / "history_long.json", output, decks,
-                            output["updated_at"][:10], previous)
+                            output["updated_at"][:10], previous, gundam_run["ids"])
 
     ck_hits = sum(1 for v in ck_results.values() if v.get("price") is not None)
     rejected = sum(1 for v in tcg_results.values() if v.get("status") == "tcgcsv-likely-single")
@@ -4510,6 +4650,13 @@ def main() -> None:
     print(f"Outliers:  {len(_PRICE_OUTLIERS)} TCGplayer prices left out "
           f"(over {OUTLIER_RATIO:g} times Card Kingdom's, at least ${OUTLIER_FLOOR:.2f})")
     print(f"CK offers: {len(_CK_STALE_OFFERS)} stale sealed offers left out")
+    if gundam_run["block"] is not None:
+        try:
+            g = gundam_run["block"]
+            print(f"Gundam:    {sum(1 for e in g['products'].values() if e.get('price') is not None)}"
+                  f"/{len(g['products'])} products priced, {len(g['crack'])} decklists valued")
+        except Exception as e:
+            print(f"Gundam:    summary skipped ({type(e).__name__}: {e})")
 
 
 # Box history entries written before rows recorded their booster kind carry
@@ -5170,16 +5317,19 @@ def dump_history(history: dict) -> str:
             return "{}"
         return "{\n" + ",\n".join(f"{one(k)}:{one(m[k])}" for k in sorted(m)) + "\n}"
 
-    head = [f"{one(k)}:{one(v)}" for k, v in history.items() if k not in ("decks", "boxes")]
+    head = [f"{one(k)}:{one(v)}" for k, v in history.items() if k not in ("decks", "boxes", "gundam")]
     tail = [f'"decks":{block(history.get("decks") or {})}',
             f'"boxes":{block(history.get("boxes") or {})}']
+    # The Gundam series (gundam.update_history_block), one per line too.
+    if "gundam" in history:
+        tail.append(f'"gundam":{block(history.get("gundam") or {})}')
     return "{" + ",\n".join(head + tail) + "}\n"
 
 
 def update_history(decks: list, tcg_results: dict,
                    box_results: dict | None = None, ck_results: dict | None = None,
                    history_path: Path | None = None, today: str | None = None,
-                   previous: dict | None = None) -> None:
+                   previous: dict | None = None, gundam_run: dict | None = None) -> None:
     """Record today's prices in prices_history.json and trim it to the last
     HISTORY_DAYS calendar days.
 
@@ -5187,7 +5337,8 @@ def update_history(decks: list, tcg_results: dict,
       { "updated_at", "window_days", "migrations": [one off corrections applied],
         "decks": { deck_id: [{date, tcg, ck, best} or {date}, ...] },
         "boxes": { "<set>::<type>": [{date, price, kind}, ...],
-                   "<set>::<type>@<kind>": archived entries of another kind } }
+                   "<set>::<type>@<kind>": archived entries of another kind },
+        "gundam": { product id: [{date, tcg, best} or {date}, ...] } }
     `tcg` is the TCGplayer Market price, `ck` is recorded only while Card
     Kingdom has stock, and `best` is the lowest price in the entry: the lower
     of TCGplayer Market and Card Kingdom in stock, never a sold out CK price.
@@ -5195,6 +5346,10 @@ def update_history(decks: list, tcg_results: dict,
     bare {date} entry means neither vendor had a price from that date (see
     record_deck_entry). An entry is added only when a price changes; the
     first entry may predate the window (see trim_to_window).
+    "gundam" holds the Gundam Card Game products under the deck rules, with
+    TCGplayer Market only (gundam.update_history_block, from `gundam_run`,
+    run_gundam_phase's result); a failure there only logs, and the Magic
+    series are written all the same.
     """
     history_path = history_path or Path(__file__).parent / "prices_history.json"
     today = today or datetime.now(timezone.utc).date().isoformat()
@@ -5249,6 +5404,37 @@ def update_history(decks: list, tcg_results: dict,
         else:
             del boxes_history[key]
 
+    # ---- Gundam Card Game series (gundam.py), same window and rules ----
+    gundam_history = history.get("gundam")
+    if gundam_history is not None and not isinstance(gundam_history, dict):
+        print("::warning::history: the gundam block is not an object; it starts again", flush=True)
+        gundam_history = {}
+    gundam_ids = (gundam_run or {}).get("ids")
+    if gundam_run is not None and gundam_ids == []:
+        gundam_history = None  # Gundam is off: its series go with it
+    elif gundam_run and gundam_run.get("block") is not None:
+        try:
+            import gundam
+            gundam_history = gundam.update_history_block(
+                gundam_history, gundam_run["block"].get("products"), gundam_ids,
+                today, cutoff, clean_deck_series, record_deck_entry, trim_to_window)
+        except Exception as e:
+            print(f"::warning::Gundam history update failed (not fatal), only trimmed: "
+                  f"{type(e).__name__}: {e}", flush=True)
+            traceback.print_exc()
+            # Without gundam.py nothing of Gundam was observed this run (its
+            # products are carried or unavailable), so the update is the
+            # trim alone, then the clean that keeps a marker from opening a
+            # series, and products left out of the catalog go.
+            old = gundam_history if isinstance(gundam_history, dict) else {}
+            try:
+                gundam_history = {k: s for k, s in ((k, clean_deck_series(trim_to_window(clean_deck_series(v), cutoff)))
+                                                    for k, v in old.items() if gundam_ids is None or k in gundam_ids) if s}
+            except Exception as e2:
+                print(f"::warning::Gundam history trim failed too (not fatal), the series stay as they were: "
+                      f"{type(e2).__name__}: {e2}", flush=True)
+                gundam_history = old
+
     out = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "window_days": HISTORY_DAYS,
@@ -5256,12 +5442,16 @@ def update_history(decks: list, tcg_results: dict,
         "decks": decks_history,
         "boxes": boxes_history,
     }
+    if gundam_history is not None:
+        out["gundam"] = gundam_history
     _write_atomic(history_path, dump_history(out))
     sample_lens = [len(v) for v in decks_history.values()]
     if sample_lens:
         print(f"History: {len(decks_history)} decks, max {max(sample_lens)} / median {sorted(sample_lens)[len(sample_lens)//2]} entries", flush=True)
     if boxes_history:
         print(f"History: {len(boxes_history)} box series tracked", flush=True)
+    if gundam_history:
+        print(f"History: {len(gundam_history)} Gundam series tracked", flush=True)
 
 
 if __name__ == "__main__":

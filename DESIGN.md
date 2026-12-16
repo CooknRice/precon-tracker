@@ -1,6 +1,6 @@
-# MTG Tracker: Design System
+# Precon Tracker: Design System
 
-A reference for the visual language of MTG Tracker, written so a designer (or a
+A reference for the visual language of Precon Tracker, written so a designer (or a
 tool like Claude Design) can extend the site while staying consistent. Every
 value here is taken from the live styles in `index.html`; there is no separate
 stylesheet or build step (see [Tech context](#tech-context)).
@@ -9,127 +9,98 @@ stylesheet or build step (see [Tech context](#tech-context)).
 
 ## 1. Aesthetic
 
-**An antique financial ledger, for Magic singles.** Warm, editorial and quiet,
-not a neon "deals" site. Think aged paper and ink, a serif masthead, monospaced
-figures for anything numeric, generous whitespace, and restrained accent color
-used only to mean something (a deal, a saving, a link).
+**Hangar Terminal: a flight deck for sealed product prices.** Isaac picked it
+on 2026-12-16 from four options on a design canvas
+(https://claude.ai/artifact/MWNM2AncRbECPZVSEpKn7F, option D). Dark,
+instrument like and dense, the opposite of a neon "deals" site: square
+panels, hairline frames, capital letter titles, monospaced figures, and two
+accents that always mean the same thing.
 
 Principles:
-- **Warm neutrals first, accents sparingly.** Most of the page is paper and
-  ink. Color appears only on prices, savings, links and status.
-- **Numbers are monospaced.** Prices, dates, ranges, counts: JetBrains Mono.
-- **Flat, soft edged surfaces.** Rounded cards, hairline dividers, no heavy
-  shadows or gradients (one barely there radial paper texture aside).
-- **Two moods, one system.** A dark "ledger at night" default and a light
-  "parchment" theme, built from the *same* tokens (see §2).
-- **Say only what is true.** Every price is labelled with the vendor and the
-  kind of price it is; estimates carry a visible note.
+- **Data first.** Prices, ranges, counts and dates are in IBM Plex Mono and
+  line up; prose (descriptions, notes) is in IBM Plex Sans so it stays easy
+  to read.
+- **Two accents with fixed meanings.** Amber marks the selection and what to
+  watch: a rise, a price over MSRP, the active control. Cyan marks what favors
+  a buyer: a discount, a fall, a good value. They differ in lightness as well
+  as hue.
+- **Square and flat.** 2px corners, 1px frames, no gradients, no shadows on
+  cards; depth comes from the frame and the ground.
+- **One look, two games.** Magic and the Gundam Card Game share every token
+  and component; a game switch decides which catalog the page shows.
+- **Say only what is true.** Every price is labelled with its vendor and kind,
+  estimates carry a note, and the movers ticker names the day its changes
+  start from.
 
 ---
 
 ## 2. Theming
 
-Both themes are defined by overriding the **same CSS custom properties** on the
-root. Dark is the default (`:root`); light is `[data-theme="light"]`.
-
-```
-:root { … dark token values … }
-[data-theme="light"] { … same token names, light values … }
-```
+Both themes override the **same CSS custom properties**. Dark is the default
+(`:root`); light ("Hangar daylight") is `[data-theme="light"]`.
 
 - The theme is toggled by the `◐` button (`.theme-toggle`), saved in
   `localStorage` (`precon-theme`), and follows `prefers-color-scheme` on a
-  first visit. `applyTheme()` also rewrites both `<meta name="theme-color">`
-  tags to the active theme's `--paper`, so the browser chrome matches.
-- **Because every component uses `var(--token)`, it themes automatically.**
-  Names flip through `--ink-strong`. The few manual light overrides that remain
-  are for text on tinted fills: `.discount-badge`, `.stale-banner`,
-  `.uf-kind.uf-deck` and `.uf-box`, the unchecked own and watch toggles (a
-  dark wash instead of a black one), and gold filled chips and buttons
-  (`--gold-fill`).
+  first visit. `applyTheme()` rewrites both `<meta name="theme-color">` tags
+  to the active theme's `--paper`.
+- **Because every component uses `var(--token)`, it themes automatically.** A
+  few light overrides remain for hover washes and link underlines on tinted
+  fills (`.card:hover`, `.dl-row:hover`, the selected row, `.view-cards`
+  borders, the Gundam color chips).
 - **Contrast:** all text passes WCAG AA (4.5:1) on every surface in both
-  themes, the owned card included. Check any new pairing in both themes.
+  themes, the selected list row included. Check any new pairing in both.
 
 > **Rule for new work:** never hardcode a hex color. Use a token. If a token
-> doesn't fit, add it to *both* theme blocks. (A few older rgba washes and the
-> light overrides above still use literals; don't add more.)
+> does not fit, add it to *both* theme blocks.
 
 ---
 
 ## 3. Color tokens
 
-| Token | Dark (default) | Light (`[data-theme="light"]`) | Use |
+| Token | Dark (default) | Light | Use |
 |---|---|---|---|
-| `--paper` | `#15120e` | `#f3ead4` | Page background, browser theme color |
-| `--paper-deep` | `#1d1915` | `#fbf6e7` | Cards and panels (legacy) |
-| `--paper-line` | `#2c2720` | `#ddd0b2` | Borders and dividers |
-| `--surface` | `#1c1a17` | `#fbf6e7` | Card and panel base (modern) |
-| `--surface-2` | `#232019` | `#f1e7cd` | Nested blocks (price card, rows) |
-| `--hairline` | `rgba(237,227,202,.08)` | `rgba(44,36,22,.12)` | Soft divider |
-| `--ink` | `#ede3ca` | `#2c2416` | Primary text |
-| `--ink-strong` | `#f5efe2` | `#2c2416` | Brightest text: deck, box and deal names |
-| `--ink-soft` | `#c9c0a8` | `#4c4029` | Secondary text |
-| `--ink-muted` | `#a39a80` | `#5e5138` | Labels, MSRP (real content, AA everywhere) |
-| `--ink-faded` | `#978d74` | `#6f6248` | Faint hints, keys, notes (still AA) |
-| `--burgundy` | `#d97485` | `#9d2f44` | **Prices, deals** |
-| `--burgundy-soft` | `#bd5d6e` | `#b0405a` | Cheaper vendor emphasis |
-| `--gold` | `#c69a3e` | `#7d5a0f` | **Links, highlights** |
-| `--gold-bright` | `#e4b954` | `#80600f` | Hover, focus rings; text and outlines in light |
-| `--gold-fill` | `#e4b954` | `#b3852a` | Gold **fills** behind dark text (active chips, primary buttons, deal badge) |
-| `--sage` | `#6e8a55` | `#4d6a35` | Owned and positive **fills, borders, lines** |
-| `--sage-text` | `#86a36b` | `#4d6a35` | Sage used as **text** (near low, profit to crack, target hit, cheaper CK) |
-| `--success` | `#5ad487` | `#276b35` | Positive green text: savings, gains, good EV, good buy |
-| `--live` | `#3ec66a` | `#1f6f39` | "Live" data indicator dot and vendor names in the footer |
-| `--deal-bg` | `#2c2518` | `#efe4c4` | Deal card background |
-| `--owned-bg` | `#1f2a1c` | `#e7eed6` | Owned card background |
+| `--paper` | `#0a0e13` | `#eef2f6` | Page ground, browser theme color |
+| `--paper-deep` | `#0d131a` | `#e4eaf1` | Deeper panels |
+| `--paper-line` | `#1c2733` | `#c9d4df` | Borders and dividers |
+| `--surface` | `#101720` | `#ffffff` | Card and panel base |
+| `--surface-2` | `#0b1118` | `#f3f6f9` | Nested blocks: price block, chart well, bars |
+| `--hairline` | `#1c2733` | `#d3dce6` | Frames |
+| `--ink` | `#dbe7f3` | `#0d1722` | Primary text |
+| `--ink-strong` | `#ffffff` | `#0a121b` | Names and headline prices |
+| `--ink-soft` | `#b4c4d4` | `#24384c` | Secondary text |
+| `--ink-muted` | `#93a7ba` | `#46596c` | Labels (real content, AA everywhere) |
+| `--ink-faded` | `#8a9fb3` | `#4f6275` | Hints and keys (still AA) |
+| `--burgundy` | `#ffffff` | `#0d1722` | Price ink (the token keeps its old name) |
+| `--gold` | `#f5b041` | `#9a5200` | **Amber**: selection, rises, over MSRP, links |
+| `--gold-bright` | `#ffc35c` | `#8a4a00` | Hover and focus rings |
+| `--gold-fill` | `#f5b041` | `#f5b041` | Amber **fills** behind `--gold-ink` text (primary buttons, active chips) |
+| `--gold-ink` | `#0a0e13` | `#0a0e13` | Text on an amber fill |
+| `--success` | `#4cc9f0` | `#0b6e99` | **Cyan**: discounts, falls, good value, near low |
+| `--sage` / `--sage-text` | `#2a9d78` / `#5fd0a8` | `#1d7a5c` | Owned state |
+| `--live` | `#3ec66a` | `#1f7a42` | Live data dot |
+| `--deal-bg` / `--owned-bg` | `#131c27` / `#0f201b` | `#fff6e5` / `#e8f5ef` | Deal and owned card grounds |
 
-**Mana pip colors** (WUBRG plus colorless), for the deck color identity dots
-(`.mana-pip`, `.pip-*`) and the color filter (`.cb-*`). Light fills are light
-enough for their dark letters to clear 4.5:1:
-
-| Token | Dark | Light |
-|---|---|---|
-| `--w` (white) | `#e8dcb0` | `#d1c38c` |
-| `--u` (blue) | `#6da8db` | `#6095c2` |
-| `--b` (black) | `#524a52` | `#6a6168` |
-| `--r` (red) | `#d87256` | `#cb7452` |
-| `--g` (green) | `#7ba068` | `#73935c` |
-| `--c` (colorless) | `#9b9586` | `#928d7a` |
-
-### Semantic accent usage (keep this consistent)
-- **Burgundy** = money. Live prices, the Deal of the Day price, discount badges,
-  today's price marker on charts.
-- **Gold** = interactive or featured. Links, hovers, focus rings, the
-  "DEAL OF THE DAY" chip, the preorder chip and box set preorder date, and
-  the edition badge and edition cross links (outlined or text, never a
-  fill). Use `--gold-fill` for a fill under dark text, never
-  `--gold`.
-- **Sage / success** = positive value. Savings, near low and the low badge,
-  "profit to crack", owned and watchlist state, EV that beats the box price.
-  Use `--sage-text` or `--success` for text and `--sage` for fills and lines.
+**Mana pip colors** (`--w --u --b --r --g --c`) stay as before for Magic color
+identity. **Gundam colors** are outlined chips (`.g-color`), never fills:
+Blue `#7fb2ee`, Green `#7fc78a`, Red `#f08a6e`, White `#dbe7f3`, Purple
+`#b99af0` on dark, with darker light theme values.
 
 ---
 
 ## 4. Typography
 
-Three families, loaded from Google Fonts:
-
 | Token | Family | Role |
 |---|---|---|
-| `--font-display` | **Cormorant Garamond** (500/600, italic 500) | Masthead `.title`, tagline, deal name, section flourishes |
-| `--font-ui` | **Inter** (400 to 700) | Body, deck names, buttons, most UI |
-| `--font-mono` | **JetBrains Mono** (400/500) | All numerics: prices, dates, ranges, labels, counts |
+| `--font-display` | **Chakra Petch** (500 to 700) | Site name, section heads, deck and product names, chart titles; capitals with letterspacing |
+| `--font-ui`, `--font-mono` | **IBM Plex Mono** (400 to 600) | Body, labels, controls, every figure |
+| `--font-prose` | **IBM Plex Sans** (400 to 600) | Descriptions, notes, footer prose |
 
-- Base: `15px / 1.55` Inter on the body.
-- Masthead `h1.title` is the only large display type; the accented word is
-  wrapped in `<em>` and rendered in burgundy (e.g. **MTG** *Tracker*).
-- Uppercase plus letterspacing (`text-transform: uppercase; letter-spacing:
-  about .08em`) is the convention for mono labels (stat labels, box type, count
-  line).
-- Headings: one `h1` (masthead); each section head is an `h2` (the feed, staple
-  finder and portfolio heads share `.section-head`, the boxes head is
-  `h2.box-heading`, and visually hidden ones use `.sr-only`); every deck card
-  name is an `h3`.
+- Base: `14px / 1.55` IBM Plex Mono.
+- `h1.title` "PRECON TRACKER" is Chakra Petch 700 in capitals at
+  `clamp(22px, 2.6vw, 28px)` with `0.12em` tracking.
+- Labels and heads: uppercase with `0.06em` to `0.12em` tracking.
+- Headings: one `h1`; section heads are `h2`; every deck and product name is
+  an `h3`.
 
 ---
 
@@ -137,50 +108,45 @@ Three families, loaded from Google Fonts:
 
 | Token | Value | Use |
 |---|---|---|
-| `--radius` | `14px` | Cards, panels |
-| `--radius-sm` | `9px` | Inner blocks, buttons, inputs |
-| `--radius-pill` | `999px` | Chips, badges, toggles |
+| `--radius`, `--radius-sm`, `--radius-pill` | `2px` | Everything: cards, buttons, chips |
 
-- **Page container:** `.wrap`, `max-width: 1280px`, padding `32px 28px 80px`,
-  centered. The page content sits in one `<main>`.
-- **Deck grid:** `.grid`, a responsive auto fill card grid. Cards use
-  `content-visibility: auto` so off screen cards cost little.
-- **Dividers:** 1px `var(--hairline)` (or `--paper-line`).
-- **Background texture:** the body has a very subtle 3 stop radial gradient in
-  gold, burgundy and cream at about 0.01 to 0.06 opacity,
-  `background-attachment: fixed`. Keep new full bleed surfaces transparent so
-  it shows through.
-- **Mobile:** single column with no horizontal scroll down to 320px. Control
-  rows wrap (the six filter columns only from 1,201 px; below that the groups
-  wrap in columns of at least 220 px), `.sort-wrap` keeps its label on one line, and selects are capped at
-  `max-width: 100%`. On coarse pointers the own, watch, theme and color buttons
-  grow to 40px touch targets.
-- **Motion:** a `prefers-reduced-motion: reduce` block turns off animations
-  and transitions (the live dot pulse) and the hover lifts on cards, tiles and
-  buttons.
+- **Page container:** `.wrap`, `max-width: 1320px`.
+- **Top bar** (`header.topbar`): site name, game switch, feed times, theme
+  button in one wrapping row, the tagline, then the movers ticker.
+- **Catalog, list plus detail:** from 1,100 px wide, `.catalog` is a two
+  column grid: `.deck-list` (300 to 360 px, sticky, scrolls on its own) and
+  the grid, which shows only the selected card (`.is-selected`) as the
+  detail panel with a full width chart. Below 1,100 px the list is hidden and
+  every card shows in the familiar grid. The same structure serves both games
+  (`#catalog`, `#gCatalog`).
+- **Mobile:** no horizontal scroll down to 320 px; the game switch takes its
+  own full width row under 720 px.
+- **Motion:** `prefers-reduced-motion` turns off transitions and the live dot
+  pulse; nothing lifts on hover.
 
 ---
 
 ## 6. Iconography & glyph conventions
 
-Emoji and Unicode glyphs are used as compact, consistent marks (no icon font):
+No emoji. Unicode glyphs only where a mark carries meaning:
 
 | Glyph | Meaning |
 |---|---|
-| `🏆` | Best buys feed head |
-| `★` | Low badge ("★ 90 day low"), watched deck, "Watching only" filter |
-| `🔎` | Where to get a card (the finder) |
-| `🧾` | Plan a buy (want list planner) |
-| `📊` | Portfolio panel |
+| `★` / `☆` | Watched deck, "Watching only", the low badge |
 | `◐` | Theme toggle |
 | `●` | Live price dot |
-| `✓` | Owned deck; "✓ Owned" on a box or bundle `.own-chip` |
-| `🟢 🟡 🔴` | Buy signal levels (good buy / fair / hold) |
-| `▲` | "Profit to crack" flag |
+| `✓` | Owned |
+| `▸` | Commander line |
+| `▲` / `▼` | Profit to crack; below target |
 | `⚠` | Stale data and blocked storage banners |
-| `→` | Outbound "view on …" links and arrows in ranges |
-| `n/a*` | A card price left out as an outlier; the asterisk points to the reason in its title and in the card preview |
-| `≈` | A modeled figure: est. singles, the typical simulated box |
+| `→` | Outbound links, arrows in sort labels |
+| `−` / `+` | A move or a gap to MSRP (true minus sign) |
+| `×` | A multiple of MSRP ("3.2× MSRP"), Close buttons |
+| `n/a*` | A card price left out as an outlier |
+| `≈` | A modeled figure |
+
+Verdict chips read "Good buy" (cyan), "Fair" (amber), "Hold" (muted) as
+outlined text, without colored dots.
 
 ---
 
@@ -190,9 +156,23 @@ Grouped by area. Each is a class (or class family) in `index.html`; the render
 logic is in the inline `<script>`.
 
 ### Header and chrome
-- `.title-block`, `h1.title`, `.tagline`: masthead and subtitle.
-- `.meta-line`: right aligned "Prices updated" date and coverage.
-- `.theme-toggle`: `◐` light/dark button.
+- `header.topbar` with `.topbar-row`: `h1.title`, the game switch, `.meta-line`
+  (prices updated, coverage, tracked; `.mtg-only` and `.gundam-only` lines)
+  and `.theme-toggle` (`◐`, a 44px square).
+- `.game-switch` with two `.game-btn` (`aria-pressed`, `.game-count`): Magic or
+  Gundam. `setGame()` sets `body[data-game]`; CSS hides `.mtg-only` under
+  Gundam and `.gundam-only` under Magic. Kept in the address (`game=gundam`)
+  and in `localStorage` (`precon-game`).
+- `.tagline`, one per game.
+- `.ticker` (`.ticker-label`, `.tick`, `.tick-up` amber, `.tick-down` cyan):
+  up to three rises and three falls of at least 1% for the shown game, from
+  the last price recorded at least a week before the latest (`weekMove`). The
+  label says "7 day movers" when every change spans a week of daily data, else
+  "Moves since <day>" (a Gundam product's first weeks rest on weekly points).
+  Only a change that ends on the history file's day counts, so a product with
+  no price today (or Gundam's weekly archive before its first daily price)
+  never shows an old move as this week's; with no move left the ticker hides.
+  A tick selects the product in the list (wide screens) or opens its chart.
 - `.live-status` (`.live-dot`, `.ok`, `.offline`) inside the stats row, and
   `.stale-banner`: data freshness. `#storageBanner` reuses `.stale-banner` to
   warn when the browser blocks saving.
@@ -210,7 +190,7 @@ logic is in the inline `<script>`.
   matches names in both card indexes (`cards_index.json` and
   `box_index.json`, loaded together on first use) and shows the best match
   in a `.finder` (shared with the finder dialog):
-  - `.fd-name` (Cormorant italic), then three `.fd-block`s, each headed by
+  - `.fd-name` (`--font-display` capitals), then three `.fd-block`s, each headed by
     an `h4.fd-label` with a `.fd-count`:
   - **Buy the single** (`.fd-single`): `.fd-best` with the `.fd-price`
     (burgundy, links to the printing on TCGPlayer or a Card Kingdom search)
@@ -357,6 +337,21 @@ logic is in the inline `<script>`.
   tiles. "Decks owned" counts owned decks, with MSRP and today's price for
   one copy each; copies, boxes and bundles are in the collection panel.
 
+### Catalog list (`.deck-list`, `.dl-head`, `.dl-row`)
+- One `.dl-row` button per product the filters show, in the sort order:
+  name (with its edition badge), set or code and year (`.dl-sub`), headline
+  price and its gap to MSRP (`.dl-delta.below` cyan, `.above` amber, a true
+  minus sign, the words "below MSRP" for screen readers).
+- The selected row has `aria-current="true"`, an amber left bar and a raised
+  ground. Up, Down, Home and End move through the rows and show each product.
+- The list is one Tab stop (a roving tabindex set by `markRows()`): only the
+  selected row, or the first when none is, has `tabindex="0"`.
+- When the selected product leaves the list while a card control has focus
+  (an unwatch under "Watching only"), the product that took its place is
+  selected and gets the focus, so focus never lands on a hidden card.
+- `applyFilter()` rebuilds the Magic list after every change; `renderGundam()`
+  the Gundam one. `goToEdition()` and the ticker select a row on wide screens.
+
 ### Deck card (`.card`, states `.owned`, `.deal`, `.watching`, `.target-hit`)
 - Identity: `.card-top` / `h3.card-name` / `.card-set` / `.card-setrow` /
   `.card-colors` / `.mana-pip` / `.card-commander` (commander, and `&` partner
@@ -458,6 +453,23 @@ logic is in the inline `<script>`.
   `.power-row` reads "Not rated on ScryCheck yet →" and links ScryCheck's
   precon list. Never render "$0" or an empty placeholder for data that is not
   published yet.
+
+### Gundam view (`#gundamView`, `.g-card`, `#gCardsModal`)
+- Stats (`#gStats`): median starter deck, best against MSRP, tracked, priced
+  today. Filters: search, product (decks or boxes), color, sort.
+- `.g-card`: `.g-code` ("ST01 · STARTER DECK") over the name, `.g-color`
+  chips, release month and size, the verdict chip (same rules as a Magic
+  deck), the price block (TCGPlayer Market or lowest listing, the MSRP in
+  words, a `.discount-badge` below MSRP or `.g-over` "3.2× MSRP" above it),
+  the range line, singles with top cards and the level curve (`.g-curve`,
+  copies by level as cyan bars), and the actions: View on TCGPlayer, View all
+  50 cards, Price history. `.g-note` says TCGPlayer is the only vendor.
+- `#gCardsModal`: one `.g-table` row per card: copies, Bandai's number, name
+  (a link to Bandai's card page), type, color, level, cost, AP / HP, each
+  (a link to the TCGPlayer listing) and total, with the singles total in the
+  footer. No card images or rules text: Bandai allows no copying of either.
+- Charts reuse the chart dialog with the weekly archive points before the
+  daily record and the MSRP line.
 
 ### Sealed boxes
 - `h2.box-heading` holding `.box-toggle` (`.box-toggle-hint`), then
@@ -684,12 +696,14 @@ logic is in the inline `<script>`.
 
 1. **Tokens only:** color via `var(--…)`; radius via `--radius*`; fonts via
    `--font-*`. No raw hex, no new font.
-2. **Numbers are mono** (`--font-mono`); prose is Inter; only the masthead and
-   flourishes are Cormorant.
-3. **Theme both ways:** verify AA contrast in light *and* dark. Gold behind
-   dark text is `--gold-fill`; sage as text is `--sage-text`.
-4. **Accent = meaning:** burgundy for money, gold for links and featured, sage
-   for savings and positive. Don't decorate with them.
+2. **Figures and controls are mono** (`--font-mono`); longer prose is
+   `--font-prose`; names and heads are `--font-display` in capitals.
+3. **Theme both ways:** verify AA contrast in light *and* dark. Amber behind
+   dark text is `--gold-fill` with `--gold-ink`; owned state as text is
+   `--sage-text`.
+4. **Accent = meaning:** amber for the selection and what to watch (rises,
+   over MSRP), cyan for what favors a buyer (discounts, falls). Don't decorate
+   with them.
 5. **Mobile safe:** single column at narrow widths; wrap control rows; cap any
    intrinsic width control (selects) at `max-width: 100%`; check 320px.
 6. **Accessible by default:** real buttons and links, a label on every control,

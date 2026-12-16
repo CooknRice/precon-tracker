@@ -26,7 +26,8 @@ concurrency:
 jobs:
   # Runs every third party package (pip installs, the scraper, vendor data)
   # with a read only token, and hands the data files (the top level data
-  # files and the card lists in cards/) to the commit job.
+  # files and the card lists in cards/, the Gundam ones in cards/gundam
+  # included) to the commit job.
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -49,8 +50,10 @@ jobs:
       - name: Install deps
         run: pip install --require-hashes -r requirements.txt
 
-      - name: Validate decks.json
-        run: python test_data_integrity.py --catalog
+      - name: Validate decks.json and gundam.json
+        # A Gundam catalog problem only warns here (--gundam-advisory): it
+        # must not stop the Magic scrape. validate.yml checks it strictly.
+        run: python test_data_integrity.py --catalog --gundam-advisory
 
       - name: Keep the last committed data for comparison
         # history_long.json lets the gate refuse a run that lost a large part
@@ -67,6 +70,8 @@ jobs:
         # Refuse to publish a corrupt, partial or stale scrape: every data test,
         # coverage floors, upstream freshness, and no sharp drop against the
         # last committed run. See the --gate notes in test_data_integrity.py.
+        # --gate makes the Gundam checks advisory: they warn, and a Gundam
+        # only problem never holds back the Magic commit.
         # A manual run can set allow_price_jumps; scheduled runs never do.
         env:
           ALLOW_PRICE_JUMPS: ${{ inputs.allow_price_jumps && '1' || '' }}
@@ -87,6 +92,7 @@ jobs:
             history_long.json
             cards/decks/*.json
             cards/boxes/*.json
+            cards/gundam/*.json
           if-no-files-found: error
           retention-days: 5
 
@@ -112,11 +118,12 @@ jobs:
         # Only the expected files: the three required top level files, the two
         # optional ones (box_index.json and history_long.json, kept as
         # committed when the artifact lacks them), and card lists named
-        # cards/decks/<id>.json or cards/boxes/<code>.json. Each must be
-        # strict JSON (no NaN or Infinity) and under its size cap; the two
-        # optional files must also be schema 1 objects holding their map. The
-        # card folders are then made to match the artifact exactly, so a list
-        # the scraper dropped is deleted; nothing else is ever deleted.
+        # cards/decks/<id>.json, cards/boxes/<code>.json or
+        # cards/gundam/<id>.json. Each must be strict JSON (no NaN or
+        # Infinity) and under its size cap; the two optional files must also
+        # be schema 1 objects holding their map. The card folders are then
+        # made to match the artifact exactly, so a list the scraper dropped
+        # is deleted; nothing else is ever deleted.
         run: |
           /usr/bin/python3 - "$RUNNER_TEMP/scraped" <<'PY'
           import json, math, pathlib, re, shutil, sys
@@ -125,7 +132,7 @@ jobs:
           # Optional top level files: the map each must hold, and its size cap.
           optional = {"box_index.json": ("cards", 4_000_000),
                       "history_long.json": ("series", 8_000_000)}
-          card_re = re.compile(r"cards/(decks|boxes)/[a-z0-9-]+\.json")
+          card_re = re.compile(r"cards/(decks|boxes|gundam)/[a-z0-9-]+\.json")
           got = {p.relative_to(src).as_posix() for p in src.rglob("*") if p.is_file()}
           assert top <= got, f"artifact lacks {sorted(top - got)}"
           extra = sorted(got & set(optional))
@@ -154,7 +161,7 @@ jobs:
           if cards:
               # A run without card lists keeps the committed ones as they are.
               keep = set(cards)
-              for sub in ("decks", "boxes"):
+              for sub in ("decks", "boxes", "gundam"):
                   folder = pathlib.Path("cards") / sub
                   folder.mkdir(parents=True, exist_ok=True)
                   for f in folder.iterdir():
@@ -176,6 +183,9 @@ jobs:
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git add --all -- cards/decks cards/boxes
+          # cards/gundam exists once the Gundam phase has written a card list;
+          # git add fails on a folder that does not exist.
+          if [ -d cards/gundam ]; then git add --all -- cards/gundam; fi
           if git diff --staged --quiet; then
             echo "No price changes today."
             exit 0

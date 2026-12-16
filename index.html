@@ -11,19 +11,19 @@
      exact text between its opening and closing tags), or the browser refuses
      to run the app. A remote prices URL (LIVE_PRICES_REMOTE_URL) would also
      need adding to connect-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-M/u4fAljOR6E8eikfh2tHG4ZWSNZ/yMJXElN/tqtgBU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RJEAYDguexxko/umcpvJ4z6dMFNiZNVZwWDDS85ZGl4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>MTG Tracker · Commander Precon, Sealed Box & Bundle Prices</title>
+<title>Precon Tracker · Commander Precon and Gundam Starter Deck Prices</title>
 <meta name="description" content="Daily prices for Magic: The Gathering Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom, with price history and buy signals.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MTG Tracker">
-<meta property="og:title" content="MTG Tracker · Commander Precon, Sealed Box & Bundle Prices">
+<meta property="og:site_name" content="Precon Tracker">
+<meta property="og:title" content="Precon Tracker · Commander Precon and Gundam Starter Deck Prices">
 <meta property="og:description" content="Daily prices for Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom.">
 <meta property="og:url" content="https://cooknrice.github.io/precon-tracker/">
 <meta property="og:image" content="https://cooknrice.github.io/precon-tracker/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="MTG Tracker icon">
+<meta property="og:image:alt" content="Precon Tracker icon">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,56 +33,60 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <!-- Browser chrome color per theme. applyTheme() rewrites both to the active
      theme's --paper once the page picks a theme (saved choice or the OS). -->
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15120e">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3ead4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e13">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2f6">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Author rules such as .deal-of-day { display: flex } outrank the browser's
    default [hidden] style, so the attribute must win explicitly. */
 [hidden] { display: none !important; }
 :root {
-  --paper: #15120e;          /* deep warm charcoal — the page */
-  --paper-deep: #1d1915;     /* cards/panels */
-  --paper-line: #2c2720;     /* borders/dividers */
-  --ink: #ede3ca;            /* primary warm cream */
-  --ink-soft: #c9c0a8;       /* secondary text */
+  /* Hangar Terminal (design D, chosen 2026-12-16): a near black blue ground,
+     hairline frames, amber for selection and anything to watch, cyan for
+     what favors a buyer. */
+  --paper: #0a0e13;          /* the page */
+  --paper-deep: #0d131a;     /* deeper panels, the top bar */
+  --paper-line: #1c2733;     /* borders and dividers */
+  --ink: #dbe7f3;            /* primary text */
+  --ink-soft: #b4c4d4;       /* secondary text */
   /* muted and faded are real content (MSRP, labels, prompts), so both
-     clear WCAG AA 4.5:1 on every surface, the owned card included. */
-  --ink-muted: #a39a80;      /* labels */
-  --ink-faded: #978d74;      /* faded hints */
-  --burgundy: #d97485;       /* brightened crimson for deals/prices on dark */
-  --burgundy-soft: #bd5d6e;
-  --gold: #c69a3e;           /* warm antique gold */
-  --gold-bright: #e4b954;
-  --gold-fill: #e4b954;      /* gold FILL behind dark text (buttons, active chips) */
-  --gold-ink: #1a1308;       /* the dark text on a gold fill, same in both themes */
-  --sage: #6e8a55;           /* owned/sage accent (fills, borders, lines) */
-  --sage-text: #86a36b;      /* sage as small text, AA on every surface */
-  --success: #5ad487;        /* positive green text (savings, gains, good EV) */
-  --live: #3ec66a;           /* "Live" data-tier indicator */
-  --ink-strong: #f5efe2;     /* brightest text — deck/box/deal names */
-  --deal-bg: #2c2518;        /* warm dark umber for deal cards */
-  --owned-bg: #1f2a1c;       /* deep moss for owned */
+     clear WCAG AA 4.5:1 on every surface, the selected row included. */
+  --ink-muted: #93a7ba;      /* labels */
+  --ink-faded: #8a9fb3;      /* faded hints */
+  --burgundy: #ffffff;       /* price ink: the headline figures */
+  --burgundy-soft: #dbe7f3;
+  --gold: #f5b041;           /* amber: selection, rises, things to watch */
+  --gold-bright: #ffc35c;
+  --gold-fill: #f5b041;      /* amber FILL behind dark text (buttons, active chips) */
+  --gold-ink: #0a0e13;       /* the dark text on an amber fill, same in both themes */
+  --sage: #2a9d78;           /* owned accent (fills, borders, lines) */
+  --sage-text: #5fd0a8;      /* owned accent as small text */
+  --success: #4cc9f0;        /* cyan: discounts, falls, good value */
+  --live: #3ec66a;           /* "Live" data tier indicator */
+  --ink-strong: #ffffff;     /* brightest text: deck, box and deal names */
+  --deal-bg: #131c27;        /* deal cards */
+  --owned-bg: #0f201b;       /* owned cards */
   --w: #e8dcb0;
   --u: #6da8db;
-  --b: #524a52;              /* lifted from pure black for dark-bg visibility */
+  --b: #5b5464;              /* lifted from pure black for visibility */
   --r: #d87256;
   --g: #7ba068;
   --c: #9b9586;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-ui: 'Inter', -apple-system, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Menlo', monospace;
-  /* Modern-app surface + shape tokens */
-  --surface: #1c1a17;        /* card/panel base */
-  --surface-2: #232019;      /* nested blocks (price card, etc.) */
-  --hairline: rgba(237,227,202,0.08);  /* soft divider on dark */
-  --radius: 14px;            /* cards */
-  --radius-sm: 9px;          /* inner blocks, buttons */
-  --radius-pill: 999px;      /* chips */
-  --pop-shadow: 0 10px 30px rgba(0,0,0,0.5);   /* lifts a floating panel (card preview, tooltip) off the list */
+  --font-display: 'Chakra Petch', 'Arial Narrow', sans-serif;
+  --font-ui: 'IBM Plex Mono', Menlo, monospace;
+  --font-mono: 'IBM Plex Mono', Menlo, monospace;
+  --font-prose: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+  /* Surface and shape tokens: square panels, hairline frames. */
+  --surface: #101720;        /* card and panel base */
+  --surface-2: #0b1118;      /* nested blocks (price block, chart well) */
+  --hairline: #1c2733;
+  --radius: 2px;             /* cards */
+  --radius-sm: 2px;          /* inner blocks, buttons */
+  --radius-pill: 2px;        /* chips */
+  --pop-shadow: 0 10px 30px rgba(0,0,0,0.6);   /* lifts a floating panel (card preview, tooltip) off the list */
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
@@ -1085,33 +1089,33 @@ h2.box-heading { font: inherit; }
 
 /* ---------- Light (parchment) theme ---------- */
 [data-theme="light"] {
-  --paper: #f3ead4;
-  --paper-deep: #fbf6e7;
-  --paper-line: #ddd0b2;
-  --ink: #2c2416;
-  --ink-soft: #4c4029;
-  --ink-muted: #5e5138;
-  --ink-faded: #6f6248;
-  --burgundy: #9d2f44;
-  --burgundy-soft: #b0405a;
-  --gold: #7d5a0f;
-  --gold-bright: #80600f;    /* darker than the fill: used as text and outlines */
-  --gold-fill: #b3852a;
-  --gold-ink: #1a1308;
-  --sage: #4d6a35;
-  --sage-text: #4d6a35;
-  --success: #276b35;
-  --live: #1f6f39;
-  --ink-strong: #2c2416;
-  --deal-bg: #efe4c4;
-  --owned-bg: #e7eed6;
+  /* Hangar daylight: the same structure on a cool paper ground. */
+  --paper: #eef2f6;
+  --paper-deep: #e4eaf1;
+  --paper-line: #c9d4df;
+  --ink: #0d1722;
+  --ink-soft: #24384c;
+  --ink-muted: #46596c;
+  --ink-faded: #4f6275;
+  --burgundy: #0d1722;
+  --burgundy-soft: #24384c;
+  --gold: #9a5200;           /* amber as text and outlines, AA on white */
+  --gold-bright: #8a4a00;
+  --gold-fill: #f5b041;
+  --gold-ink: #0a0e13;
+  --sage: #1d7a5c;
+  --sage-text: #1d7a5c;
+  --success: #0b6e99;
+  --live: #1f7a42;
+  --ink-strong: #0a121b;
+  --deal-bg: #fff6e5;
+  --owned-bg: #e8f5ef;
   /* Pip fills light enough for their dark letters to clear 4.5:1. */
   --w: #d1c38c; --u: #6095c2; --b: #6a6168; --r: #cb7452; --g: #73935c; --c: #928d7a;
-  /* Light-mode values for the modern-app surface/shape tokens */
-  --surface: #fbf6e7;
-  --surface-2: #f1e7cd;
-  --hairline: rgba(44,36,22,0.12);
-  --pop-shadow: 0 10px 30px rgba(44,36,22,0.2);
+  --surface: #ffffff;
+  --surface-2: #f3f6f9;
+  --hairline: #d3dce6;
+  --pop-shadow: 0 10px 30px rgba(13,23,34,0.18);
 }
 /* Light-mode contrast overrides for elements with tinted/colored backgrounds
    (names now flip automatically via --ink-strong). */
@@ -2333,24 +2337,193 @@ a.fd-price:hover { text-decoration: underline; }
   .planner-toggle { min-height: 40px; }
   .fd-box-open { padding: 6px 0; }
 }
+
+/* ---------- Hangar Terminal (design D, chosen 2026-12-16) ----------
+   Square panels and hairline frames; Chakra Petch in capitals for titles;
+   IBM Plex Mono for data, labels and controls; IBM Plex Sans for longer
+   prose. Amber marks the selection and what to watch (a rise, a price over
+   MSRP); cyan marks what favors a buyer (a discount, a fall). */
+html, body { font-size: 14px; }
+body { background-image: none; }
+.card-desc, .tagline, .footer-note, .since-note, .col-hint, .planner-help, .ed-note, .dod-why, .link-notice { font-family: var(--font-prose); }
+.wrap { max-width: 1320px; padding-top: 0; }
+body:not([data-game="gundam"]) .gundam-only { display: none !important; }
+body[data-game="gundam"] .mtg-only { display: none !important; }
+
+/* Top bar: name, game switch, feed times, theme; the movers ticker below. */
+header.topbar { position: static; border-bottom: 1px solid var(--paper-line); padding: 18px 0 0; margin-bottom: 22px; }
+.topbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+h1.title { font: 700 clamp(22px, 2.6vw, 28px)/1.1 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; font-style: normal; color: var(--ink-strong); }
+.game-switch { display: flex; gap: 6px; flex: 1 1 auto; }
+.game-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--paper-line); border-radius: var(--radius-sm); background: transparent; color: var(--ink-muted); font: 600 13px var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.game-btn:hover { color: var(--ink); border-color: var(--ink-faded); }
+.game-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(245,176,65,0.12); }
+.game-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.game-count { font: 500 12px var(--font-mono); letter-spacing: 0; }
+.topbar .meta-line { font-size: 11px; line-height: 1.7; }
+.topbar .tagline { font-style: normal; font-size: 13px; margin: 10px 0 0; max-width: 820px; color: var(--ink-muted); }
+.theme-toggle { border-radius: var(--radius-sm); width: 44px; height: 44px; }
+.ticker { position: relative; display: flex; gap: 24px; overflow-x: auto; white-space: nowrap; border-top: 1px solid var(--paper-line); margin-top: 14px; padding: 10px 0; font: 12.5px var(--font-mono); scrollbar-width: thin; }
+.ticker-label { color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.tick { all: unset; cursor: pointer; color: var(--ink); white-space: nowrap; }
+.tick:hover .tick-name { text-decoration: underline; text-underline-offset: 3px; }
+.tick:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.tick-up { color: var(--gold); }
+.tick-down { color: var(--success); }
+
+/* Headings and section frames */
+.section-head, .best-deals-head, .portfolio-head, .since-head, .box-toggle, .staple-head, .planner-toggle {
+  font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 14px;
+}
+.dod-flag { font-family: var(--font-display); letter-spacing: 0.12em; color: var(--gold-ink); }
+.dod-name, .bd-name, .box-set-name { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; }
+.deal-of-day:hover, .best-deal:hover, .box-item:hover { transform: none; }
+.staple-finder { border-color: var(--paper-line); }
+.stat-val, .pf-val, .box-item-price, .bd-price, .dod-price-now { font-family: var(--font-mono); letter-spacing: 0; }
+.stat-val, .pf-val { font-weight: 600; }
+
+/* Deck cards (phones, and the detail panel on wide screens) */
+.card { background: var(--surface); }
+.card:hover { transform: none; border-color: #2a3a4c; }
+[data-theme="light"] .card:hover { border-color: #aebccb; }
+.card.deal { border-color: rgba(76,201,240,0.35); }
+.card.watching { border-color: rgba(245,176,65,0.45); box-shadow: inset 3px 0 0 var(--gold); }
+.card-name { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: 0.05em; text-transform: uppercase; }
+.card-name em { font-style: normal; }
+.card-commander::before { content: "▸ "; }
+.ed-badge { font-family: var(--font-mono); }
+.price-row { border: 1px solid var(--paper-line); }
+.price-main { font-family: var(--font-mono); font-weight: 600; font-size: 26px; color: var(--ink-strong); letter-spacing: 0; }
+.price-source { color: var(--gold); }
+.discount-badge { background: transparent; color: var(--success); border: 1px solid currentColor; font-family: var(--font-mono); font-weight: 600; }
+[data-theme="light"] .discount-badge { color: var(--success); }
+.vendor-btn { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-ink); }
+.vendor-btn:hover { background: var(--gold-bright); transform: none; }
+[data-theme="light"] .vendor-btn:hover { background: #ffc35c; }
+.view-cards, .box-cards, .cv-btn { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; border-color: #2a3a4c; }
+[data-theme="light"] .view-cards, [data-theme="light"] .box-cards, [data-theme="light"] .cv-btn { border-color: #aebccb; }
+.own-toggle, .watch-toggle { border-radius: var(--radius-sm); }
+.buy-signal { border: 1px solid currentColor; background: transparent !important; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.buy-signal.buy { color: var(--success); }
+.buy-signal.ok { color: var(--gold); }
+.buy-signal.hold { color: var(--ink-muted); }
+.preorder-chip { font-family: var(--font-mono); }
+.price-range.near-low, .price-range.near-low strong { color: var(--success); }
+.power-score { color: var(--gold); }
+
+/* Lines and charts: a rise is amber, a fall cyan. */
+.sparkline.up path { stroke: var(--gold); }
+.sparkline.up .sparkline-area { fill: var(--gold); }
+.sparkline.down path { stroke: var(--success); }
+.sparkline.down .sparkline-area { fill: var(--success); }
+.sparkline path { vector-effect: non-scaling-stroke; }
+.chart-svg .price-line { stroke: var(--success); }
+.chart-svg .price-area { fill: var(--success); }
+.chart-svg .price-dot { fill: var(--success); }
+.chart-svg .price-dot.endpoint { fill: var(--gold); }
+.chart-delta.up { color: var(--gold); }
+.chart-delta.down { color: var(--success); }
+.chart-title, .compare-table th.deck-h { font-family: var(--font-display); font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; }
+.chart-price-now { font-family: var(--font-mono); }
+.empty, .chart-empty { font-family: var(--font-mono); font-style: normal; font-size: 14px; }
+.pf-val.down { color: var(--gold); }
+
+/* List plus detail on wide screens: the deck list on the left, the chosen
+   deck's full card on the right. Narrower screens keep the card grid. */
+.deck-list { display: none; }
+@media (min-width: 1100px) {
+  .catalog { display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .deck-list { display: block; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; border: 1px solid var(--hairline); background: var(--surface); scrollbar-width: thin; }
+  .catalog > .grid { display: block; }
+  .catalog > .grid > article.card:not(.is-selected) { display: none; }
+  .catalog > .grid > article.card { content-visibility: visible; padding: 22px 24px; gap: 14px; }
+  .catalog > .grid > article.card .card-name { font-size: 28px; }
+  .catalog > .grid > article.card .price-main { font-size: 34px; }
+  .catalog > .grid > article.card .price-row { align-items: flex-start; }
+  .catalog > .grid > article.card .price-row > div:first-child { flex: 1; min-width: 0; }
+  .catalog > .grid > article.card .price-row .sparkline { display: block; width: 100%; height: 150px; margin: 12px 0 4px; }
+  .catalog > .grid > article.card:hover { border-color: var(--hairline); }
+}
+.dl-head { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--hairline); font: 11px var(--font-mono); color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.dl-row { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 10px 14px; border-bottom: 1px solid var(--hairline); border-left: 3px solid transparent; cursor: pointer; font: 13px/1.35 var(--font-mono); color: var(--ink); }
+.dl-row:hover { background: #142030; }
+[data-theme="light"] .dl-row:hover { background: #eef3f8; }
+.dl-row[aria-current="true"] { background: #142030; border-left-color: var(--gold); color: var(--ink-strong); }
+[data-theme="light"] .dl-row[aria-current="true"] { background: #fff3dc; }
+.dl-row:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
+.dl-main { display: flex; flex-direction: column; min-width: 0; }
+.dl-name { overflow-wrap: anywhere; }
+.dl-sub, .dl-delta { font-size: 11.5px; color: var(--ink-muted); }
+.dl-num { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; text-align: right; }
+.dl-delta.below { color: var(--success); }
+.dl-delta.above { color: var(--gold); }
+.dl-row .ed-badge { font-size: 9px; padding: 0 5px; }
+@media (max-width: 720px) {
+  .topbar .meta-line { text-align: left; }
+  .game-switch { flex-basis: 100%; order: 3; }
+  .game-btn { flex: 1; justify-content: center; }
+}
+
+/* Gundam view: product codes, Bandai's five colors, the level curve, the
+   card list dialog. Bandai allows no copying of card images or rules text,
+   so card rows link out instead of showing either. */
+.g-card .card-top { padding-right: 0; }
+.g-code { font: 600 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.g-colors { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.g-color { font: 600 10px/1.6 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 6px; border: 1px solid currentColor; }
+.g-blue { color: #7fb2ee; } .g-green { color: #7fc78a; } .g-red { color: #f08a6e; } .g-white { color: #dbe7f3; } .g-purple { color: #b99af0; }
+[data-theme="light"] .g-blue { color: #1f5f9f; } [data-theme="light"] .g-green { color: #2c7a3a; } [data-theme="light"] .g-red { color: #b2402a; }
+[data-theme="light"] .g-white { color: #46596c; } [data-theme="light"] .g-purple { color: #6b3fb5; }
+.g-over { font: 600 11px var(--font-mono); color: var(--gold); border: 1px solid currentColor; padding: 3px 8px; white-space: nowrap; }
+.price-msrp.g-msrp { text-decoration: none; font-size: 11.5px; }
+.g-note { font: 11.5px/1.5 var(--font-prose); color: var(--ink-muted); }
+.g-curve { display: grid; grid-template-columns: 38px minmax(0, 1fr) 30px; gap: 4px 8px; align-items: center; margin-top: 8px; font: 11px var(--font-mono); color: var(--ink-muted); width: 100%; max-width: 420px; flex: 1 1 100%; }
+.g-curve-head { grid-column: 1 / -1; text-transform: uppercase; letter-spacing: 0.06em; }
+.g-bar { height: 8px; background: var(--surface-2); border: 1px solid var(--paper-line); }
+.g-bar > span { display: block; height: 100%; background: var(--success); }
+.g-n { text-align: right; color: var(--ink); }
+.g-cards-inner { max-width: 1100px; }
+.g-cards-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--paper-line); padding-bottom: 12px; margin-bottom: 14px; }
+.g-cards-bar .compare-modal-close { float: none; flex-shrink: 0; }
+.g-cards-sub, .g-cards-mix { font: 12.5px/1.6 var(--font-mono); color: var(--ink-soft); margin: 0 0 6px; }
+.g-cards-sub strong { color: var(--ink-strong); }
+.g-table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--paper-line); }
+.g-table { width: 100%; min-width: 760px; border-collapse: collapse; font: 13px var(--font-mono); }
+.g-table th, .g-table td { padding: 8px 10px; border-bottom: 1px solid var(--paper-line); text-align: left; vertical-align: top; }
+.g-table thead th { font-size: 11px; font-weight: 500; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; background: var(--surface-2); }
+.g-table tbody th { font-weight: 500; color: var(--ink-strong); }
+.g-table .num { text-align: right; white-space: nowrap; }
+.g-table a { color: inherit; text-decoration: underline; text-decoration-color: #2a3a4c; text-underline-offset: 3px; }
+[data-theme="light"] .g-table a { text-decoration-color: #aebccb; }
+.g-table a:hover { color: var(--gold); text-decoration-color: currentColor; }
+.g-table a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.g-table tfoot th, .g-table tfoot td { border-bottom: 0; color: var(--ink-strong); font-weight: 600; }
+.g-lr { font-size: 10px; color: var(--gold); border: 1px solid currentColor; padding: 0 4px; margin-left: 4px; }
+.g-cards-note { font: 12px/1.55 var(--font-prose); color: var(--ink-muted); margin-top: 12px; }
+.g-stats .stat-val { overflow-wrap: anywhere; }
 </style>
 </head>
-<body>
+<body data-game="mtg">
 <div class="wrap">
 
-<header>
-  <div class="title-block">
-    <div>
-      <h1 class="title"><em>MTG</em> Tracker</h1>
-      <p class="tagline">Daily prices for Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom.</p>
+<header class="topbar">
+  <div class="topbar-row">
+    <h1 class="title">Precon Tracker</h1>
+    <div class="game-switch" role="group" aria-label="Game">
+      <button type="button" class="game-btn" data-game="mtg" aria-pressed="true">Magic <span class="game-count" id="gameCountMtg"></span></button>
+      <button type="button" class="game-btn" data-game="gundam" aria-pressed="false">Gundam <span class="game-count" id="gameCountGundam"></span></button>
     </div>
     <div class="meta-line">
-      <div style="margin-bottom:6px;"><button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light/dark theme">◐</button></div>
       <div>Prices updated · <strong id="lastUpdated">…</strong></div>
-      <div>Coverage · <strong id="coverageRange">…</strong></div>
-      <div>Tracked decks · <strong id="totalTracked">…</strong></div>
+      <div class="mtg-only">Coverage · <strong id="coverageRange">…</strong></div>
+      <div class="mtg-only">Tracked decks · <strong id="totalTracked">…</strong></div>
+      <div class="gundam-only">Tracked · <strong id="gTracked">…</strong></div>
     </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light/dark theme">◐</button>
   </div>
+  <p class="tagline mtg-only">Daily prices for Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom.</p>
+  <p class="tagline gundam-only">Daily TCGplayer prices for every Gundam Card Game starter deck and booster box, with each deck's cards and level curve.</p>
+  <div class="ticker" id="ticker" hidden></div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -2362,8 +2535,8 @@ a.fd-price:hover { text-decoration: underline; }
 <!-- Deal of the Day and the feed start as invisible placeholders of about
      their final size (.pending), so the page below them does not jump when
      the data arrives; renderDealOfDay() and renderUnifiedFeed() fill them. -->
-<section id="dealOfDay" class="deal-of-day pending" aria-labelledby="dodFlag" aria-busy="true">
-  <h2 class="dod-flag" id="dodFlag">★ Deal of the day</h2>
+<section id="dealOfDay" class="deal-of-day pending mtg-only" aria-labelledby="dodFlag" aria-busy="true">
+  <h2 class="dod-flag" id="dodFlag">Deal of the day</h2>
   <div class="dod-main">
     <div class="dod-name"><span class="dod-open">Today's pick</span></div>
     <div class="dod-why">Ranked by discount and price history</div>
@@ -2374,16 +2547,16 @@ a.fd-price:hover { text-decoration: underline; }
   </div>
 </section>
 
-<section id="stapleFinder" class="staple-finder" aria-labelledby="stapleHead">
-  <h2 class="staple-head section-head" id="stapleHead"><label for="stapleInput">🔎 Where to get a card: the single, the precons with it, the boxes that can hold it</label></h2>
+<section id="stapleFinder" class="staple-finder mtg-only" aria-labelledby="stapleHead">
+  <h2 class="staple-head section-head" id="stapleHead"><label for="stapleInput">Where to get a card: the single, the precons with it, the boxes that can hold it</label></h2>
   <input type="text" id="stapleInput" class="staple-input" placeholder="Card name, for example Sol Ring, Arcane Signet, Lightning Bolt…" autocomplete="off">
   <div id="stapleResults" class="staple-results finder"></div>
 </section>
 
 <!-- Plan a buy: a want list against every precon (renderPlan). Collapsed
      until opened, so it costs nothing and moves nothing on first paint. -->
-<section id="planner" class="planner" aria-labelledby="planHead">
-  <h2 class="section-head planner-head" id="planHead"><button type="button" class="planner-toggle" id="planToggle" aria-expanded="false" aria-controls="planBody">🧾 Plan a buy <span class="planner-hint">which precon covers most of your want list</span></button></h2>
+<section id="planner" class="planner mtg-only" aria-labelledby="planHead">
+  <h2 class="section-head planner-head" id="planHead"><button type="button" class="planner-toggle" id="planToggle" aria-expanded="false" aria-controls="planBody">Plan a buy <span class="planner-hint">which precon covers most of your want list</span></button></h2>
   <div id="planBody" class="planner-body" hidden>
     <label class="filter-label" for="planInput">Your want list</label>
     <textarea id="planInput" class="planner-input" rows="8" spellcheck="false" autocomplete="off" placeholder="1 Sol Ring&#10;1x Arcane Signet&#10;Swords to Plowshares"></textarea>
@@ -2400,8 +2573,8 @@ a.fd-price:hover { text-decoration: underline; }
   </div>
 </section>
 
-<section id="unifiedFeed" class="best-deals pending" aria-labelledby="feedHead" aria-busy="true">
-  <h2 class="best-deals-head section-head" id="feedHead">🏆 Best buys across everything · decks, boxes &amp; bundles</h2>
+<section id="unifiedFeed" class="best-deals pending mtg-only" aria-labelledby="feedHead" aria-busy="true">
+  <h2 class="best-deals-head section-head" id="feedHead">Best buys across everything · decks, boxes and bundles</h2>
   <div class="best-deals-grid" id="unifiedFeedGrid">
     <div class="best-deal"><span class="uf-kind">Deck</span><span class="bd-name">Loading</span><span class="bd-price">$00.00</span></div>
     <div class="best-deal"><span class="uf-kind">Deck</span><span class="bd-name">Loading</span><span class="bd-price">$00.00</span></div>
@@ -2429,7 +2602,7 @@ a.fd-price:hover { text-decoration: underline; }
      same day) is a day old or more. It stays here, above the stats: at the
      top of main it would push the page down after the first paint (a
      layout shift of 0.16 at 1280 by 800). -->
-<section id="sinceStrip" class="since-strip" aria-labelledby="sinceHead" hidden>
+<section id="sinceStrip" class="since-strip mtg-only" aria-labelledby="sinceHead" hidden>
   <div class="since-top">
     <h2 class="section-head since-head" id="sinceHead">Since your last visit</h2>
     <button type="button" class="cv-btn since-dismiss" id="sinceDismiss">Dismiss<span class="sr-only"> the changes since your last visit</span></button>
@@ -2438,7 +2611,7 @@ a.fd-price:hover { text-decoration: underline; }
   <button type="button" class="cv-btn since-more" id="sinceMore" hidden></button>
   <p class="since-note">Recorded prices for the decks you watch or own and the boxes you own, worked out in this browser.</p>
 </section>
-<section class="stats" aria-labelledby="statsHead">
+<section class="stats mtg-only" aria-labelledby="statsHead">
   <h2 class="sr-only" id="statsHead" tabindex="-1">At a glance</h2>
   <div class="stat">
     <div class="stat-label">Decks tracked</div>
@@ -2467,8 +2640,8 @@ a.fd-price:hover { text-decoration: underline; }
   </div>
 </section>
 
-<section id="portfolio" class="portfolio" aria-labelledby="portfolioHead" hidden>
-  <h2 class="portfolio-head section-head" id="portfolioHead" tabindex="-1">📊 Your collection</h2>
+<section id="portfolio" class="portfolio mtg-only" aria-labelledby="portfolioHead" hidden>
+  <h2 class="portfolio-head section-head" id="portfolioHead" tabindex="-1">Your collection</h2>
   <div class="portfolio-grid" id="portfolioGrid"></div>
   <div class="col-trend" id="collectionTrend"></div>
   <ul class="col-list" id="collectionList"></ul>
@@ -2478,7 +2651,7 @@ a.fd-price:hover { text-decoration: underline; }
 <!-- Says so when the last item is removed and the panel above goes. -->
 <p class="sr-only" id="collectionGone" role="status"></p>
 
-<section class="filters" aria-labelledby="filtersHead">
+<section class="filters mtg-only" aria-labelledby="filtersHead">
   <h2 class="sr-only" id="filtersHead">Filter decks</h2>
   <div class="filter-group" style="grid-column: 1 / -1;">
     <label class="filter-label" for="search">Search · name · commander · strategy</label>
@@ -2538,17 +2711,17 @@ a.fd-price:hover { text-decoration: underline; }
   </div>
 </section>
 
-<section id="boxSection" class="box-section" aria-labelledby="boxToggle" hidden>
+<section id="boxSection" class="box-section mtg-only" aria-labelledby="boxToggle" hidden>
   <h2 class="box-heading"><button type="button" id="boxToggle" class="box-toggle" aria-expanded="false" aria-controls="boxBody">
-    📦 Sealed booster boxes <span class="box-toggle-hint">(prices by set · click to expand)</span>
+    Sealed booster boxes <span class="box-toggle-hint">(prices by set · click to expand)</span>
   </button></h2>
   <div id="boxBody" class="box-body" hidden></div>
   <!-- Text set by boxEvNoteText() from prices.json box_ev_basis. -->
   <div class="box-ev-note" id="boxEvNote" hidden></div>
 </section>
 
-<h2 class="sr-only" id="decksHead">Decks</h2>
-<div class="count-line">
+<h2 class="sr-only mtg-only" id="decksHead">Decks</h2>
+<div class="count-line mtg-only">
   <span id="resultCount" aria-live="polite" aria-atomic="true" tabindex="-1">Loading…</span>
   <div class="sort-wrap">
     <label for="sortSelect">Sort by</label>
@@ -2567,8 +2740,62 @@ a.fd-price:hover { text-decoration: underline; }
   </div>
 </div>
 
+<div class="catalog mtg-only" id="catalog">
+<nav class="deck-list" id="deckList" aria-label="Decks, in the order of the sort above"></nav>
 <section class="grid" id="deckGrid" aria-labelledby="decksHead">
   <div class="empty">Loading the archive…</div>
+</section>
+</div>
+
+<!-- The Gundam Card Game catalog, shown with game=gundam (renderGundam). -->
+<section class="gundam-view gundam-only" id="gundamView" aria-labelledby="gHead">
+  <h2 class="sr-only" id="gHead">Gundam Card Game starter decks and booster boxes</h2>
+  <div class="stats g-stats" id="gStats"></div>
+  <div class="filters g-filters">
+    <div class="filter-group" style="grid-column: 1 / -1;">
+      <label class="filter-label" for="gSearch">Search · deck · code · color</label>
+      <input type="text" id="gSearch" class="search-input" placeholder="Try: Zeon, ST03, Blue, booster…">
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="gKind">Product</label>
+      <select id="gKind" class="filter-select">
+        <option value="all">Decks and boxes</option>
+        <option value="deck">Starter decks</option>
+        <option value="box">Booster boxes</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="gColor">Color</label>
+      <select id="gColor" class="filter-select">
+        <option value="all">All colors</option>
+        <option value="Blue">Blue</option>
+        <option value="Green">Green</option>
+        <option value="Red">Red</option>
+        <option value="White">White</option>
+        <option value="Purple">Purple</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="gSort">Sort</label>
+      <select id="gSort" class="filter-select">
+        <option value="releaseDesc">Newest first</option>
+        <option value="releaseAsc">Oldest first</option>
+        <option value="deal">Lowest against MSRP</option>
+        <option value="priceAsc">Price, low → high</option>
+        <option value="priceDesc">Price, high → low</option>
+        <option value="code">Product code</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label" style="opacity:0;" aria-hidden="true">Reset</span>
+      <button type="button" class="reset-btn" id="gReset">Reset filters</button>
+    </div>
+  </div>
+  <div class="count-line"><span id="gCount" aria-live="polite" aria-atomic="true">Loading…</span></div>
+  <div class="catalog" id="gCatalog">
+    <nav class="deck-list" id="gList" aria-label="Gundam products, in the order of the sort above"></nav>
+    <section class="grid" id="gGrid" aria-labelledby="gHead"><div class="empty">Loading the Gundam catalog…</div></section>
+  </div>
 </section>
 </main>
 
@@ -2576,7 +2803,7 @@ a.fd-price:hover { text-decoration: underline; }
   <div>
     <div>Each card headlines the cheapest place to buy right now, refreshed daily by a GitHub Action scraper: <em style="color:var(--live);">TCGPlayer</em> (Market price, or the lowest current listing when Market sits below it) or <em style="color:var(--live);">Card Kingdom</em> (in stock only). Decks with no live price show their <em style="color:var(--ink-muted);">MSRP</em> for reference only. Singles values come from MTGJSON; "profit to crack" uses Card Kingdom's live cash buylist (only the cards it is buying today) and is shown before tax, shipping and fees.</div>
     <div style="margin-top:6px;">Power scores and brackets from <a href="https://scrycheck.com/precons" target="_blank" rel="noopener" style="color:var(--gold);">ScryCheck</a> are automated estimates; see <a href="https://scrycheck.com/about" target="_blank" rel="noopener" style="color:var(--gold);">ScryCheck's accuracy notes</a>. <span id="powerCoverage">Scores shown inline where published.</span> Brackets follow Wizards' official system (<em>B1 casual → B5 cEDH</em>).</div>
-    <div class="footer-note">Data sources: TCGplayer prices via <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV</a>; Card Kingdom prices and stock from Card Kingdom's public pricelist; decklists and card prices from <a href="https://mtgjson.com/" target="_blank" rel="noopener noreferrer">MTGJSON</a> (<a href="https://mtgjson.com/license/" target="_blank" rel="noopener noreferrer">MIT License</a>); power scores from ScryCheck. Prices are refreshed once a day and can lag the vendors' sites.</div>
+    <div class="footer-note">Data sources: TCGplayer prices via <a href="https://tcgcsv.com/" target="_blank" rel="noopener noreferrer">TCGCSV</a>; Card Kingdom prices and stock from Card Kingdom's public pricelist; decklists and card prices from <a href="https://mtgjson.com/" target="_blank" rel="noopener noreferrer">MTGJSON</a> (<a href="https://mtgjson.com/license/" target="_blank" rel="noopener noreferrer">MIT License</a>); power scores from ScryCheck. Gundam Card Game prices also come from TCGplayer via TCGCSV (Card Kingdom does not sell Gundam); product names, release dates and MSRPs come from <a href="https://www.gundam-gcg.com/en/products/" target="_blank" rel="noopener noreferrer">Bandai's product pages</a>, and starter deck card counts from community decklists named in each card list. Prices are refreshed once a day and can lag the vendors' sites.</div>
     <div class="footer-note">Privacy: no accounts, cookies, analytics or tracking. Your watchlist, owned decks, collection and price targets are saved only in this browser's storage and never leave your device unless you save a backup file. Fonts load from Google Fonts, which sees your IP address as part of that request. Card images are loaded from <a href="https://scryfall.com/" target="_blank" rel="noopener noreferrer">Scryfall</a>'s image server when you open a card list, and Scryfall sees your IP address as part of those requests.</div>
     <div class="footer-note saved-data" id="savedData">
       <span class="saved-data-head">Your saved data</span>
@@ -2588,7 +2815,8 @@ a.fd-price:hover { text-decoration: underline; }
       <span class="saved-data-status" id="savedDataStatus" role="status"></span>
       <span class="saved-data-note">Back up saves your watchlist, owned decks, collection, price targets and settings as a JSON file; Restore reads one back after you confirm. Safari can clear a site's storage after seven days of using Safari without a visit to the site; the app added to your home screen keeps its own storage.</span>
     </div>
-    <div class="footer-note">MTG Tracker is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</div>
+    <div class="footer-note">Precon Tracker is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</div>
+    <div class="footer-note gundam-note">Precon Tracker is also unofficial and not approved or endorsed by BANDAI. GUNDAM CARD GAME is a product of BANDAI; the Gundam names belong to their owners (©SUNRISE ©SUNRISE･MBS). No Bandai card image or card text is copied: each card links to Bandai's own card page.</div>
   </div>
   <div>Built for Isaac · <a id="reportLink" href="https://github.com/CooknRice/precon-tracker/issues/new" target="_blank" rel="noopener noreferrer">Report an error</a></div>
 </footer>
@@ -2597,7 +2825,7 @@ a.fd-price:hover { text-decoration: underline; }
 
 <!-- Outside .wrap on purpose: while a modal is open, .wrap is made inert so
      keyboard focus and screen readers stay inside the dialog. -->
-<div id="compareBar" class="compare-bar" role="region" aria-label="Compare selection">
+<div id="compareBar" class="compare-bar mtg-only" role="region" aria-label="Compare selection">
   <span><strong id="compareCount">0</strong> decks selected for compare</span>
   <div class="compare-bar-actions">
     <button type="button" class="secondary" id="compareClear">Clear</button>
@@ -2673,6 +2901,16 @@ a.fd-price:hover { text-decoration: underline; }
      with its pull odds. Filled by the "Card lists" part of the script. The
      box type tabs show only when a box file holds several types; controls
      marked data-cv-for belong to one kind of list. -->
+<div id="gCardsModal" class="compare-modal" role="dialog" aria-modal="true" aria-labelledby="gCardsTitle">
+  <div class="compare-modal-inner g-cards-inner">
+    <div class="g-cards-bar">
+      <h2 class="chart-title" id="gCardsTitle">Card list</h2>
+      <button type="button" class="compare-modal-close" id="gCardsClose">Close ×</button>
+    </div>
+    <div id="gCardsBody"></div>
+  </div>
+</div>
+
 <div id="cardsModal" class="compare-modal cards-modal" role="dialog" aria-modal="true" aria-labelledby="cardsModalTitle">
   <div class="compare-modal-inner cards-modal-inner">
     <div class="cv-bar">
@@ -2750,7 +2988,7 @@ a.fd-price:hover { text-decoration: underline; }
 
 
 <script>
-// MTG Tracker — app logic
+// Precon Tracker: app logic
 // Renders, filters, sorts, and persists owned state via window.storage when available
 
 (() => {
@@ -2829,6 +3067,12 @@ a.fd-price:hover { text-decoration: underline; }
     if (box) return { sel: `.box-item[data-box-set="${CSS.escape(box.dataset.boxSet || "")}"][data-box-type="${CSS.escape(box.dataset.boxType || "")}"] ${el.closest(".box-cards") ? ".box-cards" : "[data-chart-trigger]"}` };
     if (el.matches(".uf-item[data-uf-id]")) return { sel: `.uf-item[data-uf-id="${CSS.escape(el.dataset.ufId)}"]`, fallback: "#unifiedFeedGrid .uf-item" };
     if (el.closest("#dealOfDay")) return { sel: "#dealOfDay .dod-open" };
+    const gCard = el.closest("#gGrid article[data-gid]");
+    if (gCard) {
+      const gid = CSS.escape(gCard.dataset.gid || "");
+      const ctl = el.closest("[data-gcards]") ? "[data-gcards]" : "[data-gchart]";
+      return { sel: `#gGrid article[data-gid="${gid}"] ${ctl}`, fallback: `#gGrid article[data-gid="${gid}"] [data-gchart], #gSearch` };
+    }
     return null;
   }
   function restoreFocus() {
@@ -3056,6 +3300,7 @@ a.fd-price:hover { text-decoration: underline; }
       const data = await res.json();
       PRICE_HISTORY = data && data.decks ? data.decks : null;
       BOX_HISTORY = data && data.boxes ? data.boxes : null;
+      GUNDAM_HISTORY = data && data.gundam && typeof data.gundam === "object" ? data.gundam : null;
       // The day of the scrape that wrote this file, as a UTC date like the
       // entries' own dates. Windows and spans are measured up to this day.
       const ref = data && typeof data.updated_at === "string" ? data.updated_at.slice(0, 10) : null;
@@ -3842,8 +4087,10 @@ a.fd-price:hover { text-decoration: underline; }
   // elsewhere. The host is read by the URL parser, never by pattern matching
   // the string.
   // edhrec.com and commanderspellbook.com are the card list dialog's
-  // "Commander page on EDHREC" and "Find combos" links (see edhrecUrl).
-  const LINK_HOSTS = new Set(["www.tcgplayer.com", "www.cardkingdom.com", "scrycheck.com", "edhrec.com", "commanderspellbook.com"]);
+  // "Commander page on EDHREC" and "Find combos" links (see edhrecUrl);
+  // www.gundam-gcg.com is Bandai's official Gundam card list, where each
+  // Gundam card row links (built from the card number, see gundamCardsHtml).
+  const LINK_HOSTS = new Set(["www.tcgplayer.com", "www.cardkingdom.com", "scrycheck.com", "edhrec.com", "commanderspellbook.com", "www.gundam-gcg.com"]);
   function safeUrl(u) {
     const href = safeHref(u);
     return href ? escapeHtml(href) : "#";
@@ -3906,7 +4153,7 @@ a.fd-price:hover { text-decoration: underline; }
     const end = pts[pts.length - 1];
     const stopped = end.gap ? ` · no tracked price since ${fmtChartDate(end.date)}` : "";
     const title = `${n} ${n === 1 ? "day" : "days"} · $${first.toFixed(2)} → $${last.toFixed(2)}${stopped}`;
-    return `<svg class="sparkline ${trend}" ${trigger} width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="button" tabindex="0" aria-label="Open price chart${label ? ` for ${escapeHtml(label)}` : ""}: ${title}"><title>${title} · click for full chart</title><path class="sparkline-area" d="${area}"/><path d="${line}"/></svg>`;
+    return `<svg class="sparkline ${trend}" ${trigger} width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="button" tabindex="0" aria-label="Open price chart${label ? ` for ${escapeHtml(label)}` : ""}: ${title}"><title>${title} · click for full chart</title><path class="sparkline-area" d="${area}"/><path d="${line}"/></svg>`;
   }
 
   // How old the prices really are. TCGPlayer prices come from TCGCSV's daily
@@ -4282,7 +4529,7 @@ a.fd-price:hover { text-decoration: underline; }
   // The file is about 570 KB, so it loads only when a chart opens. Inside
   // the daily history's window the daily points win; weekly points fill the
   // time before it. A week with no point is drawn as a gap, never bridged.
-  const LONG = { state: "idle", series: null, parsed: new Map(), promise: null };
+  const LONG = { state: "idle", series: null, parsed: new Map(), promise: null, waiting: false };
   const LONG_TIMEOUT_MS = 30000;
   const WEEK_GAP_DAYS = 10;   // a longer step between weekly points is a missing week
   function loadLongHistory() {
@@ -4316,12 +4563,17 @@ a.fd-price:hover { text-decoration: underline; }
   }
   // Start the load for a chart that reads it, and redraw what depends on it
   // once it is in: the open chart, the bundle sparklines.
+  // One waiter per load, attached even when the load is already running
+  // (started by another caller), so a chart opened meanwhile still updates.
   function needLongHistory() {
-    if (LONG.state === "ready" || LONG.promise) return;
+    if (LONG.state === "ready" || LONG.waiting) return;
+    LONG.waiting = true;
     loadLongHistory().then(ok => {
+      LONG.waiting = false;
       if (openModalEl === $("chartModal") && chartExtra.long) safely("chart", () => { refreshChartData(); renderChart(); });
       if (ok) safely("bundles", patchBundleCards);
       if (ok) safely("collection trend", renderCollectionTrend);
+      if (ok && GAME === "gundam" && GUNDAM.length) { safely("gundam", renderGundam); safely("ticker", renderTicker); }
     });
   }
   // One series as dated points, each checked, sorted, one per day.
@@ -4717,7 +4969,7 @@ a.fd-price:hover { text-decoration: underline; }
       // precon list instead of a deck page that may not exist yet.
       powerLine = `
         <div class="power-row">
-          <a class="power-scan" href="https://scrycheck.com/precons" target="_blank" rel="noopener noreferrer" title="ScryCheck precon list">⚡ Not rated on ScryCheck yet${forDeck} →</a>
+          <a class="power-scan" href="https://scrycheck.com/precons" target="_blank" rel="noopener noreferrer" title="ScryCheck precon list">Not rated on ScryCheck yet${forDeck} →</a>
         </div>`;
     }
 
@@ -4777,7 +5029,7 @@ a.fd-price:hover { text-decoration: underline; }
     }
 
     // Signals row: one verdict chip, with its reasons in the tooltip.
-    const sigLabels = { buy: "🟢 Good buy", ok: "🟡 Fair", hold: "🔴 Hold" };
+    const sigLabels = { buy: "Good buy", ok: "Fair", hold: "Hold" };
     const sigChip = sig ? `<span class="buy-signal ${sig.level}" title="${escapeHtml(sig.reasons.join(" · "))}">${sigLabels[sig.level]}</span>` : "";
     // A preorder gets no verdict, only the date it ships.
     const preChip = preorder ? `<span class="preorder-chip">${preorderText(d.releaseDate)}</span>` : "";
@@ -4849,6 +5101,7 @@ a.fd-price:hover { text-decoration: underline; }
   // or open its card list (else its chart) when the filters hide the card.
   function goToEdition(id) {
     const card = [...grid.querySelectorAll("article[data-id]")].find(c => c.dataset.id === id);
+    if (card && !card.hidden && mdOn()) { selectDeck(id, { focusHead: true }); return; }
     if (card && !card.hidden) {
       const head = card.querySelector(".card-name");
       // Focusable only while it holds focus; the grid click handler lets a
@@ -4991,6 +5244,516 @@ a.fd-price:hover { text-decoration: underline; }
       : `Showing ${shown} of ${PRECONS.length} decks`;
     const empty = $("gridEmpty");
     if (empty) empty.hidden = shown > 0;
+    renderDeckList();
+  }
+
+  // ---------- List plus detail (wide screens) ----------
+  // On a wide screen the grid shows one card, the selected deck's, and the
+  // list beside it holds every deck the filters show, in the grid's order.
+  // The list mirrors the grid: applyFilter rebuilds it after every change, so
+  // filters, sort and prices stay in step. Narrower screens hide the list and
+  // show every card (CSS).
+  const MD_QUERY = window.matchMedia ? window.matchMedia("(min-width: 1100px)") : null;
+  const mdOn = () => !!(MD_QUERY && MD_QUERY.matches);
+  let selectedId = null;
+  // One list row: the deck, its set and year, its headline price and how far
+  // that sits from MSRP (cyan below, amber above).
+  function msrpDeltaHtml(price, msrp) {
+    if (price == null || !msrp) return "";
+    const r = (price - msrp) / msrp * 100;
+    if (Math.abs(r) < 0.5) return `<span class="dl-delta">at MSRP</span>`;
+    const below = r < 0;
+    return `<span class="dl-delta ${below ? "below" : "above"}">${below ? "−" : "+"}${Math.abs(r).toFixed(0)}%<span class="sr-only"> ${below ? "below" : "above"} MSRP</span></span>`;
+  }
+  function deckRowHtml(d) {
+    const ep = effectivePrice(d);
+    const delta = isPreorder(d) ? `<span class="dl-delta above">preorder</span>` : msrpDeltaHtml(ep, d.msrp);
+    const year = d.releaseDate ? d.releaseDate.slice(0, 4) : "";
+    return `<button type="button" class="dl-row" data-select="${d.id}" aria-current="${d.id === selectedId}">`
+      + `<span class="dl-main"><span class="dl-name">${deckNameHtml(d)}</span><span class="dl-sub">${escapeHtml(d.set)}${year ? ` · ${year}` : ""}</span></span>`
+      + `<span class="dl-num"><span>${ep != null ? `$${ep.toFixed(2)}` : "no price"}</span>${delta}</span></button>`;
+  }
+  function renderDeckList() {
+    const list = $("deckList");
+    if (!list) return;
+    const shown = [...grid.querySelectorAll("article[data-id]:not([hidden])")].map(c => c.dataset.id);
+    if (!shown.includes(selectedId)) selectedId = shown[0] || null;
+    const focused = list.contains(document.activeElement) ? document.activeElement.dataset.select : null;
+    list.innerHTML = `<div class="dl-head" aria-hidden="true"><span>Deck</span><span>Best · vs MSRP</span></div>`
+      + shown.map(id => { const d = deckById(id); return d ? deckRowHtml(d) : ""; }).join("");
+    markSelected();
+    if (focused) list.querySelector(`[data-select="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+  }
+  function markSelected() {
+    for (const card of grid.querySelectorAll("article[data-id]")) card.classList.toggle("is-selected", card.dataset.id === selectedId);
+    markRows($("deckList"), selectedId);
+  }
+  // aria-current on the selected row, and a roving tabindex: the list is one
+  // Tab stop (the selected row, else the first), the arrow keys do the rest.
+  function markRows(list, id) {
+    const rows = list ? [...list.querySelectorAll(".dl-row")] : [];
+    const at = Math.max(0, rows.findIndex(r => r.dataset.select === id));
+    rows.forEach((row, i) => { row.setAttribute("aria-current", row.dataset.select === id ? "true" : "false"); row.tabIndex = i === at ? 0 : -1; });
+  }
+  // Bring the catalog into view when none of it is on screen (a jump from the
+  // ticker or an edition link far up the page).
+  function catalogIntoView(el) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 80 || r.top > innerHeight - 80) el.scrollIntoView({ block: "start" });
+  }
+  // Focus a card's name for a moment (it is no control, so the tabindex goes
+  // again on blur and a click on the name still opens the card list).
+  function focusCardName(card) {
+    const head = card && card.querySelector(".card-name");
+    if (!head) return;
+    head.tabIndex = -1;
+    head.addEventListener("blur", () => head.removeAttribute("tabindex"), { once: true });
+    head.focus({ preventScroll: true });
+  }
+  function selectDeck(id, { focusHead = false } = {}) {
+    if (!deckById(id)) return;
+    selectedId = id;
+    markSelected();
+    // A row clicked in the list is in view already; a jump from elsewhere
+    // (ticker, edition link) centres its row.
+    $("deckList")?.querySelector(`[data-select="${CSS.escape(id)}"]`)?.scrollIntoView({ block: focusHead ? "center" : "nearest" });
+    const card = grid.querySelector(`article[data-id="${CSS.escape(id)}"]`);
+    if (!card) return;
+    card.scrollTop = 0;
+    catalogIntoView($("catalog"));
+    if (focusHead) focusCardName(card);
+  }
+  // Up, Down, Home and End move through the list and show each deck.
+  function onListKey(e, listEl, select) {
+    const row = e.target.closest?.(".dl-row");
+    if (!row) return;
+    const rows = [...listEl.querySelectorAll(".dl-row")];
+    let i = rows.indexOf(row);
+    if (e.key === "ArrowDown") i++;
+    else if (e.key === "ArrowUp") i--;
+    else if (e.key === "Home") i = 0;
+    else if (e.key === "End") i = rows.length - 1;
+    else return;
+    e.preventDefault();
+    const next = rows[Math.max(0, Math.min(rows.length - 1, i))];
+    if (!next) return;
+    next.focus();
+    select(next.dataset.select);
+  }
+
+  // ---------- Movers ticker ----------
+  // The week's biggest moves among the shown game's products: the change
+  // from the last recorded price on or before a week ago to the latest one,
+  // up to three rises and three falls of at least TICK_MIN_PCT.
+  const TICK_MIN_PCT = 1;
+  // The change to the latest price from the last one recorded at least a
+  // week before it: { pct, from } (from: that earlier point's day), or null.
+  function weekMove(pts) {
+    const real = realPts(pts || []);
+    if (real.length < 2) return null;
+    const last = real[real.length - 1];
+    // Only a move that ends on the history file's day is this week's news: a
+    // tracked item's price is carried to that day (historyPoints), so an
+    // earlier end means no price now (a product dropped, or Gundam's weekly
+    // archive points before its first daily price).
+    const histDay = dayNum(HIST_REF);
+    if (histDay != null && last.day < histDay) return null;
+    let ref = null;
+    for (let i = real.length - 1; i >= 0; i--) if (real[i].day <= last.day - 7) { ref = real[i]; break; }
+    if (!ref || !(ref.price > 0)) return null;
+    return { pct: (last.price / ref.price - 1) * 100, from: ref.day, to: last.day };
+  }
+  function renderTicker() {
+    const el = $("ticker");
+    if (!el) return;
+    const items = GAME === "gundam"
+      ? gundamMoves()
+      : PRECONS.filter(d => !isPreorder(d)).map(d => ({ id: d.id, name: d.name, move: weekMove(deckPoints(d)) }));
+    const moves = items.filter(m => m.move && Math.abs(m.move.pct) >= TICK_MIN_PCT).map(m => ({ ...m, pct: m.move.pct }));
+    const ups = moves.filter(m => m.pct > 0).sort((a, b) => b.pct - a.pct).slice(0, 3);
+    const downs = moves.filter(m => m.pct < 0).sort((a, b) => a.pct - b.pct).slice(0, 3);
+    if (!ups.length && !downs.length) { el.hidden = true; el.innerHTML = ""; return; }
+    const tick = m => `<button type="button" class="tick" data-tick="${escapeHtml(m.id)}"><span class="tick-name">${escapeHtml(m.name)}</span> `
+      + `<span class="${m.pct > 0 ? "tick-up" : "tick-down"}">${m.pct > 0 ? "+" : "−"}${Math.abs(m.pct).toFixed(1)}%</span>`
+      + `<span class="sr-only"> since ${fmtChartDate(isoFromDay(m.move.from))}</span></button>`;
+    // A week when the record is daily; where only weekly points reach back
+    // (a Gundam product's first days), say the day the change starts from.
+    const shown = ups.concat(downs);
+    const oldest = Math.min(...shown.map(m => m.move.from));
+    const weekly = shown.every(m => m.move.to - m.move.from <= 9);
+    const since = weekly ? "7 day movers" : `Moves since ${fmtChartDate(isoFromDay(oldest))}`;
+    el.innerHTML = `<span class="ticker-label">${since}</span>${shown.map(tick).join("")}`;
+    el.hidden = false;
+  }
+
+  // ---------- Game switch ----------
+  // Magic or Gundam: which catalog the page shows. Kept in the address
+  // (game=gundam) and remembered in this browser.
+  let GAME = "mtg";
+  function setGame(g, { write = true } = {}) {
+    GAME = g === "gundam" ? "gundam" : "mtg";
+    document.body.dataset.game = GAME;
+    document.querySelectorAll(".game-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.game === GAME ? "true" : "false"));
+    if (GAME === "gundam") safely("gundam", showGundam);
+    safely("ticker", renderTicker);
+    if (write) { saveKey("game", GAME); writeUrlState(); }
+  }
+  // ---------- Gundam Card Game ----------
+  // A second catalog: Bandai's starter decks and booster boxes, priced at
+  // TCGPlayer only (Card Kingdom does not sell Gundam). gundam.json is the
+  // hand kept catalog; prices.json `gundam` holds today's prices and singles;
+  // prices_history.json `gundam` the daily record; history_long.json
+  // "gundam:<id>" the weekly record from TCGCSV's archive; cards/gundam/ the
+  // decklists with their prices. No card images or rules text: Bandai
+  // allows no copying of either, so each card row links to Bandai's card
+  // page and to its TCGPlayer listing.
+  let GUNDAM = [];
+  let GUNDAM_HISTORY = null;
+  let gundamLoad = null;
+  let gSelectedId = null;
+  const G_KIND = { starter: "Starter deck", ultimate: "Ultimate deck", box: "Booster box" };
+  const G_CARD_FILE_RE = /^cards\/gundam\/[a-z0-9-]+\.json$/;
+  const G_NUMBER_RE = /^[A-Z0-9]{1,6}-[A-Z0-9]{1,5}$/;
+  function normalizeGundam(p) {
+    const box = p.kind === "box";
+    const packs = Number.isInteger(p.packs) && p.packs > 0 ? p.packs : null;
+    const packMsrp = posNum(p.packMsrp);
+    const cards = Array.isArray(p.decklist?.cards) ? p.decklist.cards.filter(c => Array.isArray(c) && Number.isInteger(c[1]) && c[1] > 0) : [];
+    return {
+      id: p.id, code: typeof p.code === "string" ? p.code : "", kind: ownProp(G_KIND, p.kind) ? p.kind : "starter",
+      name: p.name.trim(), releaseDate: typeof p.releaseDate === "string" ? p.releaseDate : "",
+      msrp: box ? (packs && packMsrp ? Math.round(packs * packMsrp * 100) / 100 : null) : posNum(p.msrp),
+      packs, packMsrp, colors: Array.isArray(p.colors) ? p.colors.filter(c => typeof c === "string" && /^[A-Za-z]+$/.test(c)) : [],
+      deckCount: cards.reduce((a, c) => a + c[1], 0),
+    };
+  }
+  function loadGundam() {
+    if (gundamLoad) return gundamLoad;
+    gundamLoad = (async () => {
+      const res = await fetch("./gundam.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error(`gundam.json HTTP ${res.status}`);
+      const data = await res.json();
+      GUNDAM = (Array.isArray(data?.products) ? data.products : [])
+        .filter(p => p && typeof p === "object" && SLUG_RE.test(p.id || "") && typeof p.name === "string" && p.name.trim())
+        .map(normalizeGundam);
+      return GUNDAM;
+    })();
+    gundamLoad.catch(() => { gundamLoad = null; });
+    return gundamLoad;
+  }
+  const gById = id => GUNDAM.find(p => p.id === id) || null;
+  function gEntry(p) { const e = ownProp(LIVE_PRICES?.gundam?.products, p.id); return e && typeof e === "object" && posNum(e.price) != null ? e : null; }
+  function gCrack(p) { const c = ownProp(LIVE_PRICES?.gundam?.crack, p.id); return c && typeof c === "object" ? c : null; }
+  function gDaily(p) {
+    return historyPoints(ownProp(GUNDAM_HISTORY, p.id) || [], e => (typeof e?.best === "number" ? e.best : typeof e?.tcg === "number" ? e.tcg : null), !isFutureDate(p.releaseDate));
+  }
+  const gLong = p => withLongHistory(gDaily(p), [`gundam:${p.id}`]);
+  const gPoints = p => (LONG.state === "ready" ? gLong(p).points : gDaily(p));
+
+  // The same verdict rules as a Magic deck (buySignal), from the Gundam
+  // product's own MSRP and recorded prices.
+  function gundamSignal(p, price, pts) {
+    if (price == null || isFutureDate(p.releaseDate)) return null;
+    const reasons = [];
+    let score = 0;
+    if (p.msrp) {
+      const disc = (1 - price / p.msrp) * 100;
+      if (disc >= 25) { score += 2; reasons.push(`${disc.toFixed(0)}% below MSRP`); }
+      else if (disc >= 12) { score += 1; reasons.push(`${disc.toFixed(0)}% below MSRP`); }
+    }
+    const recent = realPts(windowPoints(pts, "90"));
+    const days = spanOf(recent);
+    if (recent.length >= 3 && days >= 7) {
+      const lo = Math.min(...recent.map(x => x.price)), hi = Math.max(...recent.map(x => x.price));
+      if (hi > lo && price <= lo * 1.05) { score += 2; reasons.push(`near its ${days} day low`); }
+      else if (hi > lo && (price - lo) / (hi - lo) <= 0.35) { score += 1; reasons.push(`low in its ${days} day range`); }
+    }
+    const level = score >= 3 ? "buy" : score >= 1 ? "ok" : "hold";
+    if (!reasons.length) {
+      const r = p.msrp ? price / p.msrp : null;
+      reasons.push(r == null ? "no MSRP to compare against" : r > 1.1 ? `${r.toFixed(1)} times MSRP` : r >= 0.9 ? "near MSRP, no real discount" : `${Math.round((1 - r) * 100)}% below MSRP`);
+    }
+    return { level, reasons };
+  }
+  function gColorsHtml(colors) {
+    return colors.length ? `<span class="g-colors">${colors.map(c => `<span class="g-color g-${c.toLowerCase()}">${escapeHtml(c)}</span>`).join("")}</span>` : "";
+  }
+  // Copies by level, as bars: the Gundam game's counterpart of a mana curve.
+  function gCurveHtml(levels) {
+    const rows = Object.entries(levels && typeof levels === "object" ? levels : {})
+      .map(([lv, n]) => [parseInt(lv, 10), n]).filter(([lv, n]) => Number.isInteger(lv) && Number.isInteger(n) && n > 0).sort((a, b) => a[0] - b[0]);
+    if (!rows.length) return "";
+    const max = Math.max(...rows.map(r => r[1]));
+    const said = rows.map(([lv, n]) => `level ${lv}: ${n}`).join(", ");
+    return `<div class="g-curve" role="img" aria-label="Level curve, copies by level: ${said}"><span class="g-curve-head" aria-hidden="true">Level curve</span>`
+      + rows.map(([lv, n]) => `<span aria-hidden="true">Lv${lv}</span><span class="g-bar" aria-hidden="true"><span style="width:${Math.round(n / max * 100)}%"></span></span><span class="g-n" aria-hidden="true">${n}</span>`).join("")
+      + `</div>`;
+  }
+  function gRangeLine(pts, price) {
+    const win = windowPoints(pts, "90");
+    const real = realPts(win);
+    if (real.length < 3 || price == null) return "";
+    const lo = Math.min(...real.map(x => x.price)), hi = Math.max(...real.map(x => x.price));
+    const near = price <= lo * 1.05;
+    return `<div class="price-range${near ? " near-low" : ""}" title="Lowest and highest recorded TCGPlayer Market price over the last ${spanOf(win)} days">${spanOf(win)}d $${lo.toFixed(0)} to $${hi.toFixed(0)}${near ? " · <strong>near low</strong>" : ""}</div>`;
+  }
+  function gundamCardHtml(p) {
+    const e = gEntry(p), c = gCrack(p);
+    const pre = isFutureDate(p.releaseDate);
+    const pts = windowPoints(gPoints(p), "180");
+    const price = e ? e.price : null;
+    const name = escapeHtml(p.name);
+    const spark = sparklineSvg(pts, p.name, `data-gchart="${p.id}"`);
+    const sig = gundamSignal(p, price, pts);
+    const sigLabels = { buy: "Good buy", ok: "Fair", hold: "Hold" };
+    const chip = pre ? `<span class="preorder-chip">${preorderText(p.releaseDate)}</span>`
+      : sig ? `<span class="buy-signal ${sig.level}" title="${escapeHtml(sig.reasons.join(" · "))}">${sigLabels[sig.level]}</span>` : "";
+    const size = p.kind === "box" ? (p.packs ? `${p.packs} packs` : "") : (p.deckCount ? `${p.deckCount} cards` : "");
+    const msrpText = !p.msrp ? "no MSRP from Bandai"
+      : p.kind === "box" && p.packs && p.packMsrp ? `MSRP $${p.msrp.toFixed(2)} (${p.packs} × $${p.packMsrp.toFixed(2)})` : `MSRP $${p.msrp.toFixed(2)}`;
+    let badge = "";
+    if (price != null && p.msrp && !pre) {
+      const r = price / p.msrp;
+      if (r < 0.95) badge = `<span class="discount-badge">${Math.round((1 - r) * 100)}% off</span>`;
+      else if (r >= 1.15) badge = `<span class="g-over">${r.toFixed(1)}× MSRP</span>`;
+    }
+    let priceBlock;
+    if (e) {
+      const day = fmtUtcDay(LIVE_PRICES?.upstream?.tcgcsv) || fmtUtcDay(LIVE_PRICES?.updated_at);
+      const lead = pre ? `<span title="Presale price: not released yet">Preorder</span>` : day ? `<span title="Price as of ${day}, checked once a day">${day}</span>` : "Daily";
+      const market = e.price_source === "Market";
+      let note = "";
+      if (market && posNum(e.price_low) != null && e.price_low < e.price) note = `<span class="price-low-note" title="Lowest current TCGPlayer listing"><span class="note-key">low </span>$${e.price_low.toFixed(2)}</span>`;
+      else if (!market && posNum(e.price_market) != null) note = `<span class="price-low-note" title="TCGPlayer Market is below every current listing, so it is not a price you can pay"><span class="note-key">Market </span>$${e.price_market.toFixed(2)}</span>`;
+      priceBlock = `
+        <div class="price-row">
+          <div>
+            <div class="price-label">${lead} · <a href="${safeUrl(e.url)}" target="_blank" rel="noopener noreferrer">TCGPlayer ${market ? "Market" : "lowest listing"}<span class="sr-only"> for ${name}</span></a></div>
+            <span class="price-main">$${price.toFixed(2)}</span>
+            ${spark}
+            ${note}
+            <span class="price-msrp g-msrp">${escapeHtml(msrpText)}</span>
+          </div>
+          ${badge}
+        </div>`;
+    } else {
+      priceBlock = `<div class="price-row"><div><div class="price-label">No TCGPlayer price today</div><span class="price-msrp g-msrp">${escapeHtml(msrpText)}</span></div></div>`;
+    }
+    let meta = "";
+    if (p.kind === "box") {
+      if (price != null && p.packs) meta = `<span class="crack-value"><strong>Per pack:</strong> $${(price / p.packs).toFixed(2)} at today's box price</span>`;
+    } else if (c && posNum(c.tcg) != null) {
+      const top = (Array.isArray(c.top_cards) ? c.top_cards : []).filter(t => t && typeof t.name === "string" && posNum(t.price)).slice(0, 3);
+      const count = Number.isInteger(c.card_count) ? c.card_count : p.deckCount;
+      meta = `<span class="crack-value"><strong>Singles:</strong> $${c.tcg.toFixed(2)} for the ${count} cards at TCGPlayer</span>`
+        + (top.length ? `<div class="chase-cards">Top cards: ${top.map(t => `${escapeHtml(t.name)} <span class="chase-price">$${t.price.toFixed(2)}</span>`).join(", ")}</div>` : "")
+        + gCurveHtml(c.levels);
+    } else if (c) {
+      meta = `<span class="crack-value data-carried">No singles total today: TCGPlayer prices too few of its cards.</span>${gCurveHtml(c.levels)}`;
+    } else if (p.deckCount) {
+      meta = `<span class="crack-value data-carried">The card list and singles value arrive with the next daily price update.</span>`;
+    } else {
+      meta = `<span class="crack-value data-carried">No verified decklist yet, so no card list or singles value.</span>`;
+    }
+    const cardsBtn = c && typeof c.cards_file === "string" && G_CARD_FILE_RE.test(c.cards_file)
+      ? `<button type="button" class="view-cards" data-gcards="${p.id}">View all ${Number.isInteger(c.card_count) ? c.card_count : ""} cards<span class="sr-only"> in ${name}</span></button>` : "";
+    const tcgBtn = e ? `<a class="vendor-btn" href="${safeUrl(e.url)}" target="_blank" rel="noopener noreferrer">View on TCGPlayer<span class="sr-only">: ${name}</span></a>` : "";
+    const chartBtn = `<button type="button" class="view-cards" data-gchart="${p.id}">Price history<span class="sr-only"> of ${name}</span></button>`;
+    return `
+      <article class="card g-card" data-gid="${p.id}">
+        <div class="card-top">
+          <div>
+            <div class="g-code">${escapeHtml(p.code)} · ${G_KIND[p.kind]}</div>
+            <h3 class="card-name">${name}</h3>
+            <div class="card-setrow">${gColorsHtml(p.colors)}<span class="card-set">${p.releaseDate ? escapeHtml(formatDate(p.releaseDate)) : ""}${size ? ` · ${size}` : ""}</span></div>
+          </div>
+        </div>
+        ${chip ? `<div class="signals-row">${chip}</div>` : ""}
+        ${priceBlock}
+        ${gRangeLine(pts, price)}
+        ${meta ? `<div class="card-meta">${meta}</div>` : ""}
+        <div class="vendor-row">${tcgBtn}${cardsBtn}${chartBtn}</div>
+        <p class="g-note">TCGPlayer only: Card Kingdom does not sell Gundam.</p>
+      </article>`;
+  }
+  function gRowHtml(p) {
+    const e = gEntry(p);
+    const delta = isFutureDate(p.releaseDate) ? `<span class="dl-delta above">preorder</span>` : msrpDeltaHtml(e ? e.price : null, p.msrp);
+    return `<button type="button" class="dl-row" data-select="${p.id}" aria-current="${p.id === gSelectedId}">`
+      + `<span class="dl-main"><span class="dl-name">${escapeHtml(p.name)}</span><span class="dl-sub">${escapeHtml(p.code)} · ${G_KIND[p.kind]}${p.releaseDate ? ` · ${p.releaseDate.slice(0, 4)}` : ""}</span></span>`
+      + `<span class="dl-num"><span>${e ? `$${e.price.toFixed(2)}` : "no price"}</span>${delta}</span></button>`;
+  }
+  function gundamShown() {
+    const q = $("gSearch").value.trim().toLowerCase().replace(/['’]/g, "");
+    const kind = $("gKind").value, color = $("gColor").value, sort = $("gSort").value;
+    const list = GUNDAM.filter(p => {
+      if (kind === "deck" && p.kind === "box") return false;
+      if (kind === "box" && p.kind !== "box") return false;
+      if (color !== "all" && !p.colors.includes(color)) return false;
+      if (q && !`${p.name} ${p.code} ${G_KIND[p.kind]} ${p.colors.join(" ")}`.toLowerCase().replace(/['’]/g, "").includes(q)) return false;
+      return true;
+    });
+    const price = p => gEntry(p)?.price ?? null;
+    const ratio = p => (price(p) != null && p.msrp ? price(p) / p.msrp : null);
+    const none = (a, b, f) => (f(a) == null) - (f(b) == null);
+    const by = {
+      releaseDesc: (a, b) => b.releaseDate.localeCompare(a.releaseDate) || a.code.localeCompare(b.code),
+      releaseAsc: (a, b) => a.releaseDate.localeCompare(b.releaseDate) || a.code.localeCompare(b.code),
+      deal: (a, b) => none(a, b, ratio) || (ratio(a) ?? 0) - (ratio(b) ?? 0),
+      priceAsc: (a, b) => none(a, b, price) || (price(a) ?? 0) - (price(b) ?? 0),
+      priceDesc: (a, b) => none(a, b, price) || (price(b) ?? 0) - (price(a) ?? 0),
+      code: (a, b) => a.code.localeCompare(b.code),
+    };
+    return list.slice().sort(by[sort] || by.releaseDesc);
+  }
+  function renderGundamStats() {
+    const released = GUNDAM.filter(p => !isFutureDate(p.releaseDate));
+    const decks = released.filter(p => p.kind !== "box");
+    const prices = decks.map(p => gEntry(p)?.price).filter(v => v != null).sort((a, b) => a - b);
+    const median = prices.length ? prices[Math.floor(prices.length / 2)] : null;
+    const msrps = decks.map(p => p.msrp).filter(Boolean).sort((a, b) => a - b);
+    const best = released.filter(p => gEntry(p) && p.msrp).map(p => ({ p, r: gEntry(p).price / p.msrp })).sort((a, b) => a.r - b.r)[0];
+    const boxes = GUNDAM.filter(p => p.kind === "box").length;
+    const priced = GUNDAM.filter(p => gEntry(p)).length;
+    const stat = (label, val, sub) => `<div class="stat"><div class="stat-label">${label}</div><div class="stat-val">${val}</div><div class="stat-sub">${sub}</div></div>`;
+    $("gStats").innerHTML = [
+      stat("Median starter deck", median != null ? `$${median.toFixed(2)}` : "n/a",
+        `${prices.length} decks${msrps.length ? ` · MSRP $${msrps[0].toFixed(2)} to $${msrps[msrps.length - 1].toFixed(2)}` : ""}`),
+      stat("Best against MSRP", best ? escapeHtml(best.p.name) : "n/a",
+        best ? (best.r < 1 ? `${Math.round((1 - best.r) * 100)}% below MSRP` : `${best.r.toFixed(1)} times MSRP`) : "no prices today"),
+      stat("Tracked", `${GUNDAM.length - boxes} decks`, `${boxes} booster boxes`),
+      stat("Daily price feed", `${priced} of ${GUNDAM.length}`, "priced at TCGPlayer today"),
+    ].join("");
+    $("gTracked").textContent = `${GUNDAM.length - boxes} decks · ${boxes} boxes`;
+  }
+  function gMarkSelected() {
+    for (const card of $("gGrid").querySelectorAll("article[data-gid]")) card.classList.toggle("is-selected", card.dataset.gid === gSelectedId);
+    markRows($("gList"), gSelectedId);
+  }
+  function renderGundam() {
+    const shown = gundamShown();
+    const gridEl = $("gGrid"), list = $("gList");
+    if (!shown.some(p => p.id === gSelectedId)) gSelectedId = shown[0]?.id || null;
+    gridEl.innerHTML = shown.length
+      ? shown.map(p => { try { return gundamCardHtml(p); } catch (err) { console.error(`Could not render ${p.id}:`, err); return ""; } }).join("")
+      : `<div class="empty">No Gundam products match these filters.</div>`;
+    const focused = list.contains(document.activeElement) ? document.activeElement.dataset.select : null;
+    list.innerHTML = `<div class="dl-head" aria-hidden="true"><span>Product</span><span>Price · vs MSRP</span></div>` + shown.map(gRowHtml).join("");
+    gMarkSelected();
+    if (focused) list.querySelector(`[data-select="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+    $("gCount").textContent = shown.length === GUNDAM.length ? `Showing all ${shown.length} products` : `Showing ${shown.length} of ${GUNDAM.length} products`;
+    renderGundamStats();
+  }
+  function selectGundam(id, { focusHead = false } = {}) {
+    if (!gById(id)) return;
+    gSelectedId = id;
+    gMarkSelected();
+    $("gList").querySelector(`[data-select="${CSS.escape(id)}"]`)?.scrollIntoView({ block: focusHead ? "center" : "nearest" });
+    const card = $("gGrid").querySelector(`article[data-gid="${CSS.escape(id)}"]`);
+    if (!card) return;
+    catalogIntoView($("gCatalog"));
+    if (focusHead) focusCardName(card);
+  }
+  function showGundam() {
+    loadGundam().then(() => {
+      $("gameCountGundam").textContent = GUNDAM.length;
+      if (GAME !== "gundam") return;
+      safely("gundam", renderGundam);
+      // The weekly record is most of a Gundam product's history: load it now
+      // (needLongHistory redraws the Gundam view and the ticker when it is in).
+      needLongHistory();
+    }).catch(err => {
+      console.error("Gundam catalog unavailable:", err);
+      $("gGrid").innerHTML = `<div class="empty" role="alert">The Gundam catalog could not be loaded. Refresh to retry.</div>`;
+      $("gList").innerHTML = "";
+      $("gCount").textContent = "Gundam catalog unavailable";
+      $("gTracked").textContent = "catalog unavailable";
+    });
+  }
+  function gundamMoves() {
+    return GUNDAM.filter(p => !isFutureDate(p.releaseDate)).map(p => ({ id: p.id, name: p.name, move: weekMove(gPoints(p)) }));
+  }
+  function gundamTick(id) {
+    const card = $("gGrid").querySelector(`article[data-gid="${CSS.escape(id)}"]`);
+    if (mdOn() && card) selectGundam(id, { focusHead: true });
+    else openGundamChart(id);
+  }
+  function openGundamChart(id, range = "all") {
+    const p = gById(id);
+    if (!p) return;
+    showChartModal(p.name, `${p.code} · ${G_KIND[p.kind]} · TCGPlayer Market price`, () => {
+      const long = gLong(p);
+      const e = gEntry(p);
+      // kind "box" picks the chart note's TCGPlayer only wording (no Card
+      // Kingdom for Gundam), for a deck as much as for a box.
+      const buy = e ? { price: e.price, label: e.price_source === "Market" ? "TCGPlayer Market" : "TCGPlayer lowest listing", kind: "box",
+                        marketBelow: e.price_source !== "Market" } : null;
+      return { points: long.points, buy: buyAside(long.points, buy), long: true, from: long.from, msrp: p.msrp, release: p.releaseDate || null,
+               longNote: "Weekly points from TCGCSV's archive of TCGPlayer Market prices, then the daily record." };
+    }, range);
+  }
+  // The card list dialog: one row per card with its copies, Bandai's number
+  // (linking to Bandai's card page), type, color, level, cost, AP and HP,
+  // and its TCGPlayer price (linking to its TCGPlayer listing).
+  const gCardDocs = new Map();
+  async function loadGundamCards(file) {
+    if (gCardDocs.has(file)) return gCardDocs.get(file);
+    const res = await fetch(`./${file}`, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`${file} HTTP ${res.status}`);
+    const doc = await res.json();
+    gCardDocs.set(file, doc);
+    return doc;
+  }
+  function gundamCardsHtml(p, c, doc) {
+    const rows = Array.isArray(doc?.cards) ? doc.cards : [];
+    const prices = Array.isArray(doc?.prices) ? doc.prices : [];
+    const str = v => (typeof v === "string" || typeof v === "number" ? String(v) : "");
+    const total = posNum(doc?.totals?.tcg);
+    let body = "", copies = 0;
+    rows.forEach((r, i) => {
+      if (!r || typeof r !== "object") return;
+      const qty = Number.isInteger(r.qty) && r.qty > 0 ? r.qty : 0;
+      copies += qty;
+      const each = Array.isArray(prices[i]) ? posNum(prices[i][0]) : null;
+      const num = G_NUMBER_RE.test(str(r.number)) ? str(r.number) : "";
+      const tcgId = /^\d{1,10}$/.test(str(r.tcg_id)) ? str(r.tcg_id) : "";
+      const cardName = escapeHtml(str(r.name) || num || "Unknown card");
+      const bandai = num ? `https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=${encodeURIComponent(num)}` : "";
+      const apHp = r.ap != null || r.hp != null ? `${escapeHtml(str(r.ap) || "0")} / ${escapeHtml(str(r.hp) || "0")}` : "";
+      const lr = /^(LR|Legend Rare)$/i.test(str(r.rarity)) ? ` <span class="g-lr">LR</span>` : "";
+      body += `<tr><td class="num">${qty}</td><td>${escapeHtml(num)}</td>`
+        + `<th scope="row">${bandai ? `<a href="${safeUrl(bandai)}" target="_blank" rel="noopener noreferrer">${cardName}<span class="sr-only">, on Bandai's card list</span></a>` : cardName}${lr}</th>`
+        + `<td>${escapeHtml(str(r.type))}</td><td>${escapeHtml(str(r.color))}</td><td class="num">${escapeHtml(str(r.level))}</td><td class="num">${escapeHtml(str(r.cost))}</td><td class="num">${apHp}</td>`
+        + `<td class="num">${each == null ? "n/a" : tcgId ? `<a href="https://www.tcgplayer.com/product/${tcgId}" target="_blank" rel="noopener noreferrer">$${each.toFixed(2)}<span class="sr-only"> at TCGPlayer</span></a>` : `$${each.toFixed(2)}`}</td>`
+        + `<td class="num">${each == null ? "n/a" : `$${(each * qty).toFixed(2)}`}</td></tr>`;
+    });
+    const mix = o => Object.entries(o && typeof o === "object" ? o : {}).filter(([, v]) => Number.isInteger(v) && v > 0).map(([k, v]) => `${escapeHtml(k)} ${v}`).join(" · ");
+    const types = mix(c.types), colors = mix(c.colors);
+    return `<p class="g-cards-sub">${escapeHtml(p.code)} · ${G_KIND[p.kind]} · ${copies} cards${total != null ? ` · <strong>$${total.toFixed(2)}</strong> in singles at TCGPlayer` : " · no singles total today"}</p>`
+      + (types || colors ? `<p class="g-cards-mix">${[types, colors].filter(Boolean).join(" · ")}</p>` : "")
+      + gCurveHtml(c.levels)
+      + `<div class="g-table-wrap"><table class="g-table"><thead><tr><th scope="col">Qty</th><th scope="col">Number</th><th scope="col">Card</th><th scope="col">Type</th><th scope="col">Color</th><th scope="col">Lv</th><th scope="col">Cost</th><th scope="col">AP / HP</th><th scope="col">Each</th><th scope="col">Total</th></tr></thead>`
+      + `<tbody>${body}</tbody><tfoot><tr><td class="num">${copies}</td><td></td><th scope="row">Singles value, TCGPlayer</th><td></td><td></td><td></td><td></td><td></td><td></td><td class="num">${total != null ? `$${total.toFixed(2)}` : "n/a"}</td></tr></tfoot></table></div>`
+      + `<p class="g-cards-note">Card art and rules text are on Bandai's official card list (each name links there) and on TCGPlayer (each price links there); this site copies neither. The counts come from two independent published decklists that agree.</p>`;
+  }
+  let gCardsRequest = 0;   // the newest card list asked for; older answers are dropped
+  async function openGundamCards(id) {
+    const p = gById(id), c = p && gCrack(p);
+    if (!p || !c || !G_CARD_FILE_RE.test(c.cards_file || "")) return;
+    const modal = $("gCardsModal");
+    const request = ++gCardsRequest;
+    const current = () => openModalEl === modal && request === gCardsRequest;
+    $("gCardsTitle").textContent = p.name;
+    $("gCardsBody").innerHTML = `<p class="g-cards-sub">Loading the card list…</p>`;
+    openModal(modal, $("gCardsClose"));
+    dialogOpened({ t: "plain" }, takeReturn());
+    try {
+      const doc = await loadGundamCards(c.cards_file);
+      if (current()) $("gCardsBody").innerHTML = gundamCardsHtml(p, c, doc);
+    } catch (err) {
+      console.error("Gundam card list unavailable:", err);
+      if (current()) $("gCardsBody").innerHTML = `<p class="g-cards-sub" role="alert">The card list could not be loaded. Refresh to retry.</p>`;
+    }
   }
 
   // Rebuilding the grid destroys whatever control had keyboard focus (focus
@@ -5014,6 +5777,7 @@ a.fd-price:hover { text-decoration: underline; }
     // only watched decks) the card that took its place, then the count line.
     let card = visible.find(c => c.dataset.id === keep.id);
     if (!card && visible.length) card = visible[Math.min(Math.max(keep.index, 0), visible.length - 1)];
+    if (card && mdOn() && card.dataset.id !== selectedId) selectDeck(card.dataset.id);
     const target = card && (card.querySelector(keep.sel || CARD_CONTROLS[0]) || card.querySelector(CARD_CONTROLS[0]));
     const el = target || resultCount;
     // Never let focus() scroll on its own: it centres the control, which
@@ -6001,7 +6765,7 @@ a.fd-price:hover { text-decoration: underline; }
     // stay readable instead of being replaced by one aria-label.
     el.dataset.dealId = d.id;
     el.innerHTML = `
-      <h2 class="dod-flag" id="dodFlag">★ Deal of the day</h2>
+      <h2 class="dod-flag" id="dodFlag">Deal of the day</h2>
       <div class="dod-main">
         <div class="dod-name"><button type="button" class="dod-open">${deckNameHtml(d)}<span class="sr-only">, open price history</span></button></div>
         <div class="dod-why">${why}</div>
@@ -7955,6 +8719,12 @@ a.fd-price:hover { text-decoration: underline; }
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    const gq = params.get("gq");
+    if (gq) $("gSearch").value = gq;
+    for (const [key, id] of [["gkind", "gKind"], ["gcolor", "gColor"], ["gsort", "gSort"]]) {
+      const v = params.get(key);
+      if (v && [...$(id).options].some(o => o.value === v)) $(id).value = v;
+    }
     if (params.get("watching") === "1") {
       watchOnly = true;
       watchOnlyChip.classList.add("active");
@@ -7978,6 +8748,14 @@ a.fd-price:hover { text-decoration: underline; }
     if (activeColors.size > 0) params.set("colors", [...activeColors].sort().join(""));
     if (activeBrackets.size > 0) params.set("brackets", [...activeBrackets].sort().join(","));
     if (watchOnly) params.set("watching", "1");
+    if (GAME === "gundam") {
+      params.set("game", "gundam");
+      const gq = $("gSearch").value.trim();
+      if (gq) params.set("gq", gq);
+      if ($("gKind").value !== "all") params.set("gkind", $("gKind").value);
+      if ($("gColor").value !== "all") params.set("gcolor", $("gColor").value);
+      if ($("gSort").value !== "releaseDesc") params.set("gsort", $("gSort").value);
+    }
     return params;
   }
   // This page's address with the filters and, when given, a dialog.
@@ -8737,7 +9515,7 @@ a.fd-price:hover { text-decoration: underline; }
   // ---------- Back up and Restore ----------
   // Every key the site saves (stored as precon-<key>). A backup is plain
   // JSON with only what the visitor entered on this page.
-  const BACKUP_KEYS = ["owned", "watched", "targets", "collection", "theme", "cardview", "lastvisit"];
+  const BACKUP_KEYS = ["owned", "watched", "targets", "collection", "theme", "cardview", "lastvisit", "game"];
   const RESTORE_MAX_BYTES = 1000000;
   async function backupData() {
     const keys = {};
@@ -8780,6 +9558,7 @@ a.fd-price:hover { text-decoration: underline; }
         && Object.entries(v.items).every(([key, item]) => itemKeyParts(key) && cleanItem(item)) ? v : undefined,
       theme: v => (v === "light" || v === "dark") ? v : undefined,
       cardview: v => (v === "grid" || v === "list") ? v : undefined,
+      game: v => (v === "mtg" || v === "gundam") ? v : undefined,
       lastvisit: v => typeof v === "string" && dayNum(v) != null && v <= localTodayIso() ? v : undefined,
     };
     for (const name of BACKUP_KEYS) {
@@ -8791,7 +9570,7 @@ a.fd-price:hover { text-decoration: underline; }
     const created = typeof doc.created === "string" && Number.isFinite(Date.parse(doc.created)) ? doc.created : null;
     return { values, skipped, created };
   }
-  const BACKUP_NAMES = { owned: "owned decks", watched: "watchlist", targets: "price targets", collection: "collection", theme: "theme", cardview: "card list view", lastvisit: "last visit date" };
+  const BACKUP_NAMES = { owned: "owned decks", watched: "watchlist", targets: "price targets", collection: "collection", theme: "theme", cardview: "card list view", lastvisit: "last visit date", game: "game choice (Magic or Gundam)" };
   // How many of a backup's collection items a restore keeps: a deck item
   // stays only when its deck is in the owned list in effect after the
   // restore (the backup's, or this browser's when the backup has none).
@@ -8817,12 +9596,12 @@ a.fd-price:hover { text-decoration: underline; }
   async function restoreFromFile(file) {
     const say = (t) => setDialogStatus("savedDataStatus", t, true);
     if (!file) return;
-    if (file.size > RESTORE_MAX_BYTES) { say("That file is too large to be an MTG Tracker backup, so nothing was restored."); return; }
+    if (file.size > RESTORE_MAX_BYTES) { say("That file is too large to be a Precon Tracker backup, so nothing was restored."); return; }
     let doc;
     try { doc = JSON.parse(await file.text()); }
     catch (e) { say("That file is not valid JSON, so nothing was restored."); return; }
     const got = readBackup(doc);
-    if (!got) { say("That file is not an MTG Tracker backup, so nothing was restored."); return; }
+    if (!got) { say("That file is not a Precon Tracker backup, so nothing was restored."); return; }
     const names = Object.keys(got.values);
     if (!names.length) { say("Nothing in that backup could be used, so nothing was restored."); return; }
     const made = got.created ? new Date(got.created).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "at an unknown time";
@@ -8838,7 +9617,7 @@ a.fd-price:hover { text-decoration: underline; }
       + "\n\nAnything the backup does not hold stays as it is.");
     if (!ok) { say("Restore cancelled. Nothing was changed."); return; }
     // The owned list first: the collection is matched to it.
-    const order = ["owned", "watched", "targets", "theme", "cardview", "lastvisit"];
+    const order = ["owned", "watched", "targets", "theme", "cardview", "lastvisit", "game"];
     for (const name of order) if (name in got.values) await saveKey(name, got.values[name]);
     if ("collection" in got.values) await saveKey("collection", storedCollection(got.values.collection, await storedOwnedIds()));
     else await updateCollection(() => {});
@@ -9075,6 +9854,48 @@ a.fd-price:hover { text-decoration: underline; }
   }
 
   function wireEvents() {
+    $("deckList").addEventListener("click", e => {
+      const row = e.target.closest(".dl-row");
+      if (row) selectDeck(row.dataset.select);
+    });
+    $("deckList").addEventListener("keydown", e => onListKey(e, $("deckList"), id => selectDeck(id)));
+    $("ticker").addEventListener("click", e => {
+      const b = e.target.closest(".tick");
+      if (!b) return;
+      const id = b.dataset.tick;
+      if (GAME === "gundam") { gundamTick(id); return; }
+      const card = grid.querySelector(`article[data-id="${CSS.escape(id)}"]`);
+      if (mdOn() && card && !card.hidden) selectDeck(id, { focusHead: true });
+      else openChart(id);
+    });
+    $("gList").addEventListener("click", e => {
+      const row = e.target.closest(".dl-row");
+      if (row) selectGundam(row.dataset.select);
+    });
+    $("gList").addEventListener("keydown", e => onListKey(e, $("gList"), id => selectGundam(id)));
+    $("gGrid").addEventListener("click", e => {
+      const cards = e.target.closest("[data-gcards]");
+      if (cards) { openGundamCards(cards.dataset.gcards); return; }
+      const chart = e.target.closest("[data-gchart]");
+      if (chart) openGundamChart(chart.dataset.gchart);
+    });
+    $("gGrid").addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("svg[data-gchart]")) { e.preventDefault(); openGundamChart(e.target.dataset.gchart); }
+    });
+    const gRefresh = () => { safely("gundam", renderGundam); writeUrlState(); };
+    let gSearchTimer = null;
+    $("gSearch").addEventListener("input", () => { clearTimeout(gSearchTimer); gSearchTimer = setTimeout(gRefresh, 120); });
+    ["gKind", "gColor", "gSort"].forEach(id => $(id).addEventListener("change", gRefresh));
+    $("gReset").addEventListener("click", () => {
+      $("gSearch").value = ""; $("gKind").value = "all"; $("gColor").value = "all"; $("gSort").value = "releaseDesc";
+      gRefresh();
+    });
+    $("gCardsClose").addEventListener("click", closeModal);
+    $("gCardsModal").addEventListener("click", e => { if (e.target === $("gCardsModal")) closeModal(); });
+    document.querySelectorAll(".game-btn").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.game !== GAME) setGame(b.dataset.game);
+    }));
+    if (MD_QUERY && MD_QUERY.addEventListener) MD_QUERY.addEventListener("change", () => markSelected());
     searchInput.addEventListener("input", onSearchInput);
     yearFilter.addEventListener("change", refresh);
     typeFilter.addEventListener("change", refresh);
@@ -9660,6 +10481,17 @@ a.fd-price:hover { text-decoration: underline; }
     prevVisit = pastDay(lv) ? lv : lv === visitToday && pastDay(pv) ? pv : null;
     safely("years", fillYearFilter);
     safely("url", readUrlState);
+    $("gameCountMtg").textContent = PRECONS.length;
+    loadGundam().then(() => { $("gameCountGundam").textContent = GUNDAM.length; }).catch(() => {});
+    // The address decides first: a Magic dialog link (deck, box or card)
+    // opens on Magic even beside game=gundam; then game=; then any Magic
+    // filter (a Gundam link always carries game=gundam); else the saved choice.
+    const startParams = new URLSearchParams(window.location.search);
+    const urlGame = startParams.get("game");
+    const magicLink = ["deck", "box", "card"].some(k => startParams.has(k));
+    const savedGame = await loadKey("game");
+    const magicFilter = ["q", "year", "type", "edition", "sort", "colors", "brackets", "watching"].some(k => startParams.has(k));
+    const startGame = magicLink ? "mtg" : urlGame === "gundam" ? "gundam" : urlGame || magicFilter ? "mtg" : savedGame === "gundam" ? "gundam" : "mtg";
     safely("stale", updateStaleBanner);
     safely("stats", renderStats);
     // Deal of the Day and the feed rank by history (lows, ranges), so they
@@ -9675,6 +10507,7 @@ a.fd-price:hover { text-decoration: underline; }
       grid.innerHTML = `<div class="empty" role="alert">Something went wrong showing the decks. Please <a href="https://github.com/${REPO_SLUG}/issues/new" target="_blank" rel="noopener noreferrer">report it</a>.</div>`;
     }
     safely("compare", renderCompareBar);
+    safely("game", () => setGame(startGame, { write: false }));
     // A share link opens its dialog over the drawn page.
     safely("link", openFromUrl);
 
@@ -9685,8 +10518,10 @@ a.fd-price:hover { text-decoration: underline; }
     await historyLoad;
     historyReady = true;
     const anchor = scrollAnchor();
+    if (GAME === "gundam" && GUNDAM.length) safely("gundam", renderGundam);
     safely("deal", renderDealOfDay);
     safely("feed", renderUnifiedFeed);
+    safely("ticker", renderTicker);
     if (PRICE_HISTORY || BOX_HISTORY) {
       safely("since", renderSinceStrip);
       safely("portfolio", renderPortfolio);

@@ -13,6 +13,12 @@ Modes (plain run = every data and page test, offline, against the committed file
   --gate            every data test plus the post scrape gates: coverage
                     floors, a fresh run, fresh upstream feeds, and (with
                     --previous DIR) no sharp drop against the last committed run
+  --gundam-advisory a failing Gundam check (a check named for Gundam, the
+                    Gundam part of a shared file included) only warns, so a
+                    Gundam only problem never stops the scrape or the Magic
+                    commit; Magic checks stay strict. --gate implies it, and
+                    the scrape job passes it to its --catalog step. Every
+                    other mode is strict for Gundam too
   --root DIR        read the files from DIR instead of this folder
 
 Set ALLOW_PRICE_JUMPS=1 (the scrape workflow's manual input) to let a run
@@ -45,6 +51,7 @@ import jsonschema
 
 ROOT = Path(__file__).parent
 PENDING = False   # set by --pending-scrape
+GUNDAM_ADVISORY = False   # set by --gundam-advisory and --gate
 
 # Post scrape coverage floors, as shares of the catalog in decks.json, so a
 # deliberate catalog edit (removing decks or whole sets, or adding preorders)
@@ -646,8 +653,106 @@ def norm_slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower().replace("'", "")).strip("-")
 
 
+# ---------------------------------------------------------------------------
+# Gundam Card Game catalog (gundam.json)
+# ---------------------------------------------------------------------------
+# The Gundam phase (gundam.py) never blocks the Magic commit for a Gundam
+# only problem: data in the wrong shape fails (the catalog, prices.json
+# "gundam", its card files and history), while a Gundam source that could
+# not be read only warns (gate_gundam_coverage) and a price far from MSRP is
+# a note (test_gundam_price_vs_msrp).
+GUNDAM_COLORS = ("Blue", "Green", "Red", "White", "Purple")   # Bandai's names and order
+GUNDAM_DECK_CARDS = 50
+GUNDAM_NUMBER_RE = re.compile(r"^[A-Z]{2}[0-9]{2}-[0-9]{3}$")
+GUNDAM_PRODUCT_URL = "https://www.tcgplayer.com/product/{}"
+GUNDAM_BANDAI_PAGE = "https://www.gundam-gcg.com/en/products/{}.html"
+GUNDAM_BANDAI_CARD = "https://www.gundam-gcg.com/en/cards/detail.php?detailSearch={}"
+
+
+def gundam_catalog() -> list:
+    """gundam.json's products, [] when there is no catalog."""
+    return load("gundam.json")["products"] if (ROOT / "gundam.json").exists() else []
+
+
+def gundam_by_id() -> dict:
+    return {p["id"]: p for p in gundam_catalog()}
+
+
+def gundam_decklist(p: dict) -> list:
+    return [tuple(c) for c in (p.get("decklist") or {}).get("cards") or []]
+
+
+def test_gundam_schema():
+    """gundam.json validates against gundam.schema.json."""
+    if not (ROOT / "gundam.json").exists():
+        return
+    jsonschema.validate(load("gundam.json"), load("gundam.schema.json"),
+                        format_checker=jsonschema.FormatChecker())
+
+
+def test_gundam_catalog():
+    """gundam.json: unique ids (gundam- plus the lower case code), codes and
+    TCGplayer products; a kind that fits the code (ST is a deck, an Ultimate
+    Deck is ST too); real release dates, newest first with the decks of a
+    day before its boxes; msrpSource the product's own Bandai page, where a
+    deck's MSRP or a box's packs and pack MSRP are read once Bandai publishes
+    them (until then they are left out); colours in Bandai's names and
+    order; a decklist of 50 copies of unique card numbers, checked on a real
+    day against at least two sources, with extras only beside an Ultimate
+    Deck's 50."""
+    products = gundam_catalog()
+    if not products:
+        return
+    latest = date.today() + timedelta(days=366)
+    seen_ids, seen_codes, seen_pids = set(), set(), set()
+    prev = None
+    for p in products:
+        pid, code = p["id"], p["code"]
+        assert pid == f"gundam-{code.lower()}", f"{pid}: id should be gundam-{code.lower()}"
+        assert pid not in seen_ids and code not in seen_codes, f"{pid}: id or code {code} twice"
+        tcg = p["tcgplayer"]["productId"]
+        assert tcg not in seen_pids, f"{pid}: TCGplayer product {tcg} twice"
+        seen_ids.add(pid)
+        seen_codes.add(code)
+        seen_pids.add(tcg)
+        deck = p["kind"] != "box"
+        assert deck == code.startswith("ST"), f"{pid}: kind {p['kind']!r} does not fit code {code}"
+        rel = date.fromisoformat(p["releaseDate"])
+        assert date(2024, 1, 1) <= rel <= latest, f"{pid}: releaseDate {rel} out of range"
+        key = (p["releaseDate"], 0 if deck else 1)
+        assert prev is None or key[0] < prev[0] or (key[0] == prev[0] and key[1] >= prev[1]), \
+            f"{pid}: not newest release first, decks before boxes of the same day"
+        prev = key
+        assert p.get("msrpSource") == GUNDAM_BANDAI_PAGE.format(code.lower()), \
+            f"{pid}: msrpSource should be its Bandai page {GUNDAM_BANDAI_PAGE.format(code.lower())}"
+        if deck:
+            assert "msrp" not in p or (num(p["msrp"]) and p["msrp"] > 0), f"{pid}: msrp {p.get('msrp')!r}"
+            colors = p.get("colors") or []
+            assert colors == [c for c in GUNDAM_COLORS if c in colors], f"{pid}: colours {colors} not in Bandai's order"
+        else:
+            assert "packs" not in p or (isinstance(p["packs"], int) and p["packs"] > 0), f"{pid}: packs {p.get('packs')!r}"
+            assert "packMsrp" not in p or (num(p["packMsrp"]) and p["packMsrp"] > 0), \
+                f"{pid}: packMsrp {p.get('packMsrp')!r}"
+        dl = p.get("decklist")
+        if dl is None:
+            continue
+        assert deck, f"{pid}: a box has no decklist"
+        cards = gundam_decklist(p)
+        numbers = [n for n, _ in cards]
+        assert all(GUNDAM_NUMBER_RE.match(n) for n in numbers), f"{pid}: card number format"
+        assert len(numbers) == len(set(numbers)), f"{pid}: a card number listed twice"
+        total = sum(q for _, q in cards)
+        assert total == GUNDAM_DECK_CARDS, f"{pid}: decklist holds {total} cards, not {GUNDAM_DECK_CARDS}"
+        assert "extras" not in dl or p["kind"] == "ultimate", f"{pid}: extras beside a starter deck"
+        assert len(dl["sources"]) >= 2 and all(s.startswith("https://") for s in dl["sources"]), \
+            f"{pid}: decklist needs at least two https sources"
+        assert date(2025, 1, 1) <= date.fromisoformat(dl["checked"]) <= date.today() + timedelta(days=1), \
+            f"{pid}: decklist checked {dl['checked']} out of range"
+
+
 CATALOG_TESTS = (test_decks_schema, test_unique_deck_ids, test_id_slug_format,
-                 test_decks_dates, test_former_ids, test_commanders, test_editions)
+                 test_decks_dates, test_former_ids, test_commanders, test_editions,
+                 test_gundam_schema, test_gundam_catalog)
 
 
 # ---------------------------------------------------------------------------
@@ -665,9 +770,9 @@ def test_strict_json():
 
 def test_prices_schema():
     """prices.json validates against prices.schema.json (the machine generated
-    file most likely to drift)."""
-    jsonschema.validate(load("prices.json"), load("prices.schema.json"),
-                        format_checker=jsonschema.FormatChecker())
+    file most likely to drift). Its "gundam" block is test_gundam_schema's."""
+    jsonschema.validate({k: v for k, v in load("prices.json").items() if k != "gundam"},
+                        load("prices.schema.json"), format_checker=jsonschema.FormatChecker())
 
 
 def test_prices_header():
@@ -1798,15 +1903,20 @@ def test_box_index():
         f"box_index aliases differ from the box files: {sorted(set(aliases) ^ set(want['aliases']))[:5]}"
 
 
-def history_long_tracked(key: str, decks: set, sets: set, fmap: dict | None = None) -> bool:
+def history_long_tracked(key: str, decks: set, sets: set, fmap: dict | None = None,
+                         gundam: set | None = None) -> bool:
     """Is a history_long.json series key one the daily run keeps? Deck keys
     name a deck in decks.json (formerIds mapped when `fmap` is given), box
-    keys a tracked set, bundle keys are checked by pattern only."""
+    keys a tracked set, Gundam keys a product of gundam.json (`gundam`, read
+    from the catalog when not given), bundle keys are checked by pattern
+    only."""
     kind, _, rest = key.partition(":")
     if kind == "deck":
         return (fmap or {}).get(rest, rest) in decks
     if kind == "box":
         return box_key_parts(rest)[0] in sets
+    if kind == "gundam":
+        return rest in (set(gundam_by_id()) if gundam is None else gundam)
     return kind == "bundle"
 
 
@@ -1832,7 +1942,8 @@ def _history_long_kept(was: dict, now: dict, decks: set, sets: set, fmap: dict) 
     old = {}
     for k, v in ((was or {}).get("series") or {}).items():
         pts = _history_long_points(v)
-        if isinstance(k, str) and pts and history_long_tracked(k, decks, sets, fmap):
+        if isinstance(k, str) and not k.startswith("gundam:") and pts \
+                and history_long_tracked(k, decks, sets, fmap):
             kind, _, rest = k.partition(":")
             key = f"deck:{fmap.get(rest, rest)}" if kind == "deck" else k
             old.setdefault(key, []).append((k, pts))
@@ -1858,10 +1969,11 @@ def test_history_long():
     """history_long.json (one TCGplayer Market point a week since 2024): if
     present, under HISTORY_LONG_MAX_BYTES, header keys in order; series keys
     'deck:<id in decks.json>', 'box:<tracked set>::<type>' or
-    'bundle:<slug>-bundle'; each series a non empty list of [date, price]
-    with real dates ascending at least HISTORY_LONG_MIN_GAP_DAYS apart,
-    none before HISTORY_LONG_FIRST or after the run, and prices positive
-    and in cents."""
+    'bundle:<slug>-bundle' (the 'gundam:<id>' series are
+    test_gundam_history_long's); each series a non empty list of [date,
+    price] with real dates ascending at least HISTORY_LONG_MIN_GAP_DAYS
+    apart, none before HISTORY_LONG_FIRST or after the run, and prices
+    positive and in cents."""
     p = ROOT / "history_long.json"
     if not p.exists():
         return  # the first daily run starts it
@@ -1879,31 +1991,40 @@ def test_history_long():
     for key, pts in series.items():
         where = f"history_long {key}"
         kind, _, rest = key.partition(":")
+        if kind == "gundam":
+            continue  # test_gundam_history_long
         if kind == "deck":
             assert re.fullmatch(r"[a-z0-9-]+", rest), f"{where}: bad deck id"
         elif kind == "box":
             set_name, box_type, archived = box_key_parts(rest)
             assert set_name and box_type in BOX_KINDS and archived is None, f"{where}: bad box key"
         else:
-            assert HISTORY_LONG_BUNDLE_KEY.fullmatch(key), f"{where}: not a deck, box or bundle key"
+            assert HISTORY_LONG_BUNDLE_KEY.fullmatch(key), f"{where}: not a deck, box, bundle or Gundam key"
         if not history_long_tracked(key, decks, sets):
             stale.append(key)
-        assert isinstance(pts, list) and pts, f"{where}: no points"
-        prev = None
-        for pt in pts:
-            assert isinstance(pt, list) and len(pt) == 2 and isinstance(pt[0], str) \
-                and _ISO_DAY.fullmatch(pt[0]), f"{where}: bad point {pt!r}"
-            day = date.fromisoformat(pt[0])
-            assert HISTORY_LONG_FIRST <= pt[0] and day <= last_day, f"{where}: point dated {pt[0]} out of range"
-            assert num(pt[1]) and 0 < pt[1] < 100000 and round(pt[1], 2) == pt[1], f"{where} {pt[0]}: price {pt[1]!r}"
-            if prev is not None:
-                assert day > prev, f"{where}: dates not ascending ({prev} then {pt[0]})"
-                assert (day - prev).days >= HISTORY_LONG_MIN_GAP_DAYS, \
-                    f"{where}: {prev} and {pt[0]} are under {HISTORY_LONG_MIN_GAP_DAYS} days apart"
-            prev = day
+        _history_long_series(where, pts, last_day)
     # The daily run drops series of decks and sets that left the catalog; a
     # catalog edit is allowed to wait for it under --pending-scrape.
     ids_must_match("history_long series", extra=stale)
+
+
+def _history_long_series(where: str, pts, last_day: date):
+    """One history_long.json series: a non empty list of [date, price], real
+    dates ascending at least HISTORY_LONG_MIN_GAP_DAYS apart, none before
+    HISTORY_LONG_FIRST or after `last_day`, prices positive and in cents."""
+    assert isinstance(pts, list) and pts, f"{where}: no points"
+    prev = None
+    for pt in pts:
+        assert isinstance(pt, list) and len(pt) == 2 and isinstance(pt[0], str) \
+            and _ISO_DAY.fullmatch(pt[0]), f"{where}: bad point {pt!r}"
+        day = date.fromisoformat(pt[0])
+        assert HISTORY_LONG_FIRST <= pt[0] and day <= last_day, f"{where}: point dated {pt[0]} out of range"
+        assert num(pt[1]) and 0 < pt[1] < 100000 and round(pt[1], 2) == pt[1], f"{where} {pt[0]}: price {pt[1]!r}"
+        if prev is not None:
+            assert day > prev, f"{where}: dates not ascending ({prev} then {pt[0]})"
+            assert (day - prev).days >= HISTORY_LONG_MIN_GAP_DAYS, \
+                f"{where}: {prev} and {pt[0]} are under {HISTORY_LONG_MIN_GAP_DAYS} days apart"
+        prev = day
 
 
 def test_keywords_file():
@@ -2088,8 +2209,33 @@ def test_no_markup_in_generated_text():
     for name in ("prices.json", "cards_index.json", "prices_history.json", "box_index.json",
                  "history_long.json"):
         if (ROOT / name).exists():
-            bad = list(walk(load(name), name))
+            bad = list(walk(without_gundam(name, load(name)), name))
             assert not bad, f"{len(bad)} strings with markup or control characters, e.g. {bad[:3]}"
+
+
+def without_gundam(name: str, doc):
+    """A generated file without its Gundam part (prices.json and
+    prices_history.json "gundam", history_long.json "gundam:<id>" series),
+    which the Gundam checks read on their own."""
+    if not isinstance(doc, dict):
+        return doc
+    if name == "history_long.json" and isinstance(doc.get("series"), dict):
+        return dict(doc, series={k: v for k, v in doc["series"].items() if not str(k).startswith("gundam:")})
+    return {k: v for k, v in doc.items() if k != "gundam"} if name in ("prices.json", "prices_history.json") else doc
+
+
+def walk_text(x, where):
+    """Every string (and key) of a JSON value that holds markup or a
+    control character (test_no_markup_in_generated_text's rule)."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            yield from walk_text(k, f"{where} key")
+            yield from walk_text(v, f"{where}.{k}")
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from walk_text(v, f"{where}[{i}]")
+    elif isinstance(x, str) and _UNSAFE_TEXT.search(x):
+        yield f"{where}: {x[:60]!r}"
 
 
 # ---------------------------------------------------------------------------
@@ -2447,6 +2593,437 @@ def test_upstream_dates():
 
 
 # ---------------------------------------------------------------------------
+# Gundam Card Game data: prices.json "gundam", cards/gundam, history
+# ---------------------------------------------------------------------------
+GUNDAM_PRODUCT_KEYS = ["price", "price_low", "price_market", "price_source", "url", "status"]
+GUNDAM_STATUSES = ("ok", "no-price", "unavailable")
+GUNDAM_FILE_KEYS = ["product_id", "name", "code", "updated_at", "sources", "totals", "cards", "prices"]
+GUNDAM_ROW_KEYS = ["number", "name", "type", "color", "level", "cost", "ap", "hp",
+                   "rarity", "qty", "tcg_id", "bandai"]
+GUNDAM_CARD_FILE = re.compile(r"^gundam-[a-z0-9]+\.json$")
+# A sealed price outside this many times its MSRP (a deck's msrp, a box's
+# packs times packMsrp) is a note, never a failure: on 2026-12-16 the 22
+# products ran 0.58 (ST14) to 4.42 (ST03) times MSRP, the boxes 0.67 (GD06)
+# to 2.56 (GD01).
+GUNDAM_MSRP_BAND = (0.1, 25.0)
+# gundam.PRICE_CAP: a TCGCSV price at or above it is read as none (a
+# placeholder listing); test_gundam_rules checks the two agree.
+GUNDAM_PRICE_CAP = 100000.0
+# Share of the catalog with a sealed price this run below which the gate
+# warns. It never blocks the Magic commit (all 22 were priced on 2026-12-16;
+# the preorder GD07 too).
+MIN_GUNDAM_SHARE = 0.75
+
+
+_NOTED: set = set()
+
+
+def note_once(msg: str) -> None:
+    """Print a note the first time only (several Gundam checks share one)."""
+    if msg not in _NOTED:
+        _NOTED.add(msg)
+        print(f"  note {msg}")
+
+
+def gundam_block():
+    """prices.json "gundam", or None (noted) when the scraper wrote none: a
+    Gundam only problem, which never fails the Magic data. With a block, its
+    shape is checked strictly."""
+    block = load("prices.json").get("gundam")
+    if block is None and gundam_catalog():
+        note_once("prices.json has no gundam block yet (the Gundam phase has not written one)")
+    return block
+
+
+def _gundam_module():
+    """gundam.py (ROOT's, else the one beside this file), imported from its
+    path. It needs only the standard library and opens no connection."""
+    import importlib.util
+    src = ROOT / "gundam.py"
+    src = src if src.is_file() else Path(__file__).parent / "gundam.py"
+    spec = importlib.util.spec_from_file_location("gundam_under_test", src)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_gundam_rules():
+    """Rules of gundam.py that its output alone cannot show. A sealed price
+    is what a buyer pays (scrape_prices.tcg_pay_price): Market, or the
+    lowest listing when Market sits below it or is missing, and no-price
+    when TCGplayer has neither. A deck's cards are base printings (a "+"
+    rarity is a parallel print, never in a starter deck), taken from the
+    deck's own group before the group of the card's set. A carried,
+    unavailable or listing only product records nothing in history; a
+    product with no price at all ends the price in force."""
+    g = _gundam_module()
+    f = _scraper_functions("tcg_pay_price", "_finite")
+    f["_finite"].__globals__["math"] = math  # the one module _finite uses
+    pay = f["tcg_pay_price"]
+    cases = (({"marketPrice": 40.0, "lowPrice": 38.0}, (40.0, "Market", 40.0, "ok")),
+             ({"marketPrice": 40.0, "lowPrice": 45.5}, (45.5, "Lowest listing", 40.0, "ok")),
+             ({"marketPrice": None, "lowPrice": 12.0}, (12.0, "Lowest listing", None, "ok")),
+             ({"marketPrice": 0, "lowPrice": None}, (None, None, None, "no-price")),
+             (None, (None, None, None, "no-price")))
+    for row, want in cases:
+        e = g.sealed_entry(row, 7, pay)
+        assert (e["price"], e["price_source"], e["price_market"], e["status"]) == want, (row, e)
+        assert list(e) == GUNDAM_PRODUCT_KEYS and e["url"] == GUNDAM_PRODUCT_URL.format(7), e
+
+    def single(pid, number, rarity, name="X"):
+        return {"productId": pid, "name": name,
+                "extendedData": [{"name": "Number", "value": number}, {"name": "Rarity", "value": rarity},
+                                 {"name": "Level", "value": "3"}, {"name": "Color", "value": "Blue"},
+                                 {"name": "CardType", "value": "Unit"}]}
+
+    by_group = {1: [single(10, "ST05-001", "Legend Rare"), single(11, "ST05-001", "LR+"),
+                    single(12, "ST01-014", "Common", "Reprint here")],
+                2: [single(20, "ST01-014", "Common"), single(21, "ST01-015", "Common", "Only there")]}
+
+    class Net:
+        products = staticmethod(lambda gid: by_group.get(gid))
+        prices = staticmethod(lambda gid: {10: {"marketPrice": 3.0}, 12: {"marketPrice": 1.0},
+                                           20: {"marketPrice": 9.0}, 21: {"marketPrice": None}})
+        groups = staticmethod(lambda: {})
+
+    deck = {"id": "gundam-st05", "tcgplayer": {"groupId": 1},
+            "decklist": {"cards": [["ST05-001", 2], ["ST01-014", 4], ["ST01-015", 4]]}}
+    rows, prices, entry = g.build_deck(deck, Net, {"ST05": 1, "ST01": 2}, {}, covers)
+    assert [r["tcg_id"] for r in rows] == ["10", "12", "21"], rows
+    assert prices == [[3.0], [1.0], [None]], prices
+    assert (entry["card_count"], entry["priced"], entry["missing"], entry["tcg"]) == (10, 6, 4, None), entry
+    assert entry["top_cards"] == [{"name": "X", "price": 3.0}, {"name": "Reprint here", "price": 1.0}]
+    # Card names are Bandai's: TCGplayer's added number or rarity code goes,
+    # brackets of the real name stay.
+    name = g.card_name
+    assert name("Gundam Exia (ST07-001)", "ST07-001", "Legend Rare") == "Gundam Exia"
+    assert name("GQuuuuuuX (Omega Psycommu) (LR)", "ST06-001", "Legend Rare") == "GQuuuuuuX (Omega Psycommu)"
+    assert name("Gundam (MA Form)", "ST01-002", "Common") == "Gundam (MA Form)"
+    assert name("Gundam Heavyarms Custom (EW)", "ST14-008", "Common") == "Gundam Heavyarms Custom (EW)"
+    assert name("Zaku II (C)", "ST03-008", "Common") == "Zaku II" and name("", "ST01-001", None) == "ST01-001"
+    assert g.history_state({"price_market": 5.0, "status": "ok"}) == ({"tcg": 5.0}, set())
+    for rec in ({"price_market": 5.0, "status": "ok", "carried_from": "2026-12-15T01:00:00+00:00"},
+                {"price_market": None, "price_low": 4.0, "status": "ok"}, {"status": "unavailable"}, None):
+        assert g.history_state(rec) == ({}, set()), rec
+    assert g.history_state({"price_market": None, "status": "no-price"}) == ({}, {"tcg"})
+    # A price at or above the cap is a placeholder listing, read as none.
+    assert g.PRICE_CAP == GUNDAM_PRICE_CAP, f"gundam.PRICE_CAP {g.PRICE_CAP} vs the tests' {GUNDAM_PRICE_CAP}"
+    assert g.money(99999.99) == 99999.99 and g.money(GUNDAM_PRICE_CAP) is None and g.money(1e308) is None
+    assert g.sealed_entry({"marketPrice": None, "lowPrice": GUNDAM_PRICE_CAP}, 7, pay)["status"] == "no-price"
+    # The daily series under the deck rules: a product with no price for 90
+    # days never opens its series with a bare marker, and a series left with
+    # markers only goes (the clean after the trim, update_history_block).
+    h = _scraper_functions("clean_deck_series", "_deck_entry", "record_deck_entry", "trim_to_window", "_finite")
+    h["_finite"].__globals__.update(math=math, HISTORY_VENDORS=("tcg", "ck"),
+                                    _ISO_DATE=re.compile(r"^\d{4}-\d{2}-\d{2}$"))
+    day, series = date(2026, 1, 1), {}
+    for i in range(130):
+        rec = {"price_market": 20.0, "status": "ok"} if i < 10 else {"price_market": None, "status": "no-price"}
+        today = (day + timedelta(days=i)).isoformat()
+        cutoff = (day + timedelta(days=i - 90)).isoformat()
+        series = g.update_history_block(series, {"gundam-st01": rec}, ["gundam-st01"], today, cutoff,
+                                        h["clean_deck_series"], h["record_deck_entry"], h["trim_to_window"])
+        s1 = series.get("gundam-st01")
+        assert not s1 or "tcg" in s1[0], f"{today}: series opens with a marker {s1}"
+    assert series == {}, f"a series of markers only should go: {series}"
+    assert g.update_history_block({"gundam-xx01": [{"date": "2026-12-01", "tcg": 1.0, "best": 1.0}]}, {}, [],
+                                  "2026-12-16", "2026-09-17", h["clean_deck_series"], h["record_deck_entry"],
+                                  h["trim_to_window"]) == {}, "an empty catalog drops every series"
+
+
+def test_gundam_prices():
+    """prices.json "gundam".products: one entry per gundam.json product
+    (catalog ids not scraped yet are allowed under --pending-scrape), keys
+    in the order the page reads them. An ok entry's price is the price a
+    buyer pays (tcg_pay: the lowest listing when Market sits below it or is
+    missing) and price_source names it; an entry of any other status has no
+    price. Prices in cents; the url is the catalog product's TCGplayer
+    page; a carried entry is recent."""
+    block = gundam_block()
+    if block is None:
+        return
+    prices, cat = load("prices.json"), gundam_by_id()
+    products = block.get("products")
+    assert isinstance(products, dict) and isinstance(block.get("crack"), dict), \
+        "prices.json gundam needs its products and crack maps"
+    ids_must_match("gundam products", set(cat) - set(products), set(products) - set(cat))
+    for gid, e in products.items():
+        where = f"gundam {gid}"
+        keys = [k for k in e if k != "carried_from"]
+        assert keys == GUNDAM_PRODUCT_KEYS, f"{where}: keys {list(e)}"
+        for k in ("price", "price_low", "price_market"):
+            v = e[k]
+            assert v is None or (num(v) and 0 < v < GUNDAM_PRICE_CAP and round(v, 2) == v), f"{where}: {k} {v!r}"
+        assert e["status"] in GUNDAM_STATUSES, f"{where}: status {e['status']!r}"
+        m, low = e["price_market"], e["price_low"]
+        if e["status"] == "ok":
+            lowest = m is None or (low is not None and low > m)
+            want, src = (low, "Lowest listing") if lowest else (m, "Market")
+            assert e["price"] == want and e["price_source"] == src, \
+                f"{where}: price {e['price']} ({e['price_source']}) but Market {m} and lowest listing {low} give {want} ({src})"
+        else:
+            assert e["price"] is None and e["price_source"] is None, f"{where}: {e['status']} with a price"
+            assert e["status"] == "unavailable" or (m is None and low is None), \
+                f"{where}: no-price, yet Market {m} or lowest listing {low}"
+        p = cat.get(gid)
+        if p:
+            assert e["url"] == GUNDAM_PRODUCT_URL.format(p["tcgplayer"]["productId"]), \
+                f"{where}: url {e['url']!r} is not product {p['tcgplayer']['productId']}"
+        assert on_host(e["url"], VENDOR_HOSTS["tcgplayer"]), f"{where}: url not on tcgplayer.com"
+        check_carried(where, e.get("carried_from"), prices["updated_at"])
+
+
+def test_gundam_prices_schema():
+    """prices.json "gundam" validates against its part of prices.schema.json
+    (properties.gundam with the schema's definitions)."""
+    block = gundam_block()
+    if block is None:
+        return
+    schema = load("prices.schema.json")
+    sub = dict(schema["properties"]["gundam"], definitions=schema.get("definitions", {}))
+    jsonschema.validate(block, sub, format_checker=jsonschema.FormatChecker())
+
+
+def test_gundam_history_long():
+    """history_long.json "gundam:<id>" series: an id of gundam.json (series
+    of products that left the catalog are dropped by the daily run; a
+    catalog edit may wait for it under --pending-scrape) and the weekly
+    series rules of test_history_long."""
+    if not (ROOT / "history_long.json").exists():
+        return
+    series = load("history_long.json").get("series") or {}
+    ids = set(gundam_by_id())
+    last_day = parse_utc(load("prices.json")["updated_at"]).date() + timedelta(days=1)
+    stale = []
+    for key, pts in series.items():
+        if not str(key).startswith("gundam:"):
+            continue
+        assert re.fullmatch(r"gundam-[a-z0-9]+", key[7:]), f"history_long {key}: bad Gundam product id"
+        if key[7:] not in ids:
+            stale.append(key)
+        _history_long_series(f"history_long {key}", pts, last_day)
+    ids_must_match("history_long Gundam series", extra=stale)
+
+
+def test_gundam_text():
+    """The Gundam parts of the generated files (prices.json and
+    prices_history.json "gundam", history_long.json "gundam:<id>" series,
+    the cards/gundam lists) are plain text, as
+    test_no_markup_in_generated_text asks of the rest."""
+    parts = []
+    for name in ("prices.json", "prices_history.json"):
+        if (ROOT / name).exists() and load(name).get("gundam") is not None:
+            parts.append((f"{name} gundam", load(name)["gundam"]))
+    if (ROOT / "history_long.json").exists():
+        parts.append(("history_long.json gundam", {k: v for k, v in (load("history_long.json").get("series") or {}).items()
+                                                   if str(k).startswith("gundam:")}))
+    folder = ROOT / "cards" / "gundam"
+    for f in sorted(folder.glob("*.json")) if folder.is_dir() else ():
+        parts.append((f"cards/gundam/{f.name}", _load(f)))
+    bad = [b for where, doc in parts for b in walk_text(doc, where)]
+    assert not bad, f"{len(bad)} Gundam strings with markup or control characters, e.g. {bad[:3]}"
+
+
+def _gundam_tally(rows: list, key: str) -> dict:
+    out: dict = {}
+    for r in rows:
+        if r.get(key) is not None:
+            out[r[key]] = out.get(r[key], 0) + r["qty"]
+    return out
+
+
+def test_gundam_card_files():
+    """Gundam singles values (prices.json gundam.crack) and card lists
+    (cards/gundam/<id>.json). Only decks with a verified decklist have an
+    entry (a deck whose prices could not be read is noted). Each entry
+    points at its file, which has its header keys in order and one [tcg]
+    price line per card, and adds up to the entry: copies (the catalog's
+    50), priced and missing copies, a total exactly when at least 90% of the
+    copies are priced (the vendor coverage rule), the dearest four cards and
+    the copies per level (in level order), type and colour. Written by this
+    run (unless carried), the file lists the catalog decklist (numbers,
+    copies and order, the same sources) and its cards' colours are the
+    catalog colours. Each row has the row keys in order, its Bandai card
+    page, plain text, and its TCGplayer product id as digits. A file
+    nothing points at fails (outside --pending-scrape)."""
+    block = gundam_block()
+    folder = ROOT / "cards" / "gundam"
+    on_disk = {f.name for f in folder.iterdir()} if folder.is_dir() else set()
+    assert all(GUNDAM_CARD_FILE.match(n) for n in on_disk), f"odd names in cards/gundam: {sorted(on_disk)}"
+    if block is None:
+        assert PENDING or not on_disk, f"card files in cards/gundam but no prices.json gundam block: {sorted(on_disk)}"
+        return
+    prices, cat = load("prices.json"), gundam_by_id()
+    crack = block.get("crack") or {}
+    with_list = {pid for pid, p in cat.items() if p.get("decklist")}
+    ids_must_match("gundam crack", extra=set(crack) - with_list)
+    if with_list - set(crack):
+        print(f"  note Gundam decks without a singles value this run: {sorted(with_list - set(crack))}")
+    pointed = set()
+    for did, c in crack.items():
+        where = f"gundam crack {did}"
+        n, p, m = c["card_count"], c["priced"], c["missing"]
+        assert p + m == n, f"{where}: priced {p} + missing {m} != {n}"
+        assert (c["tcg"] is not None) == covers(p, n), \
+            f"{where}: {p} of {n} copies priced but the total is {c['tcg']} (a total only at 90% or more)"
+        tops = [t["price"] for t in c["top_cards"]]
+        assert tops == sorted(tops, reverse=True) and len(tops) <= 4, f"{where}: top_cards not dearest first"
+        if c["tcg"] is not None:
+            assert all(t <= c["tcg"] + 1e-6 for t in tops), f"{where}: a chase card above the total"
+        assert list(c["levels"]) == sorted(c["levels"], key=lambda k: (not k.isdigit(), int(k) if k.isdigit() else 0, k)), \
+            f"{where}: levels not in level order"
+        rel = c.get("cards_file")
+        if rel is None:
+            continue
+        assert rel == f"cards/gundam/{did}.json", f"{where}: cards_file {rel!r}"
+        pointed.add(rel.rsplit("/", 1)[1])
+        f = ROOT / rel
+        assert f.is_file() and not f.is_symlink(), f"{rel} is missing"
+        doc = _load(f)
+        assert isinstance(doc, dict) and list(doc) == GUNDAM_FILE_KEYS, f"{rel}: keys {list(doc) if isinstance(doc, dict) else doc}"
+        rows, lines = doc["cards"], doc["prices"]
+        assert isinstance(rows, list) and isinstance(lines, list) and len(rows) == len(lines), \
+            f"{rel}: cards and prices differ in length"
+        p_cat = cat.get(did) or {}
+        assert doc["product_id"] == did and doc["code"] == p_cat.get("code") and doc["name"] == p_cat.get("name"), \
+            f"{rel}: product_id, code or name is not the catalog's"
+        assert doc["totals"] == {"tcg": c["tcg"]}, f"{rel}: totals {doc['totals']} vs the entry's tcg {c['tcg']}"
+        fresh = not c.get("carried_from")
+        if fresh:
+            assert doc["updated_at"] == prices["updated_at"], f"{rel}: written by another run"
+            assert [(r.get("number"), r.get("qty")) for r in rows] == gundam_decklist(p_cat), \
+                f"{rel}: cards are not the catalog decklist"
+            assert doc["sources"] == p_cat["decklist"]["sources"], f"{rel}: sources are not the decklist's"
+        check_carried(where, c.get("carried_from"), prices["updated_at"])
+        total, priced = 0.0, 0
+        for i, (r, line) in enumerate(zip(rows, lines)):
+            at = f"{rel} row {i}"
+            assert isinstance(r, dict) and list(r) == GUNDAM_ROW_KEYS, f"{at}: keys {list(r) if isinstance(r, dict) else r}"
+            assert GUNDAM_NUMBER_RE.match(str(r["number"])), f"{at}: number {r['number']!r}"
+            assert isinstance(r["name"], str) and r["name"] and not _UNSAFE_TEXT.search(r["name"]), f"{at}: name {r['name']!r}"
+            for k in ("type", "color", "level", "cost", "ap", "hp", "rarity"):
+                assert r[k] is None or (isinstance(r[k], str) and r[k] and not _UNSAFE_TEXT.search(r[k])), f"{at}: {k} {r[k]!r}"
+            assert "+" not in (r["rarity"] or ""), f"{at}: rarity {r['rarity']} is a parallel print"
+            assert isinstance(r["qty"], int) and not isinstance(r["qty"], bool) and 1 <= r["qty"] <= 4, f"{at}: qty"
+            assert r["tcg_id"] is None or (isinstance(r["tcg_id"], str) and r["tcg_id"].isdigit()), f"{at}: tcg_id"
+            assert r["bandai"] == GUNDAM_BANDAI_CARD.format(r["number"]), f"{at}: bandai {r['bandai']!r}"
+            assert isinstance(line, list) and len(line) == 1, f"{at}: price line {line!r}"
+            v = line[0]
+            assert v is None or (num(v) and 0 < v < GUNDAM_PRICE_CAP and round(v, 2) == v), f"{at}: price {v!r}"
+            if v is not None:
+                total += v * r["qty"]
+                priced += r["qty"]
+        qty = sum(r["qty"] for r in rows)
+        assert qty == n and (not fresh or n == GUNDAM_DECK_CARDS), f"{rel}: {qty} cards, the entry says {n}"
+        assert priced == p, f"{rel}: {priced} copies priced, the entry says {p}"
+        if c["tcg"] is not None:
+            assert abs(total - c["tcg"]) < 0.01, f"{rel}: rows add up to {total:.2f}, the entry says {c['tcg']}"
+        priced_rows = sorted((line[0] for line in lines if line[0] is not None), reverse=True)
+        assert tops == priced_rows[:4], f"{rel}: top_cards {tops} are not the dearest rows {priced_rows[:4]}"
+        for key, part in (("level", "levels"), ("type", "types"), ("color", "colors")):
+            assert _gundam_tally(rows, key) == c[part], f"{rel}: {part} {c[part]} vs the rows {_gundam_tally(rows, key)}"
+        colors = {r["color"] for r in rows}
+        if fresh and None not in colors:
+            assert [x for x in GUNDAM_COLORS if x in colors] == p_cat.get("colors"), \
+                f"{did}: catalog colours {p_cat.get('colors')} but its cards are {sorted(colors)}"
+    stray = sorted(on_disk - pointed)
+    assert PENDING or not stray, f"Gundam card files nothing points at: {stray}"
+
+
+def test_gundam_history():
+    """prices_history.json "gundam": one series per catalog product that has
+    had a price, under the deck rules: dates strictly increasing, entries
+    {date, tcg, best} (best equal to tcg, TCGplayer Market) or a bare
+    {date} when no price is left, and the 90 day window plus one carry in
+    entry. The price in force is the live Market price of every product
+    observed this run, and none after a day with no price, as
+    test_history_matches_prices asks of the decks. Every product with a
+    Market price this run also has its weekly history_long.json series once
+    the run added a Gundam point (a product with no series is always due
+    one); with no Gundam point of the run's day the long history update did
+    not run, which only notes, as Magic has no such check."""
+    if not (ROOT / "prices_history.json").exists():
+        return
+    history = load("prices_history.json")
+    gh = history.get("gundam")
+    block = gundam_block()
+    if gh is None:
+        if block is not None:
+            note_once("prices_history.json has no gundam block yet")
+        return
+    assert isinstance(gh, dict), "prices_history.json gundam is not an object"
+    cat = gundam_by_id()
+    ids_must_match("gundam history", extra=set(gh) - set(cat))
+    window = history.get("window_days")
+    cutoff = (parse_utc(history["updated_at"]).date() - timedelta(days=window + 1)).isoformat() \
+        if isinstance(window, int) and history.get("updated_at") else None
+    for pid, series in gh.items():
+        where = f"gundam history {pid}"
+        assert isinstance(series, list) and series, f"{where}: empty or not a list"
+        prev = None
+        for e in series:
+            assert isinstance(e, dict) and isinstance(e.get("date"), str) and _ISO_DAY.fullmatch(e["date"]), \
+                f"{where}: bad entry {e!r}"
+            date.fromisoformat(e["date"])
+            assert prev is None or e["date"] > prev, f"{where}: dates not strictly increasing"
+            prev = e["date"]
+            assert set(e) in ({"date"}, {"date", "tcg", "best"}), f"{where} {e['date']}: keys {sorted(e)}"
+            if "tcg" in e:
+                assert num(e["tcg"]) and e["tcg"] > 0 and round(e["tcg"], 2) == e["tcg"] and e["best"] == e["tcg"], \
+                    f"{where} {e['date']}: tcg {e['tcg']!r} best {e['best']!r}"
+        assert "tcg" in series[0], f"{where}: starts with a bare marker"
+        if cutoff:
+            old = sum(1 for e in series if e["date"] < cutoff)
+            assert old <= 1, f"{where}: {old} entries older than the {window} day window"
+    if block is None:
+        return
+    wrong = []
+    for pid, e in (block.get("products") or {}).items():
+        if not isinstance(e, dict) or e.get("carried_from") or e.get("status") == "unavailable":
+            continue
+        last = (gh.get(pid) or [{}])[-1]
+        if num(e.get("price_market")):
+            if not (num(last.get("tcg")) and abs(last["tcg"] - e["price_market"]) < 0.011):
+                wrong.append(f"{pid} tcg {last.get('tcg')} != live Market {e['price_market']}")
+        elif e.get("status") == "no-price" and "tcg" in last:
+            wrong.append(f"{pid} tcg {last['tcg']} still in force with no TCGplayer price")
+    assert not wrong, f"{len(wrong)} Gundam history values differ from prices.json: " + "; ".join(wrong[:5])
+    if not (ROOT / "history_long.json").exists():
+        return
+    weekly = {k[7:]: v for k, v in (load("history_long.json").get("series") or {}).items()
+              if k.startswith("gundam:")}
+    run_day = parse_utc(load("prices.json")["updated_at"]).date().isoformat()
+    took = any(v and v[-1][0] == run_day for v in weekly.values())
+    lacking = sorted(pid for pid, e in (block.get("products") or {}).items()
+                     if isinstance(e, dict) and not e.get("carried_from") and num(e.get("price_market"))
+                     and pid not in weekly)
+    if lacking and not took:
+        print(f"  note no Gundam weekly point of {run_day}: the long history update did not run for {lacking[:3]}")
+        return
+    assert not lacking, f"Gundam products priced this run without a history_long.json series: {lacking[:5]}"
+
+
+def test_gundam_price_vs_msrp():
+    """A sealed Gundam price far from its MSRP (a deck's msrp, a box's packs
+    times packMsrp, where Bandai published them) is noted, never failed:
+    GUNDAM_MSRP_BAND. A note means a wrong product id or a price unit error
+    worth a look."""
+    block = gundam_block()
+    if block is None:
+        return
+    cat = gundam_by_id()
+    for pid, e in (block.get("products") or {}).items():
+        p = cat.get(pid) or {}
+        msrp = p.get("msrp") or ((p.get("packs") or 0) * (p.get("packMsrp") or 0))  # 0: no MSRP yet
+        if num(e.get("price")) and num(msrp) and msrp > 0:
+            r = e["price"] / msrp
+            lo, hi = GUNDAM_MSRP_BAND
+            if not lo <= r <= hi:
+                print(f"::warning::Gundam {pid}: ${e['price']:.2f} is {r:.2f} times its MSRP ${msrp:.2f}, "
+                      f"outside {lo} to {hi}")
+
+
+# ---------------------------------------------------------------------------
 # Page shell (--page): index.html, manifest.webmanifest, sw.js
 # ---------------------------------------------------------------------------
 
@@ -2753,11 +3330,61 @@ def gate_vs_previous(prev_dir: Path):
     print("  drift vs previous run: ok")
 
 
-GATES = (gate_coverage, gate_fresh_run, gate_upstream_fresh)
+def gate_gundam_vs_previous(prev_dir: Path):
+    """The Gundam weekly series against the last committed run: every one
+    of a product still in gundam.json is still there and starts with all of
+    its old points (update_weekly only appends)."""
+    l_prev = prev_dir / "history_long.json"
+    if not l_prev.exists():
+        return
+    ids = set(gundam_by_id())
+    was = {k: _history_long_points(v) for k, v in (_load(l_prev).get("series") or {}).items()
+           if isinstance(k, str) and k.startswith("gundam:") and k[7:] in ids}
+    now = (load("history_long.json").get("series") or {}) if (ROOT / "history_long.json").exists() else {}
+    gone = sorted(k for k, pts in was.items() if pts and not _history_long_points(now.get(k)))
+    cut = sorted(k for k, pts in was.items() if pts and _history_long_points(now.get(k))
+                 and _history_long_points(now.get(k))[:len(pts)] != pts)
+    assert not gone and not cut, f"history_long.json Gundam series lost {gone[:5]} or changed old points {cut[:5]}"
+
+
+def gate_gundam_coverage():
+    """Gundam floor: most catalog products have a sealed price this run
+    (MIN_GUNDAM_SHARE), and every deck with a verified decklist a singles
+    value. Below it the run warns and still commits: a Gundam only problem
+    (TCGCSV's Gundam groups down, the Gundam phase failing) never holds back
+    the Magic data, and the scraper keeps the last Gundam values meanwhile."""
+    cat = gundam_catalog()
+    if not cat:
+        return
+    block = load("prices.json").get("gundam") or {}
+    products = block.get("products") or {}
+    fresh = sum(1 for p in cat if (products.get(p["id"]) or {}).get("price") is not None
+                and not products[p["id"]].get("carried_from"))
+    carried = sum(1 for p in cat if (products.get(p["id"]) or {}).get("carried_from"))
+    decks = [p["id"] for p in cat if p.get("decklist")]
+    valued = sum(1 for d in decks if (block.get("crack") or {}).get(d, {}).get("tcg") is not None)
+    floor = math.ceil(MIN_GUNDAM_SHARE * len(cat))
+    print(f"  gundam: {fresh} of {len(cat)} products priced this run ({carried} carried), "
+          f"{valued} of {len(decks)} decklists valued")
+    if fresh < floor:
+        print(f"::warning::Gundam: only {fresh} of {len(cat)} products priced this run (floor {floor}); "
+              f"TCGCSV's Gundam groups or the Gundam phase likely broke. The Magic data is committed anyway.")
+    if valued < len(decks):
+        print(f"::warning::Gundam: {len(decks) - valued} of {len(decks)} decklists have no singles value this run")
+
+
+GATES = (gate_coverage, gate_fresh_run, gate_upstream_fresh, gate_gundam_coverage)
+
+
+def is_gundam_check(check) -> bool:
+    """A Gundam check: named for Gundam (test_gundam_*, gate_gundam_*).
+    Shared files are split so a Magic check never reads Gundam data or
+    gundam.json, and a Gundam check never reads only Magic data."""
+    return "gundam" in check.__name__
 
 
 def main(argv) -> int:
-    global ROOT, PENDING
+    global ROOT, PENDING, GUNDAM_ADVISORY
     args = list(argv)
     prev_dir = None
     if "--root" in args:
@@ -2769,6 +3396,7 @@ def main(argv) -> int:
         prev_dir = Path(args[i + 1]).resolve()
         del args[i:i + 2]
     PENDING = "--pending-scrape" in args
+    GUNDAM_ADVISORY = "--gundam-advisory" in args or "--gate" in args
     tests = [v for k, v in globals().items() if k.startswith("test_") and callable(v)]
     page = [t for t in tests if t.__name__.startswith("test_page_")]
     data = [t for t in tests if t not in page]
@@ -2781,21 +3409,31 @@ def main(argv) -> int:
         # shell has its own step in validate.yml.
         checks = data
         if "--gate" in args:
-            checks += list(GATES)
+            checks = checks + list(GATES)
             if prev_dir:
-                checks.append(lambda: gate_vs_previous(prev_dir))
-                checks[-1].__name__ = "gate_vs_previous"
+                for gate in (gate_vs_previous, gate_gundam_vs_previous):
+                    checks.append(lambda gate=gate: gate(prev_dir))
+                    checks[-1].__name__ = gate.__name__
     else:
         checks = data + page
-    failures = 0
+    failures = warned = 0
     for t in checks:
         try:
             t()
             print(f"  ok  {t.__name__}")
         except Exception as e:
+            if GUNDAM_ADVISORY and is_gundam_check(t):
+                # A Gundam only problem: shown on the run summary, while the
+                # scrape and the Magic commit go on.
+                warned += 1
+                print(f"  WARN {t.__name__}: {type(e).__name__}: {e}")
+                print(f"::warning::Gundam check {t.__name__} failed (advisory, the Magic data goes on): "
+                      f"{type(e).__name__}: {str(e)[:300]}")
+                continue
             failures += 1
             print(f"  FAIL {t.__name__}: {type(e).__name__}: {e}")
-    print(f"\n{len(checks) - failures}/{len(checks)} checks passed")
+    print(f"\n{len(checks) - failures - warned}/{len(checks)} checks passed"
+          + (f", {warned} Gundam checks only warned" if warned else ""))
     return failures
 
 

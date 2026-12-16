@@ -1,4 +1,4 @@
-// Service worker for MTG Tracker: offline support and an installable PWA.
+// Service worker for Precon Tracker: offline support and an installable PWA.
 //
 // Three strategies, chosen per request:
 //   - PAGE (navigations): network first. Every copy of the app shell is stored
@@ -15,11 +15,12 @@
 //     date, so the fallback stays honest. Card lists are cached only once
 //     loaded, and only the most recently stored of each folder are kept:
 //     MAX_CARD_FILES.decks deck lists (about 42 KB each, so every deck of the
-//     catalog fits) and MAX_CARD_FILES.boxes box lists (up to about 1.4 MB).
+//     catalog fits), MAX_CARD_FILES.boxes box lists (up to about 1.4 MB) and
+//     MAX_CARD_FILES.gundam Gundam deck lists (a few KB each).
 //   - ASSETS (manifest, icons): stale while revalidate, only for the files in
 //     ASSETS, so the cache cannot grow without limit.
 const PREFIX = "mtg-tracker-";
-const CACHE = PREFIX + "v9";         // bump whenever this file or ASSETS change
+const CACHE = PREFIX + "v10";        // bump whenever this file or ASSETS change
 const DATA_CACHE = PREFIX + "data";  // not versioned: survives shell updates
 // Caches this app has ever created (precon-ledger-* is its former name).
 // Cache Storage is shared by every project on the cooknrice.github.io origin,
@@ -37,15 +38,15 @@ const ASSETS = [
 ];
 const ASSET_URLS = new Set(ASSETS.map((u) => new URL(u, self.location).href));
 const DATA_RE = /\.json$/i;
-const CARD_FILE_RE = /\/cards\/(decks|boxes)\/[a-z0-9-]+\.json$/;
+const CARD_FILE_RE = /\/cards\/(decks|boxes|gundam)\/[a-z0-9-]+\.json$/;
 // Per folder, so loading many lists of one kind never pushes out the other.
 // The finder and the want list planner load up to every deck list at once
 // (120 for Sol Ring); with one shared cap of 12 that flushed the lists a
 // visitor had opened for offline use. 200 deck lists hold the whole catalog
 // (121 lists, 5.1 MB on 2026-11-15) with room to grow.
-const MAX_CARD_FILES = { decks: 200, boxes: 12 };
+const MAX_CARD_FILES = { decks: 200, boxes: 12, gundam: 40 };
 // The JSON the page loads at startup (cards_index.json loads only on demand).
-const DATA_PRECACHE = ["./decks.json", "./prices.json", "./prices_history.json"];
+const DATA_PRECACHE = ["./decks.json", "./gundam.json", "./prices.json", "./prices_history.json"];
 // How long a navigation or data request waits on the network before it
 // answers from the cache instead (only when a cached copy exists).
 const NETWORK_TIMEOUT_MS = 4000;

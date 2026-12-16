@@ -1,10 +1,11 @@
 """Long price history: one TCGplayer Market point a week per product.
 
-history_long.json holds, for every tracked deck, box type and set bundle, one
-TCGplayer Market price a week: backfilled once from TCGCSV's daily price
-archive (https://tcgcsv.com/docs, first archive 2024-02-08) and then extended
-by the daily scrape through update_weekly(). The 90 day daily history stays
-in prices_history.json; this file only adds the long view.
+history_long.json holds, for every tracked deck, box type and set bundle, and
+every Gundam Card Game product of gundam.json, one TCGplayer Market price a
+week: backfilled once from TCGCSV's daily price archive
+(https://tcgcsv.com/docs, first archive 2024-02-08) and then extended by the
+daily scrape through update_weekly(). The 90 day daily history stays in
+prices_history.json; this file only adds the long view.
 
 File shape (dump() writes it this way, one series per line, keys sorted):
 
@@ -13,7 +14,8 @@ File shape (dump() writes it this way, one series per line, keys sorted):
     "series":{
     "box:<set name>::<type>":[["2024-02-09",120.5],...],
     "bundle:<bundle id>":[...],
-    "deck:<deck id>":[["2024-02-09",41.23],["2024-02-16",40.1],...]
+    "deck:<deck id>":[["2024-02-09",41.23],["2024-02-16",40.1],...],
+    "gundam:<gundam.json id>":[["2025-02-28",27.13],["2025-03-07",26.67],...]
     }}
 
 Dates follow prices_history.json: a point is dated by the run that would
@@ -37,6 +39,13 @@ and once, locally, for the backfill from archives already on disk (it never
 downloads anything):
 
     python3 history_long.py backfill --archives DIR --out history_long.json
+
+The Gundam series come from the same archives, category 86, whose price
+files were extracted once into DIR/<day>/86/<groupId>/prices; that backfill
+reads the extracted files and the product ids of gundam.json:
+
+    python3 history_long.py backfill --extracted DIR --category 86 \
+        --gundam gundam.json --first 2025-02-06 --out history_long.json
 """
 from __future__ import annotations
 
@@ -61,9 +70,10 @@ FIRST_ARCHIVE = "2024-02-08"  # TCGCSV's first daily archive
 MAX_LATER_DAYS = 3          # a missing archive day is replaced by one up to 3 days later
 SNAPSHOT_TO_RUN_DAYS = 1    # archive of day D = the run of day D + 1 (see above)
 MAGIC_CATEGORY = "1"        # TCGplayer category id of Magic: The Gathering
+GUNDAM_CATEGORY = "86"      # TCGplayer category id of the Gundam Card Game
 ARCHIVE_NAME = re.compile(r"^prices-(\d{4}-\d{2}-\d{2})\.ppmd\.7z$")
 PRODUCT_URL = re.compile(r"^https://www\.tcgplayer\.com/product/(\d+)(?:[/?#]|$)")
-KEY_PREFIXES = ("deck:", "box:", "bundle:")
+KEY_PREFIXES = ("deck:", "box:", "bundle:", "gundam:")
 # load() sets this key, with the reason, on the empty doc it returns for a
 # file that exists but cannot be used; dump() never writes it.
 UNREADABLE = "_unreadable"
@@ -190,23 +200,30 @@ def move_renamed(doc: dict, decks) -> int:
     return moved
 
 
-def drop_untracked(doc: dict, decks, box_sets=None) -> int:
+def drop_untracked(doc: dict, decks, box_sets=None, gundam_ids=None) -> int:
     """Drop the series of decks no longer in decks.json (move_renamed has
     already moved those of former ids) and, when `box_sets` is given, the box
     series of sets the box phase no longer prices, the way prices_history.json
-    drops them (scrape_prices.migrate_history_ids, run_history_migrations).
-    Nothing is dropped when decks gives no deck ids or box_sets is empty, so
-    an unread decks.json never empties the file. Bundle series stay: a bundle
-    the matcher misses for a day is only absent from that day's prices.json.
-    Returns how many series were dropped."""
+    drops them (scrape_prices.migrate_history_ids, run_history_migrations);
+    likewise, when `gundam_ids` (the ids of gundam.json) is not None, the
+    Gundam series of products no longer in it: an empty list, Gundam
+    switched off (no gundam.json), drops them all.
+    Nothing is dropped when decks gives no deck ids or box_sets is empty, or
+    when gundam_ids is None (the catalog could not be read), so an unread
+    catalog never empties the file. Bundle series stay: a bundle the matcher
+    misses for a day is only absent from that day's prices.json. Returns how
+    many series were dropped."""
     series = _series(doc)
     current = _current_deck_ids(decks)
     sets = set(box_sets) if box_sets else None
+    gundam = set(gundam_ids) if gundam_ids is not None else None
     gone = []
     for key in sorted(series):
         if current is not None and key.startswith("deck:") and key[5:] not in current:
             gone.append(key)
         elif sets is not None and key.startswith("box:") and key[4:].rpartition("::")[0] not in sets:
+            gone.append(key)
+        elif gundam is not None and key.startswith("gundam:") and key[7:] not in gundam:
             gone.append(key)
     for key in gone:
         n = len(series.pop(key) or [])
@@ -245,9 +262,26 @@ def load(path) -> dict:
     return doc
 
 
+def _gundam_candidates(prices: dict) -> list:
+    """(series key, record) for every Gundam product of prices.json "gundam"
+    with a TCGplayer Market price observed this run. Its `price` is the price
+    a buyer pays, which can be the lowest listing, so the record handed on
+    holds price_market as a Market price. Carried entries are left out."""
+    block = prices.get("gundam")
+    products = block.get("products") if isinstance(block, dict) else None
+    out: list = []
+    if isinstance(products, dict):
+        for pid, rec in products.items():
+            if isinstance(pid, str) and isinstance(rec, dict) and not rec.get("carried_from") \
+                    and _price(rec.get("price_market")) is not None:
+                out.append((f"gundam:{pid}", {"price": rec["price_market"], "price_source": "Market"}))
+    return out
+
+
 def _candidates(prices: dict, decks) -> list:
     """(series key, record) for every deck, box row and bundle in prices.json
-    whose TCGplayer price is a Market price observed this run."""
+    whose TCGplayer price is a Market price observed this run, then every
+    Gundam product's (_gundam_candidates)."""
     out: list = []
     seen: set = set()
     id_map = former_id_map(decks)
@@ -280,6 +314,11 @@ def _candidates(prices: dict, decks) -> list:
             if isinstance(bid, str):
                 out.append((f"bundle:{bid}", b))
 
+    try:
+        out.extend(_gundam_candidates(prices))
+    except Exception as e:  # never let the Gundam block cost a Magic point
+        print(f"  history_long: Gundam products skipped: {e}", flush=True)
+
     unique = []
     for key, rec in out:
         if key not in seen and isinstance(rec, dict):
@@ -288,15 +327,18 @@ def _candidates(prices: dict, decks) -> list:
     return unique
 
 
-def update_weekly(doc, prices, decks, run_date, box_sets=None) -> int:
+def update_weekly(doc, prices, decks, run_date, box_sets=None, gundam_ids=None) -> int:
     """Append [run_date, price] to every deck, box row and bundle series whose
     TCGplayer price in `prices` (prices.json) is a Market price
-    (price_source == "Market"), when the series is empty or its last point is
-    at least STEP_DAYS before run_date. Series of renamed decks (decks.json
-    formerIds) move to the current id first, and series no longer tracked
-    are dropped (drop_untracked; box series only when `box_sets`, the sets
-    the box phase prices, is given). A doc load() marked UNREADABLE is left
-    alone. Returns the number of points added; never raises."""
+    (price_source == "Market"), and to every Gundam product series with a
+    Market price (price_market, not carried), when the series is empty or
+    its last point is at least STEP_DAYS before run_date. Series of renamed
+    decks (decks.json formerIds) move to the current id first, and series no
+    longer tracked are dropped (drop_untracked; box series only when
+    `box_sets`, the sets the box phase prices, is given, Gundam series only
+    when `gundam_ids`, the ids of gundam.json, is not None; [] drops every
+    Gundam series). A doc load() marked UNREADABLE is left alone. Returns the
+    number of points added; never raises."""
     added = 0
     try:
         if not isinstance(doc, dict):
@@ -314,7 +356,7 @@ def update_weekly(doc, prices, decks, run_date, box_sets=None) -> int:
         except Exception as e:
             print(f"  history_long: rename step skipped: {e}", flush=True)
         try:
-            drop_untracked(doc, decks, box_sets)
+            drop_untracked(doc, decks, box_sets, gundam_ids)
         except Exception as e:
             print(f"  history_long: untracked series step skipped: {e}", flush=True)
         if day is None or not isinstance(prices, dict):
@@ -394,8 +436,8 @@ def product_id(url) -> int | None:
 
 def product_ids(prices: dict, decks) -> dict:
     """series key -> current TCGplayer product id, from the url fields of
-    prices.json (vendors.tcgplayer, boxes, bundles). Deck keys use current
-    deck ids."""
+    prices.json (vendors.tcgplayer, boxes, bundles, gundam.products). Deck
+    keys use current deck ids."""
     out: dict = {}
     current = _current_deck_ids(decks)
     id_map = former_id_map(decks)
@@ -413,6 +455,22 @@ def product_ids(prices: dict, decks) -> dict:
         pid = product_id((b or {}).get("url"))
         if pid:
             out.setdefault(f"bundle:{bid}", pid)
+    gundam = prices.get("gundam") if isinstance(prices.get("gundam"), dict) else {}
+    for gid, r in (gundam.get("products") or {}).items():
+        pid = product_id((r or {}).get("url"))
+        if pid:
+            out.setdefault(f"gundam:{gid}", pid)
+    return out
+
+
+def gundam_product_ids(catalog: dict) -> dict:
+    """series key -> TCGplayer product id of every product in gundam.json
+    (the backfill's ids when it is given --gundam)."""
+    out = {}
+    for p in (catalog or {}).get("products") or []:
+        tcg = p.get("tcgplayer") if isinstance(p, dict) else None
+        if isinstance(tcg, dict) and isinstance(p.get("id"), str) and isinstance(tcg.get("productId"), int):
+            out[f"gundam:{p['id']}"] = tcg["productId"]
     return out
 
 
@@ -468,6 +526,33 @@ def _extract_magic(archive: Path, dest: Path) -> None:
         z.extract(path=dest, targets=names)
 
 
+def _read_category(cat: Path, wanted: set, found: dict) -> None:
+    """Add to `found` (product id -> [(not Normal, marketPrice)]) the rows of
+    the wanted ids in one category folder of price files,
+    <cat>/<groupId>/prices. Symlinks are skipped."""
+    for group in cat.iterdir():
+        f = group / "prices"
+        if group.is_symlink() or f.is_symlink() or not f.is_file():
+            continue
+        doc = json.loads(f.read_text(encoding="utf-8"))
+        for row in (doc.get("results") or []) if isinstance(doc, dict) else []:
+            pid = row.get("productId") if isinstance(row, dict) else None
+            if pid not in wanted:
+                continue
+            found.setdefault(pid, []).append(
+                (row.get("subTypeName") != "Normal", _price(row.get("marketPrice"))))
+
+
+def _market_of(found: dict) -> dict:
+    """product id -> marketPrice from _read_category's rows: the 'Normal'
+    row's when it has one, else the first priced row's, else None."""
+    out = {}
+    for pid, rows in found.items():
+        priced = sorted((not_normal, i, mp) for i, (not_normal, mp) in enumerate(rows) if mp is not None)
+        out[pid] = priced[0][2] if priced else None
+    return out
+
+
 def read_market_prices(archive: Path, wanted: set) -> dict:
     """product id -> marketPrice (None when TCGplayer had none) for the
     wanted ids in one archive. Prefers the 'Normal' row of a product."""
@@ -479,43 +564,57 @@ def read_market_prices(archive: Path, wanted: set) -> dict:
             cat = day_dir / MAGIC_CATEGORY
             if day_dir.is_symlink() or not cat.is_dir() or cat.is_symlink():
                 continue
-            for group in cat.iterdir():
-                f = group / "prices"
-                if group.is_symlink() or f.is_symlink() or not f.is_file():
-                    continue
-                doc = json.loads(f.read_text(encoding="utf-8"))
-                for row in (doc.get("results") or []) if isinstance(doc, dict) else []:
-                    pid = row.get("productId") if isinstance(row, dict) else None
-                    if pid not in wanted:
-                        continue
-                    found.setdefault(pid, []).append(
-                        (row.get("subTypeName") != "Normal", _price(row.get("marketPrice"))))
+            _read_category(cat, wanted, found)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    return _market_of(found)
+
+
+def extracted_on_disk(edir: Path, category: str) -> dict:
+    """archive date (ISO) -> folder, for the folders DIR/<YYYY-MM-DD> that
+    hold a <category> folder of price files extracted from that day's
+    archive (DIR/<day>/<category>/<groupId>/prices)."""
     out = {}
-    for pid, rows in found.items():
-        priced = sorted((not_normal, i, mp) for i, (not_normal, mp) in enumerate(rows) if mp is not None)
-        out[pid] = priced[0][2] if priced else None
+    for f in edir.iterdir():
+        cat = f / category
+        if _day(f.name) and f.is_dir() and not f.is_symlink() and cat.is_dir() and not cat.is_symlink():
+            out[f.name] = f
     return out
 
 
+def read_extracted_prices(day_dir: Path, wanted: set, category: str) -> dict:
+    """read_market_prices for one day of extracted price files (the folder
+    extracted_on_disk gives), category `category`."""
+    found: dict = {}
+    _read_category(day_dir / category, wanted, found)
+    return _market_of(found)
+
+
 def backfill(adir: Path, out: Path, prices: dict, decks, first: str = FIRST_ARCHIVE,
-             last: str | None = None, workers: int = 4) -> dict:
+             last: str | None = None, workers: int = 4, ids: dict | None = None,
+             extracted: bool = False, category: str = MAGIC_CATEGORY) -> dict:
     """Build the weekly series from the archives in `adir`, keep the points
     the existing `out` file holds outside the rebuilt range (before `first`,
     and after the last archive: the daily run's), write `out` and return a
-    report."""
+    report. The series built are those of prices.json's products, or of
+    `ids` (series key -> product id, gundam_product_ids) when given; every
+    other series of `out` is kept as it is. With `extracted`, `adir` holds
+    price files already extracted from the archives (extracted_on_disk,
+    category `category`) instead of the 7z archives."""
     t0 = time.monotonic()
-    ids = product_ids(prices, decks)
+    ids = product_ids(prices, decks) if ids is None else ids
     wanted = set(ids.values())
-    available = archives_on_disk(adir)
+    available = extracted_on_disk(adir, category) if extracted else archives_on_disk(adir)
     if not available:
-        raise SystemExit(f"no prices-YYYY-MM-DD.ppmd.7z archives in {adir}")
+        raise SystemExit(f"no extracted price folders <YYYY-MM-DD>/{category} in {adir}" if extracted
+                         else f"no prices-YYYY-MM-DD.ppmd.7z archives in {adir}")
     last = last or max(available)
     plan, missing = weekly_plan(available, first, last)
 
     def one(item):
         target, d = item
+        if extracted:
+            return target, d, read_extracted_prices(available[d], wanted, category)
         return target, d, read_market_prices(available[d], wanted)
 
     points: dict = {k: [] for k in ids}
@@ -569,7 +668,15 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Long TCGplayer price history (history_long.json).")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("backfill", help="build history_long.json from TCGCSV archives on disk (no download)")
-    b.add_argument("--archives", required=True, type=Path, help="folder of prices-YYYY-MM-DD.ppmd.7z files")
+    src = b.add_mutually_exclusive_group(required=True)
+    src.add_argument("--archives", type=Path, help="folder of prices-YYYY-MM-DD.ppmd.7z files")
+    src.add_argument("--extracted", type=Path,
+                     help="folder of price files extracted from those archives: <YYYY-MM-DD>/<category>/<groupId>/prices")
+    b.add_argument("--category", default=MAGIC_CATEGORY,
+                   help=f"TCGplayer category of --extracted (default %(default)s, Magic; "
+                        f"{GUNDAM_CATEGORY} is the Gundam Card Game)")
+    b.add_argument("--gundam", type=Path, default=None,
+                   help="gundam.json: build the series of its products instead of those prices.json names")
     b.add_argument("--out", required=True, type=Path, help="history_long.json to write")
     b.add_argument("--prices", type=Path, default=here / "prices.json", help="prices.json for the product ids")
     b.add_argument("--decks", type=Path, default=here / "decks.json", help="decks.json for current deck ids")
@@ -577,9 +684,16 @@ def main(argv=None) -> int:
     b.add_argument("--last", default=None, help="last target date (default: latest archive on disk)")
     b.add_argument("--workers", type=int, default=4, help="archives read at once (default %(default)s)")
     a = ap.parse_args(argv)
+    if a.archives is not None and (a.gundam is not None or str(a.category) != MAGIC_CATEGORY):
+        # The 7z reader extracts the Magic category only: a Gundam backfill
+        # from it would silently add no point.
+        ap.error("--gundam and --category need --extracted: --archives reads Magic (category 1) only")
     prices = json.loads(a.prices.read_text(encoding="utf-8"))
     decks = json.loads(a.decks.read_text(encoding="utf-8"))
-    report = backfill(a.archives.expanduser(), a.out, prices, decks, a.first, a.last, a.workers)
+    ids = gundam_product_ids(json.loads(a.gundam.read_text(encoding="utf-8"))) if a.gundam else None
+    adir = (a.extracted or a.archives).expanduser()
+    report = backfill(adir, a.out, prices, decks, a.first, a.last, a.workers, ids=ids,
+                      extracted=a.extracted is not None, category=str(a.category))
     print(json.dumps(report, indent=1))
     return 0
 

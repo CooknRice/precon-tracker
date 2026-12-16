@@ -560,6 +560,37 @@
           ]
         }
       }
+    },
+    "gundam": {
+      "type": "object",
+      "description": "Gundam Card Game (gundam.py, the catalog in gundam.json): every catalog product's sealed TCGplayer price, and the singles value of every deck with a verified decklist. US prices from TCGplayer only; there is no Card Kingdom side and no sell figure.",
+      "required": [
+        "products",
+        "crack"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "products": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^gundam-[a-z0-9]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/gundam_product"
+          },
+          "description": "One entry per gundam.json product, keyed by its id, in catalog order."
+        },
+        "crack": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^gundam-[a-z0-9]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/gundam_crack"
+          },
+          "description": "Singles value per deck with a verified decklist (gundam.json decklist); a deck without one has no entry."
+        }
+      }
     }
   },
   "definitions": {
@@ -638,6 +669,199 @@
               "type": "number"
             }
           }
+        }
+      }
+    },
+    "gundam_product": {
+      "type": "object",
+      "required": [
+        "price",
+        "price_low",
+        "price_market",
+        "price_source",
+        "url",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "price": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The price a buyer can pay at TCGplayer, by the rule of the Magic side (scrape_prices.tcg_pay_price): Market, or the lowest listing when Market sits below every listing or there is no Market. Null unless status is ok."
+        },
+        "price_low": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Lowest current TCGplayer listing."
+        },
+        "price_market": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "TCGplayer Market price (recent completed sales). The history records this one."
+        },
+        "price_source": {
+          "enum": [
+            "Market",
+            "Lowest listing",
+            null
+          ],
+          "description": "Which figure price is."
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://www\\.tcgplayer\\.com/product/[0-9]+$",
+          "description": "The sealed product's TCGplayer page."
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "no-price",
+            "unavailable"
+          ],
+          "description": "ok: priced; no-price: TCGplayer lists neither a Market price nor a listing; unavailable: TCGCSV could not be read and nothing recent enough could be kept."
+        },
+        "carried_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}",
+          "description": "Set only when this run could not read the product's TCGCSV group: the value is the previous run's, fetched at this time (at most 3 days before updated_at)."
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "price": {
+            "type": "number"
+          },
+          "price_source": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "price": {
+            "type": "null"
+          },
+          "price_source": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "gundam_crack": {
+      "type": "object",
+      "required": [
+        "tcg",
+        "card_count",
+        "priced",
+        "missing",
+        "top_cards",
+        "levels",
+        "types",
+        "colors"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tcg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Singles total at TCGplayer Market. Null when fewer than 90% of the deck's card copies have a price (scrape_prices.VENDOR_MIN_COVERAGE)."
+        },
+        "card_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Card copies in the decklist (50)."
+        },
+        "priced": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Card copies with a price."
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Card copies with no price."
+        },
+        "top_cards": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "price"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "price": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "description": "The dearest priced cards of the deck, one copy's price, dearest first."
+        },
+        "levels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Card copies per card level, levels in number order (the level curve)."
+        },
+        "types": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Card copies per card type (Unit, Pilot, Command, Base)."
+        },
+        "colors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Card copies per colour, in Bandai's colour names."
+        },
+        "cards_file": {
+          "type": "string",
+          "pattern": "^cards/gundam/gundam-[a-z0-9]+\\.json$",
+          "description": "The deck's card list (every card with its price); absent when there is none."
+        },
+        "carried_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}",
+          "description": "Set only when this run could not read the product's TCGCSV group: the value is the previous run's, fetched at this time (at most 3 days before updated_at)."
         }
       }
     }

@@ -1,14 +1,17 @@
 # Price Data Sources: what we use, what we rejected, and why
 
-A record of where MTG Tracker's numbers come from, how each one is computed,
+A record of where Precon Tracker's numbers come from, how each one is computed,
 and which sources were evaluated and deliberately **not** adopted. Written so
 these decisions don't get relitigated.
 
-Last reviewed: **2026-11-28** (premium editions: the 20 Collector's Edition
+Last reviewed: **2026-12-16** (the Gundam Card Game: 14 starter decks and
+8 booster boxes from TCGCSV and Bandai, see
+[Gundam Card Game](#gundam-card-game-gundamjson)). Earlier reviews:
+2026-11-28 (premium editions: the 20 Collector's Edition
 decks, their five cases and displays, the Limit Break Game Edition, and the
 vendor coverage rule for singles totals; see
-[Premium editions](#premium-editions-collectors-and-game-editions)). The
-review before was 2026-11-15 (the next updates: price outlier guard, Card
+[Premium editions](#premium-editions-collectors-and-game-editions)),
+2026-11-15 (the next updates: price outlier guard, Card
 Kingdom sealed offers, new cards and Game Changers, box EV spread, the card to
 box index and the weekly history since 2024), and before that 2026-10-30
 (after the audit fix round and the Star Trek preorders, see
@@ -26,6 +29,7 @@ box index and the weekly history since 2024), and before that 2026-10-30
 | **[ScryCheck](https://scrycheck.com/precons)** | Power score and bracket per deck | Hand entered in `decks.json`; the scraper never calls it |
 | **Wizards of the Coast** | Product names, release dates, recent MSRPs, face commanders; the Comprehensive Rules behind the keyword glossary; the Commander Game Changers list | Hand entered in `decks.json` from Wizards product pages, buyers guides and decklists; `keywords.json` written by hand from the rules; Game Changers read from MTGJSON, which carries Wizards' list |
 | **[Scryfall](https://scryfall.com/)** image server | Card images in the card lists | The page links `cards.scryfall.io` directly when a card list is opened; the scraper never calls Scryfall |
+| **TCGplayer** Gundam Card Game (via TCGCSV) and **Bandai** | Gundam starter deck and booster box prices, card details and prices of the verified decklists, weekly history since 2025; product names, release dates and MSRPs | TCGCSV category 86 as above; Bandai's English product pages entered by hand in `gundam.json` (see [Gundam Card Game](#gundam-card-game-gundamjson)) |
 
 Only TCGplayer and Card Kingdom are price **vendors** (places the page sends
 you to buy). Zulus Games and Mana Pool were removed on 2026-10-07 for terms
@@ -33,7 +37,8 @@ reasons, and Amazon was never added (see [Evaluated and rejected](#evaluated-and
 
 The scraper (`scrape_prices.py`) runs once a day in GitHub Actions at 01:23 UTC
 and writes `prices.json`, `prices_history.json`, `cards_index.json`, the
-card lists in `cards/` (see [Card lists and pull odds](#card-lists-and-pull-odds)),
+card lists in `cards/` (see [Card lists and pull odds](#card-lists-and-pull-odds);
+the Gundam ones in `cards/gundam`, see [Gundam Card Game](#gundam-card-game-gundamjson)),
 `box_index.json` (see [Card to box index](#card-to-box-index-box_indexjson)) and,
 once a week per product, `history_long.json` (see
 [Long price history](#long-price-history-history_longjson)). It
@@ -845,8 +850,10 @@ history: its pricelist only ever gives today's prices.
   (about 72 downloads in), later downloads ran 10 s apart. Products are
   matched by their current TCGplayer product id from `prices.json`.
 - **Format**: `{"schema":1, "source": ..., "series": {"deck:<id>": [[date,
-  price], ...], "box:<set>::<type>": [...], "bundle:<id>": [...]}}`, one
-  series per line, keys sorted, dates ascending, prices in dollars to cents.
+  price], ...], "box:<set>::<type>": [...], "bundle:<id>": [...],
+  "gundam:<id>": [...]}}`, one series per line, keys sorted, dates
+  ascending, prices in dollars to cents. The Gundam series are described
+  under [Gundam Card Game](#gundam-card-game-gundamjson).
   226 series and 26,447 points on 2026-11-15: about 573 KB raw, 134 KB
   gzipped. It grows by about 4.9 KB a week. The page loads it only when a
   chart opens.
@@ -891,6 +898,153 @@ history: its pricelist only ever gives today's prices.
   (2024-02-08 to 2026-11-26, no download) and wrote 60 weekly points from
   2025-10-10 (presale) to 2026-11-27; the other 251 series stayed byte
   identical.
+
+---
+
+## Gundam Card Game (`gundam.json`)
+
+Added 2026-12-16. Beside the Magic precons, the tracker prices the English
+Gundam Card Game: the 14 starter decks (ST01 to ST14, of which ST09 is an
+Ultimate Deck) and 8 booster boxes (GD01 to GD07, and the extra booster
+EB01). The page switches between Magic and Gundam; this section covers the
+data. Phase 5 of the scraper (`gundam.py`) does the work.
+
+- **Sources**: TCGplayer only, through [TCGCSV](https://tcgcsv.com/)
+  category 86 (the same free mirror and access as for Magic, see
+  [TCGplayer (via TCGCSV)](#tcgplayer-via-tcgcsv)), and Bandai's English
+  product pages ([gundam-gcg.com/en/products](https://www.gundam-gcg.com/en/products/))
+  for names, release dates and MSRPs. Card Kingdom sells no Gundam product
+  (its sealed and singles pricelists hold none: the copies of 2026-11-14
+  and 2026-12-02 checked on 2026-12-16), so Gundam has no Card Kingdom
+  price, no buylist and no sell figure. US prices only.
+- **Catalog**: `gundam.json`, kept by hand and checked by
+  `gundam.schema.json` and the catalog tests before every scrape. Each
+  product has `id` (`gundam-` plus the code in lower case), `code`, `kind`
+  (`starter`, `ultimate` or `box`), Bandai's `name` and `releaseDate`,
+  `msrpSource` (the product's Bandai page, required), its MSRP once Bandai
+  publishes one (a deck's `msrp`; a box's `packs` and `packMsrp`, the box
+  MSRP being packs times packMsrp; left out until then, and the page then
+  shows no MSRP figures), a deck's `colors` in Bandai's names and order (Blue, Green, Red,
+  White, Purple), `tcgplayer` (`groupId`, `productId`) and, where
+  verified, a `decklist`. Newest release first, decks before boxes of the
+  same day. Left out for now: Edition Beta (group 24193), the SC01 Deck
+  Build Box (24767), promos and tokens. Bandai's list also shows ST15
+  Unicorn Awakening (2027-04-16, $39.99) and EB02 Cosmic Crisis
+  (2027-02-26); neither has a TCGCSV group yet.
+- **MSRPs** (Bandai's English pages, read 2026-12-16): ST01 to ST04
+  $11.99; ST05 to ST08 and ST10 to ST14 $15.99; ST09 Destiny Ignition
+  $39.99 (a 50 card deck, 22 extra cards and 6 dice); a booster pack $4.99
+  in every set, EB01 included. Bandai's English pages give no pack count
+  per box: 24 is the count US retailer listings give (Target for the GD01
+  box; Miniature Market, Toywiz and Total Cards for EB01). The Asia
+  English pages describe other packs (6 cards plus 1) and are not used.
+- **Decklists and counts**: Bandai publishes no per card counts. A deck
+  gets a `decklist` only when two independent community decklists agree on
+  every count, add up to 50 and match Bandai's kinds by rarity (2 Legend
+  Rare and 14 Common where Bandai prints the block, TCGplayer's rarities
+  otherwise). 13 of the 14 starters are verified, checked 2026-12-16: ST01
+  to ST04 from Gamepedia and Cardsrealm, the others from exburst.dev, the
+  wikiwiki.jp fan wiki (with its Bandai style count graphics), Gamepedia
+  and Cardsrealm; each deck's `sources` lists the pages. ST05 to ST08 each
+  hold one reprint from an earlier starter (ST01-014, ST03-013, ST05-014,
+  ST02-014), which TCGplayer lists as a product of the newer deck's group.
+  ST10's own Resource, EX Base and EX Resource cards (R-041, EXB-003,
+  EXR-003) sit outside the 50 and are left out. ST09 has no decklist: its
+  72 cards make two legal 50 card decks (Purple plus Red, or Purple plus
+  White) and which one ships ready to play is not confirmed, so it gets
+  its price and history only; its `colors` are those of every card it
+  ships.
+- **Sealed prices** (`prices.json` `gundam.products[id]`): `price`,
+  `price_low`, `price_market`, `price_source`, `url`, `status`. `price`
+  is what a buyer pays, by the Magic rule (`tcg_pay_price`): TCGplayer
+  Market, or the lowest listing when Market sits below every listing or
+  there is no Market; `price_source` says which (`Market` or
+  `Lowest listing`). `price_market` and `price_low` are TCGplayer's own
+  two figures; Mid is not used. `status` is `ok`, `no-price` (TCGplayer
+  has neither figure) or `unavailable` (the group could not be read and
+  nothing recent enough could be kept). `url` is
+  `https://www.tcgplayer.com/product/<productId>`. On 2026-12-16 all 22
+  were priced, ST03 at its lowest listing ($53.00, Market $52.27).
+- **Singles value and card lists**: each deck with a decklist gets
+  `gundam.crack[id]` (`tcg`, `card_count`, `priced`, `missing`,
+  `top_cards`, `levels`, `types`, `colors`, `cards_file`) and
+  `cards/gundam/<id>.json`. A card number is its base printing (a rarity
+  without "+"; LR+, C+ and the like are parallel prints, never in a
+  starter deck), looked up in the deck's own TCGplayer group first, else
+  in the group of the card's set. Its price is that product's TCGplayer
+  Market price (Normal or Holofoil, whichever the printing has); a card
+  without one is unpriced. `tcg` is the sum only when the priced copies
+  are at least 90% of the deck (the Magic vendor coverage rule).
+  `top_cards` are the four dearest cards; `levels`, `types` and `colors`
+  count copies (the level curve and the deck's make up). The card file
+  has the header keys `product_id`, `name`, `code`, `updated_at`,
+  `sources` (the decklist's) and `totals` (`tcg`), then one card per line
+  (`number`, `name`, `type`, `color`, `level`, `cost`, `ap`, `hp` as
+  TCGplayer gives them or null, `rarity`, `qty`, `tcg_id`, `bandai`: the
+  card's Bandai page), then the parallel price lines (`[tcg]` per card),
+  like the Magic card lists.
+- **Images and card text**: Bandai's card images carry a SAMPLE watermark
+  and Bandai's site forbids copying its images and text, so the site shows
+  no Gundam card image and no rules text. Each card row links to Bandai's
+  card page (`https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=<number>`)
+  and to its TCGplayer product. The details a row keeps (name, type,
+  colour, level, cost, AP, HP, rarity) are TCGplayer catalog fields read
+  through TCGCSV.
+- **Daily history**: `prices_history.json` `gundam` holds one series per
+  product under the deck rules: `{date, tcg, best}` with TCGplayer Market
+  only, 90 days plus a carry in entry, an entry only when the price
+  changes, and a bare `{date}` once TCGplayer has no price at all. A
+  carried or unavailable product, or a day with only a lowest listing,
+  adds nothing. After the trim a series is cleaned again, so a bare
+  `{date}` never opens it and a series of markers only goes (what the next
+  load does to a Magic deck series).
+- **Weekly history**: `history_long.json` `"gundam:<id>"`, one Market
+  point a week dated archive day plus one, like the Magic series. It was
+  backfilled once on 2026-12-16 from the Gundam price files of the 95
+  stored weekly TCGCSV archives (2025-02-06 to 2026-11-26, extracted once
+  into `~/precon-tracker-backups/next-updates/gundam/archive86`; nothing
+  downloaded): 21 series and 1,035 points (GD07 had no Market price yet),
+  every point checked against its archive file, the Magic series byte
+  identical. Command: `python3 -I history_long.py backfill --extracted
+  <that folder> --category 86 --gundam gundam.json --first 2025-02-06 --out
+  history_long.json`. The daily run extends the series like the Magic
+  ones; as no archive after 2026-11-26 is stored, their first daily point
+  comes after a gap of about three weeks.
+- **The run**: Phase 5 comes after every Magic phase and card list, so it
+  never takes run time from them. It reads the prices of every catalog
+  group and the products of the groups that hold decklist cards, one
+  request a second (35 requests on 2026-12-16). A group that cannot be
+  read keeps its products' previous values (`carried_from`, at most 3
+  days), then they are `unavailable`; a deck keeps its previous singles
+  value and card file the same way. If `gundam.py` itself fails, or its
+  block holds a value `prices.json` cannot carry, `gundam_fallback` in the
+  scraper (which needs no `gundam.py`) leaves exactly that outage result,
+  reading `gundam.json` with plain JSON, and deletes the card files the
+  written block no longer points at. No `gundam.json` turns Gundam off:
+  its prices block, daily and weekly series and card files go. An
+  unreadable one keeps the previous Gundam data, with warnings. A TCGCSV
+  price of $100,000 or more is a placeholder listing and reads as no
+  price. No Magic output changes: two offline runs of the scraper on the
+  same inputs, before and after this change, wrote identical Magic files,
+  and so did every Gundam failure tried (TCGCSV's Gundam data down, a
+  broken `gundam.py` for 1, 4 and 30 days, a missing or broken catalog,
+  placeholder and overflowing prices, a colour edit).
+- **Checks**: the catalog tests (schema, ids, kinds, `msrpSource` and any
+  MSRP, decklists of 50 unique numbers with two sources, colours); the
+  `gundam` block's schema, price rule and urls; card files lined up with
+  their price lines and adding up to their entries, holding the catalog
+  decklist, with the catalog colours; history keys and values against the
+  live prices; the weekly series; plain text. They are strict in plain
+  mode, in `validate.yml` (`--catalog`, `--pending-scrape`) and under
+  pytest. A Gundam check never fails the Magic commit or stops the scrape:
+  with `--gundam-advisory` a failing Gundam check is a `::warning::`;
+  `--gate` implies it, and the scrape job passes it to its `--catalog`
+  step. Checks of files Magic shares (the `prices.json` schema, the weekly
+  history, the plain text check, the drift check against the last run)
+  are split, so the Magic part stays strict and never reads Gundam data
+  or `gundam.json`. Under 75% of the products priced this run only warns
+  (`gate_gundam_coverage`), and a sealed price outside 0.1 to 25 times its
+  MSRP is a note.
 
 ---
 
@@ -944,6 +1098,10 @@ history: its pricelist only ever gives today's prices.
   runs.
 - **No non finite numbers**: upstream values that are not finite count as
   missing, and every writer uses `allow_nan=False`.
+- **Gundam apart**: the Gundam phase runs last, under its own circuit
+  breaker and the same budget, and a failure there keeps the previous
+  Gundam values without changing any Magic output (see
+  [Gundam Card Game](#gundam-card-game-gundamjson)).
 
 ### CI checks
 
@@ -1009,8 +1167,16 @@ history: its pricelist only ever gives today's prices.
   (above); each deck
   profile matches its card list; `box_index.json` matches the box files' odds
   and copies exactly as the scraper merges them; `history_long.json` keys are tracked
-  decks, tracked box sets or bundle ids, with dates ascending at least 6 days
-  apart from 2024-02-09 on and prices in cents.
+  decks, tracked box sets, bundle ids or Gundam products of `gundam.json`,
+  with dates ascending at least 6 days apart from 2024-02-09 on and prices
+  in cents.
+- Gundam checks (catalog tests in `--catalog`, data tests in every data
+  mode): see [Gundam Card Game](#gundam-card-game-gundamjson). In the
+  scrape job they are advisory (`--catalog --gundam-advisory`, and
+  `--gate`, which implies it): a failing Gundam check is a `::warning::`
+  on the run summary and the Magic data is committed anyway. Everywhere
+  else they are strict. The commit job accepts `cards/gundam/<id>.json`
+  card lists under the same rules as `cards/decks`.
 - `validate.yml` runs on every push to main and every pull request without
   scraping: catalog checks, data tests in `--pending-scrape` mode (where
   data written before a newer field existed, such as Card Kingdom offer
@@ -1020,9 +1186,10 @@ history: its pricelist only ever gives today's prices.
   check of the page script, `sw.js` and the manifest. It is the fast signal
   after a hand edit; a stale CSP hash fails it.
 - Local modes of `test_data_integrity.py`: plain (committed data, offline),
-  `--catalog`, `--pending-scrape` (after editing `decks.json`, before a
-  scrape), `--page`, `--gate [--previous DIR]`, and `--root DIR`. Floors and
-  bands are documented at the top of the file.
+  `--catalog`, `--pending-scrape` (after editing `decks.json` or
+  `gundam.json`, before a scrape), `--page`, `--gate [--previous DIR]`,
+  `--gundam-advisory` (Gundam checks only warn) and `--root DIR`. Floors
+  and bands are documented at the top of the file.
 - `requirements.txt` is an exact, hashed lock (its header says how to update
   it), installed with `--require-hashes` on Python 3.12. `certifi` is pinned
   at 2026.10.19 or later because older bundles still trust the compromised
