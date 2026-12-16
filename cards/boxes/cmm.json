@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Commander Masters",
 "code":"CMM",
-"updated_at":"2026-12-15T20:27:06.787938+00:00",
+"updated_at":"2026-12-16T12:34:12.964603+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":24,"pack_size":20.0,"ev":554.73,"sources":["CMM"],"unresolved":0,"spread":{"boxes":10000,"mean":555.51,"p10":407.44,"p25":467.68,"p50":544.29,"p75":631.69,"p90":717.33,"bins":{"start":200.0,"width":50.0,"counts":[2,35,214,609,1149,1492,1660,1535,1215,870,561,312,178,88,53,17,4,5,0,1]}}},"collector":{"label":"Collector Booster Box","packs":4,"pack_size":15.0,"ev":369.48,"sources":["CMM"],"unresolved":0,"spread":{"boxes":10000,"mean":370.48,"p10":229.23,"p25":275.05,"p50":346.27,"p75":432.38,"p90":529.41,"bins":{"start":100.0,"width":50.0,"counts":[27,372,1216,1771,1723,1593,1163,789,528,305,174,94,33,22,19,36,41,29,19,46]}}}},
-"fetched":{"CMM":"2026-12-15"},
+"fetched":{"CMM":"2026-12-16"},
 "cards":[
 {"uuid":"1c8d3f82-7b94-5fc0-80d5-60a8d6363bfc","name":"The Prismatic Piper","type":"Legendary Creature — Shapeshifter","mana":"{5}","mv":5,"colors":[],"rarity":"special","set":"CMM","num":"1","img":"c78c2713-39e7-4a6e-a132-027099a89665","text":"If The Prismatic Piper is your commander, choose a color before the game begins. The Prismatic Piper is the chosen color.\nPartner (You can have two commanders if both have partner.)","keywords":["Partner"],"tcg_id":"503412","finishes":["nonfoil"],"odds":{"draft":{"nonfoil":{"pack":0.166667,"copies":0.166667}}}},
 {"uuid":"eb6d32be-f67d-5e7e-86ad-a118ef00c49b","name":"Kozilek, the Great Distortion","type":"Legendary Creature — Eldrazi","mana":"{8}{C}{C}","mv":10,"colors":[],"rarity":"mythic","set":"CMM","num":"2","img":"c41554e7-2a07-4cc7-b01b-44deed08e588","text":"When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the difference.\nMenace\nDiscard a card with mana value X: Counter target spell with mana value X.","keywords":["Menace"],"tcg_id":"503378","finishes":["nonfoil","foil"],"odds":{"draft":{"nonfoil":{"pack":0.00524934,"copies":0.00524934},"foil":{"pack":0.000952381,"copies":0.000952381}},"collector":{"foil":{"pack":0.00327869,"copies":0.00327869}}}},

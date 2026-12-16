@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Tarkir: Dragonstorm",
 "code":"TDM",
-"updated_at":"2026-12-15T20:27:06.787938+00:00",
+"updated_at":"2026-12-16T12:34:12.964603+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":106.88,"sources":["SPG","TDM"],"unresolved":0,"spread":{"boxes":10000,"mean":106.97,"p10":47.0,"p25":68.36,"p50":99.67,"p75":137.22,"p90":177.43,"bins":{"start":0.0,"width":20.0,"counts":[23,534,1316,1569,1582,1473,1127,861,567,390,249,154,80,45,16,9,2,2,0,1]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":367.1,"sources":["SPG","TDC","TDM"],"unresolved":0,"spread":{"boxes":10000,"mean":365.21,"p10":186.45,"p25":234.05,"p50":305.92,"p75":413.01,"p90":652.36,"bins":{"start":0.0,"width":100.0,"counts":[13,1387,3414,2469,997,457,475,326,212,108,56,36,23,8,4,0,1,2,0,12]}}}},
-"fetched":{"SPG":"2026-12-11","TDC":"2026-12-09","TDM":"2026-12-15"},
+"fetched":{"SPG":"2026-12-11","TDC":"2026-12-09","TDM":"2026-12-16"},
 "cards":[
 {"uuid":"9492d0fa-b7d6-572f-93e2-5977a5e76c2e","name":"Eerie Ultimatum","type":"Sorcery","mana":"{W}{W}{B}{B}{B}{G}{G}","mv":7,"colors":["W","B","G"],"rarity":"mythic","set":"SPG","num":"104","img":"5dca6cae-b357-4ce5-a913-f4ff9cf032ed","text":"Return any number of permanent cards with different names from your graveyard to the battlefield.","keywords":[],"tcg_id":"623920","finishes":["nonfoil","foil"],"odds":{"play":{"nonfoil":{"pack":0.0015625,"copies":0.0015625}},"collector":{"foil":{"pack":0.0059988,"copies":0.0059988}}}},
 {"uuid":"a21507c7-1a2c-5e19-a7bd-247c01c0d6ad","name":"Emergent Ultimatum","type":"Sorcery","mana":"{B}{B}{G}{G}{G}{U}{U}","mv":7,"colors":["U","B","G"],"rarity":"mythic","set":"SPG","num":"105","img":"66cc9980-be00-4351-b0d5-082a5a402a2a","text":"Search your library for up to three monocolored cards with different names and exile them. An opponent chooses one of those cards. Shuffle that card into your library. You may cast the other cards without paying their mana costs. Exile Emergent Ultimatum.","keywords":[],"tcg_id":"623922","finishes":["nonfoil","foil"],"odds":{"play":{"nonfoil":{"pack":0.0015625,"copies":0.0015625}},"collector":{"foil":{"pack":0.0059988,"copies":0.0059988}}}},

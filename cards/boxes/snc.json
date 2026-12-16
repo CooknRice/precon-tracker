@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Streets of New Capenna",
 "code":"SNC",
-"updated_at":"2026-12-15T20:27:06.787938+00:00",
+"updated_at":"2026-12-16T12:34:12.964603+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":82.59,"sources":["SNC"],"unresolved":0,"spread":{"boxes":10000,"mean":82.68,"p10":49.11,"p25":62.97,"p50":80.23,"p75":100.27,"p90":119.22,"bins":{"start":0.0,"width":10.0,"counts":[1,24,91,319,641,1059,1332,1507,1373,1126,910,662,403,242,161,78,34,20,8,9]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":169.95,"sources":["NCC","SNC"],"unresolved":0,"spread":{"boxes":10000,"mean":169.88,"p10":116.98,"p25":139.13,"p50":166.66,"p75":197.83,"p90":226.4,"bins":{"start":20.0,"width":20.0,"counts":[1,6,48,313,782,1426,1782,1817,1475,1078,655,340,171,66,31,7,1,1,0,0]}}}},
-"fetched":{"NCC":"2026-12-10","SNC":"2026-12-15"},
+"fetched":{"NCC":"2026-12-10","SNC":"2026-12-16"},
 "cards":[
 {"uuid":"32b4d9a6-2686-5212-9f56-a722f0608319","name":"Bennie Bracks, Zoologist","type":"Legendary Creature — Elf Druid","mana":"{3}{W}","mv":4,"colors":["W"],"rarity":"mythic","set":"NCC","num":"94","img":"10d2df76-a495-48be-9f86-3f4ddd2ad3dd","text":"Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nAt the beginning of each end step, if you created a token this turn, draw a card.","keywords":["Convoke"],"tcg_id":"268977","finishes":["nonfoil","foil"],"odds":{"collector":{"nonfoil":{"pack":0.00581395,"copies":0.00581395},"foil":{"pack":0.00505123,"copies":0.00505123}}}},
 {"uuid":"221a1754-7d31-5c23-ae19-78775e7a81dc","name":"Tenuous Truce","type":"Enchantment — Aura","mana":"{1}{W}","mv":2,"colors":["W"],"rarity":"rare","set":"NCC","num":"95","img":"97de1297-2e0b-43a5-8b80-5b57d222e9f0","text":"Enchant opponent\nAt the beginning of enchanted opponent's end step, you and that player each draw a card.\nWhen you attack enchanted opponent or a planeswalker they control or when they attack you or a planeswalker you control, sacrifice this Aura.","keywords":["Enchant"],"tcg_id":"268979","finishes":["nonfoil","foil"],"odds":{"collector":{"nonfoil":{"pack":0.0116279,"copies":0.0116279},"foil":{"pack":0.0101025,"copies":0.0101025}}}},
