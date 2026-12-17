@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Wilds of Eldraine",
 "code":"WOE",
-"updated_at":"2026-12-16T23:08:50.124659+00:00",
+"updated_at":"2026-12-17T07:25:24.160830+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":256.67,"sources":["WOE","WOT"],"unresolved":0,"spread":{"boxes":10000,"mean":258.01,"p10":150.8,"p25":187.42,"p50":237.28,"p75":304.91,"p90":395.55,"bins":{"start":50.0,"width":50.0,"counts":[69,907,2144,2444,1786,1078,620,416,251,118,75,35,31,10,3,5,4,3,0,1]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":419.4,"sources":["WOC","WOE","WOT"],"unresolved":0,"spread":{"boxes":10000,"mean":416.57,"p10":219.22,"p25":265.03,"p50":336.46,"p75":444.64,"p90":625.41,"bins":{"start":0.0,"width":200.0,"counts":[616,6068,2202,627,184,29,8,1,6,95,48,90,18,5,1,0,0,1,0,1]}}}},
-"fetched":{"WOC":"2026-12-12","WOE":"2026-12-16","WOT":"2026-12-09"},
+"fetched":{"WOC":"2026-12-12","WOE":"2026-12-17","WOT":"2026-12-09"},
 "cards":[
 {"uuid":"6f54f30d-3c55-5361-a3ad-b00de8377b63","name":"Court of Ardenvale","type":"Enchantment","mana":"{2}{W}{W}","mv":4,"colors":["W"],"rarity":"rare","set":"WOC","num":"29","img":"af7f7659-1f20-45b6-bcd2-21879beb7849","text":"When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, return target permanent card with mana value 3 or less from your graveyard to your hand. If you're the monarch, return that permanent card to the battlefield instead.","keywords":[],"tcg_id":"513404","finishes":["nonfoil","foil"],"odds":{"collector":{"nonfoil":{"pack":0.0122603,"copies":0.0122603},"foil":{"pack":0.0116667,"copies":0.0116667}}}},
 {"uuid":"263efbed-f94a-546e-9911-3e134fb8654a","name":"Court of Vantress","type":"Enchantment","mana":"{2}{U}{U}","mv":4,"colors":["U"],"rarity":"rare","set":"WOC","num":"30","img":"0a4cb69a-4ca6-43ac-9b8a-78e968c19293","text":"When this enchantment enters, you become the monarch.\nAt the beginning of your upkeep, choose up to one other target enchantment or artifact. If you're the monarch, you may create a token that's a copy of it. If you're not the monarch, you may have this enchantment become a copy of it, except it has this ability.","keywords":[],"tcg_id":"513406","finishes":["nonfoil","foil"],"odds":{"collector":{"nonfoil":{"pack":0.0122603,"copies":0.0122603},"foil":{"pack":0.0116667,"copies":0.0116667}}}},

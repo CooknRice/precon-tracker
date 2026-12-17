@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Adventures in the Forgotten Realms",
 "code":"AFR",
-"updated_at":"2026-12-16T23:08:50.124659+00:00",
+"updated_at":"2026-12-17T07:25:24.160830+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":36,"pack_size":15.0,"ev":106.37,"sources":["AFR"],"unresolved":0,"spread":{"boxes":10000,"mean":105.79,"p10":64.61,"p25":78.42,"p50":98.6,"p75":126.39,"p90":156.72,"bins":{"start":20.0,"width":20.0,"counts":[47,593,2041,2486,1892,1242,810,425,226,127,52,30,16,8,4,1,0,0,0,0]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":201.46,"sources":["AFC","AFR"],"unresolved":0,"spread":{"boxes":10000,"mean":201.79,"p10":136.06,"p25":158.62,"p50":192.09,"p75":236.37,"p90":281.85,"bins":{"start":60.0,"width":20.0,"counts":[7,56,330,829,1378,1510,1449,1219,892,746,542,382,248,164,111,59,29,23,9,17]}}}},
-"fetched":{"AFC":"2026-12-09","AFR":"2026-12-16"},
+"fetched":{"AFC":"2026-12-09","AFR":"2026-12-17"},
 "cards":[
 {"uuid":"bd5e2622-76fd-5a12-bb61-79b1dab12e7c","name":"Fey Steed","type":"Creature — Elk","mana":"{2}{W}{W}","mv":4,"colors":["W"],"rarity":"rare","set":"AFC","num":"274","img":"bde3cd31-ccb8-4242-b893-0cbd12f6ae86","text":"Whenever this creature attacks, another target attacking creature you control gains indestructible until end of turn.\nWhenever a creature or planeswalker you control becomes the target of a spell or ability an opponent controls, you may draw a card.","keywords":[],"tcg_id":"244206","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.0192308,"copies":0.0192308}}}},
 {"uuid":"cb9128e2-4c5d-52b3-ac77-af38d2298d81","name":"Holy Avenger","type":"Artifact — Equipment","mana":"{2}{W}","mv":3,"colors":["W"],"rarity":"rare","set":"AFC","num":"275","img":"df8a2a1a-0c38-4cf7-9115-843d18ed884f","text":"Equipped creature has double strike.\nWhenever equipped creature deals combat damage, you may put an Aura card from your hand onto the battlefield attached to it.\nEquip {2}{W}","keywords":["Equip"],"tcg_id":"244208","finishes":["nonfoil"],"odds":{"collector":{"nonfoil":{"pack":0.0192308,"copies":0.0192308}}}},

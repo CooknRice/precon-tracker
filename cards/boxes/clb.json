@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Commander Legends: Battle for Baldur's Gate",
 "code":"CLB",
-"updated_at":"2026-12-16T23:08:50.124659+00:00",
+"updated_at":"2026-12-17T07:25:24.160830+00:00",
 "kinds":{"draft":{"label":"Draft Booster Box","packs":24,"pack_size":20.0,"ev":254.08,"sources":["CLB"],"unresolved":0,"spread":{"boxes":10000,"mean":253.57,"p10":167.51,"p25":196.1,"p50":236.25,"p75":295.51,"p90":364.38,"bins":{"start":75.0,"width":25.0,"counts":[7,96,357,846,1427,1607,1384,1093,827,602,521,375,266,193,139,80,62,46,25,47]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":563.28,"sources":["CLB"],"unresolved":0,"spread":{"boxes":10000,"mean":564.7,"p10":372.84,"p25":444.01,"p50":540.66,"p75":661.57,"p90":789.46,"bins":{"start":150.0,"width":50.0,"counts":[1,35,180,455,826,1150,1263,1308,1148,941,759,590,436,291,209,162,86,69,41,50]}}}},
-"fetched":{"CLB":"2026-12-16"},
+"fetched":{"CLB":"2026-12-17"},
 "cards":[
 {"uuid":"ad82cd8d-c3e4-5c4d-9a01-a7d74086bbed","name":"Faceless One","type":"Legendary Enchantment Creature — Background","mana":"{5}","mv":5,"colors":[],"rarity":"special","set":"CLB","num":"1","img":"25564fba-5765-457b-8dd3-f26b877221b8","text":"If Faceless One is your commander, choose a color before the game begins. Faceless One is the chosen color.\nChoose a Background (You can have a Background as a second commander.)","keywords":["Choose a background"],"tcg_id":"272628","finishes":["nonfoil"],"odds":{"draft":{"nonfoil":{"pack":0.166667,"copies":0.166667}}}},
 {"uuid":"ae83f439-f05e-5d15-849a-808b8c8c8098","name":"Abdel Adrian, Gorion's Ward","type":"Legendary Creature — Human Warrior","mana":"{4}{W}","mv":5,"colors":["W"],"rarity":"uncommon","set":"CLB","num":"2","img":"396f9198-67b6-45d8-91b4-dc853bff9623","text":"When Abdel Adrian enters, exile any number of other nonland permanents you control until Abdel Adrian leaves the battlefield. Create a 1/1 white Soldier creature token for each permanent exiled this way.\nChoose a Background (You can have a Background as a second commander.)","keywords":["Choose a background"],"tcg_id":"272555","finishes":["nonfoil","foil"],"odds":{"draft":{"nonfoil":{"pack":0.0152381,"copies":0.0152381},"foil":{"pack":0.000980392,"copies":0.000980392}},"collector":{"foil":{"pack":0.0345455,"copies":0.0348485}}}},

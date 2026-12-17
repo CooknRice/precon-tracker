@@ -1,9 +1,9 @@
 {"schema":1,
 "set":"Star Trek",
 "code":"TRK",
-"updated_at":"2026-12-16T23:08:50.124659+00:00",
+"updated_at":"2026-12-17T07:25:24.160830+00:00",
 "kinds":{"play":{"label":"Play Booster Box","packs":30,"pack_size":14.0,"ev":112.06,"sources":["SDS","TRK"],"unresolved":0,"spread":{"boxes":10000,"mean":112.57,"p10":66.89,"p25":83.64,"p50":105.91,"p75":135.59,"p90":166.96,"bins":{"start":20.0,"width":20.0,"counts":[65,535,1530,2183,1976,1494,999,574,313,164,95,46,14,7,3,1,1,0,0,0]}}},"collector":{"label":"Collector Booster Box","packs":12,"pack_size":15.0,"ev":309.69,"sources":["SDS","TRC","TRK"],"unresolved":0,"spread":{"boxes":10000,"mean":310.32,"p10":214.32,"p25":252.8,"p50":302.61,"p75":359.72,"p90":414.89,"bins":{"start":75.0,"width":25.0,"counts":[3,7,41,175,394,729,1044,1186,1294,1180,1084,900,648,472,308,201,137,89,43,65]}}}},
-"fetched":{"SDS":"2026-12-09","TRC":"2026-12-11","TRK":"2026-12-16"},
+"fetched":{"SDS":"2026-12-09","TRC":"2026-12-11","TRK":"2026-12-17"},
 "cards":[
 {"uuid":"79c825f3-6e9d-582c-bc15-1c47b7277c69","name":"Mikaeus, the Lunarch","type":"Legendary Creature — Human Cleric","mana":"{X}{W}","mv":1,"colors":["W"],"rarity":"mythic","set":"SDS","num":"1","img":"f57d8134-4ec9-40f2-8d7b-560f246215a5","text":"Mikaeus enters with X +1/+1 counters on it.\n{T}: Put a +1/+1 counter on Mikaeus.\n{T}, Remove a +1/+1 counter from Mikaeus: Put a +1/+1 counter on each other creature you control.","keywords":[],"tcg_id":"726790","finishes":["nonfoil","foil"],"odds":{"play":{"nonfoil":{"pack":0.00133333,"copies":0.00133333}},"collector":{"nonfoil":{"pack":0.0153846,"copies":0.0153846},"foil":{"pack":0.00333333,"copies":0.00333333}}}},
 {"uuid":"ed1af301-5df2-59b7-92c2-b76f6c652241","name":"Flare of Fortitude","type":"Instant","mana":"{2}{W}{W}","mv":4,"colors":["W"],"rarity":"mythic","set":"SDS","num":"2","img":"362e20d5-5e7f-4367-86d0-ac5fc556682d","text":"You may sacrifice a nontoken white creature rather than pay this spell's mana cost.\nUntil end of turn, your life total can't change, and permanents you control gain hexproof and indestructible.","keywords":[],"tcg_id":"726791","finishes":["nonfoil","foil"],"odds":{"play":{"nonfoil":{"pack":0.00133333,"copies":0.00133333}},"collector":{"nonfoil":{"pack":0.0153846,"copies":0.0153846},"foil":{"pack":0.00333333,"copies":0.00333333}}}},
