@@ -1005,11 +1005,16 @@ data. Phase 5 of the scraper (`gundam.py`) does the work.
   into `~/precon-tracker-backups/next-updates/gundam/archive86`; nothing
   downloaded): 21 series and 1,035 points (GD07 had no Market price yet),
   every point checked against its archive file, the Magic series byte
-  identical. Command: `python3 -I history_long.py backfill --extracted
-  <that folder> --category 86 --gundam gundam.json --first 2025-02-06 --out
-  history_long.json`. The daily run extends the series like the Magic
-  ones; as no archive after 2026-11-26 is stored, their first daily point
-  comes after a gap of about three weeks.
+  identical. Later the same day the archives of 2026-12-03 and 2026-12-10
+  were downloaded (once each, stored with the others, Gundam files
+  extracted into the same folder) to fill the three weeks before the first
+  daily run: 22 series and 1,079 points, each checked the same way. The
+  live weekly point of 2026-12-16, five days after the last archive point,
+  gave way to it, so the Gundam series stay on the Magic series' weekly
+  grid; that price remains in the daily record. Command: `python3 -I
+  history_long.py backfill --extracted <that folder> --category 86 --gundam
+  gundam.json --first 2025-02-06 --out history_long.json`. The daily run
+  extends the series like the Magic ones.
 - **The run**: Phase 5 comes after every Magic phase and card list, so it
   never takes run time from them. It reads the prices of every catalog
   group and the products of the groups that hold decklist cards, one
