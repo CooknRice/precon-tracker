@@ -1267,6 +1267,50 @@ def test_crack_top_cards():
             prev = p
 
 
+SCRYFALL_ID_RE = re.compile(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")
+
+
+def test_crack_face():
+    """crack[deck].face, the art on the deck's tile (scrape_prices.deck_face):
+    optional; when present a Scryfall id and, when MTGJSON names one, the
+    artist the page credits beside the art crop."""
+    for did, c in load("prices.json").get("crack", {}).items():
+        f = c.get("face")
+        if f is None:
+            continue
+        assert isinstance(f, dict) and set(f) <= {"img", "artist"}, f"crack {did}.face bad shape: {f}"
+        assert isinstance(f.get("img"), str) and SCRYFALL_ID_RE.match(f["img"]), f"crack {did}.face.img not a Scryfall id"
+        if "artist" in f:
+            assert isinstance(f["artist"], str) and 0 < len(f["artist"]) <= 120, f"crack {did}.face.artist bad: {f['artist']!r}"
+
+
+def test_scraper_deck_face_rule():
+    """deck_face: the card named like decks.json commander wins, looked for
+    among the display commanders, then the commanders, then the main board
+    (a two faced card matches on its front face); else the first display
+    commander, else the first commander; no Scryfall id, no face."""
+    f = _scraper_functions("deck_face", "norm")
+    space = f["deck_face"].__globals__
+    space["re"] = re
+    space["_UUID_RE"] = SCRYFALL_ID_RE
+    face = f["deck_face"]
+    ids = ["%08d-0000-0000-0000-%012d" % (i, i) for i in range(5)]
+
+    def card(name, i, artist="A. Artist"):
+        return {"name": name, "artist": artist, "identifiers": {"scryfallId": ids[i]}}
+
+    body = {"displayCommander": [card("Other", 0)], "commander": [card("Leader", 1), card("Other", 2)],
+            "mainBoard": [card("Hidden Lead", 3)]}
+    assert face({"commander": "Leader"}, body) == {"img": ids[1], "artist": "A. Artist"}
+    assert face({"commander": "Other"}, body)["img"] == ids[0], "the display commander printing comes first"
+    assert face({"commander": "Hidden Lead"}, body)["img"] == ids[3]
+    assert face({"commander": "Nobody"}, body)["img"] == ids[0]
+    assert face({"commander": "Nobody"}, {"commander": [card("Leader", 1)]})["img"] == ids[1]
+    assert face({"commander": "Front"}, {"commander": [card("Front // Back", 4, "  ")]}) == {"img": ids[4]}
+    assert face({"commander": "X"}, {"commander": [{"name": "X", "identifiers": {}}]}) is None
+    assert face({"commander": "X"}, {}) is None
+
+
 def test_boxes_ev():
     """box EV (F3): when present, a positive estimate under the published
     box_ev_basis rules, backed by real card prices for at least min_coverage

@@ -68,8 +68,10 @@ Source: [mtgjson/mtgjson LICENSE.txt](https://github.com/mtgjson/mtgjson/blob/ma
 
 Card images in the card lists are loaded by the visitor's browser straight
 from [Scryfall](https://scryfall.com/)'s image server (`cards.scryfall.io`)
-and shown whole, as Scryfall's image guidelines ask. Nothing is copied into
-this repository.
+and shown whole, as Scryfall's image guidelines ask. Each deck tile shows
+Scryfall's art crop of its commander with the artist's name beside it, as
+those guidelines ask of an art crop; card art is © Wizards of the Coast.
+Nothing is copied into this repository.
 
 ## Bandai (Gundam Card Game)
 

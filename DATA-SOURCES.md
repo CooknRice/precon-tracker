@@ -28,7 +28,7 @@ box index and the weekly history since 2024), and before that 2026-10-30
 | **[MTGJSON](https://mtgjson.com/)** | Decklists, per card prices (crack value), sealed product contents (bundles, pack counts), booster models (box EV, its spread, pull odds), new card and Game Changer flags | Free, MIT License (see [Attribution and licences](#attribution-and-licences)) |
 | **[ScryCheck](https://scrycheck.com/precons)** | Power score and bracket per deck | Hand entered in `decks.json`; the scraper never calls it |
 | **Wizards of the Coast** | Product names, release dates, recent MSRPs, face commanders; the Comprehensive Rules behind the keyword glossary; the Commander Game Changers list | Hand entered in `decks.json` from Wizards product pages, buyers guides and decklists; `keywords.json` written by hand from the rules; Game Changers read from MTGJSON, which carries Wizards' list |
-| **[Scryfall](https://scryfall.com/)** image server | Card images in the card lists | The page links `cards.scryfall.io` directly when a card list is opened; the scraper never calls Scryfall |
+| **[Scryfall](https://scryfall.com/)** image server | Card images in the card lists; the commander art crop on each deck's tile | The page links `cards.scryfall.io` directly (the tiles' art crops, and card lists when opened); the scraper never calls Scryfall |
 | **TCGplayer** Gundam Card Game (via TCGCSV) and **Bandai** | Gundam starter deck and booster box prices, card details and prices of the verified decklists, weekly history since 2025; product names, release dates and MSRPs | TCGCSV category 86 as above; Bandai's English product pages entered by hand in `gundam.json` (see [Gundam Card Game](#gundam-card-game-gundamjson)) |
 
 Only TCGplayer and Card Kingdom are price **vendors** (places the page sends
@@ -261,6 +261,16 @@ run, about 150 requests; caching it is deferred (see the log).
   previous run's crack values (`carried_from`, at most 3 days old) and its
   `cards_index` entries. A `DeckList.json` outage fails the crack phase and
   carries every deck the same way.
+- **Tile art** (`prices.json` `crack[deck].face`, `deck_face`): the face
+  commander's printing in the deck's MTGJSON file, `{img, artist}`: its
+  Scryfall id (`identifiers.scryfallId`) and its artist. The card is the one
+  named like `decks.json` `commander` (a two faced card matches on its front
+  face), looked for among the display commanders, the commanders and then the
+  main board (MTGJSON lists Turtle Power!'s Leonardo there), else the first
+  display commander, else the first commander; no Scryfall id, no face. On
+  the 2026-12-16 files all 142 decks have one, each the named commander, 77
+  of them the display commander printing on the front of the box. It rides
+  in the crack entry, so a failed decklist carries it with the values.
 - **When MTGJSON has no decklist yet** (a new or preorder deck), the run logs
   "no MTGJSON decklist yet, crack value left out". The deck gets no `crack`
   entry and no `cards_index` entries, it is not counted as a failure, and no
@@ -384,6 +394,13 @@ value and the box EV use, so they add up to those numbers.
   936) for the preview, built only from MTGJSON's Scryfall id. Scryfall's
   image servers have no rate limits; the images are shown whole, never
   cropped, recolored or watermarked, as Scryfall asks.
+- **Deck tile art**: each deck tile on the main page shows Scryfall's `art`
+  crop (626 by 457) of its face commander (`crack[deck].face`), fitted to
+  that shape and never recolored. Scryfall's guidelines ask that an art crop
+  name its artist and copyright in the same view: the tile says "Art:
+  <artist>" and the footer carries Wizards of the Coast's copyright. Art that
+  fails to load (Scryfall's image server down) gives way to a text panel for
+  the rest of the visit.
 - **Keyword tooltips**: `keywords.json` holds 410 terms (230 keyword
   abilities, 81 keyword actions, 76 ability words, 23 predefined tokens),
   written by hand from the Comprehensive Rules effective 2026-11-06 and

@@ -1317,6 +1317,38 @@ def _get_allprices(session: requests.Session) -> dict:
     return cached
 
 
+def deck_face(deck: dict, body: dict) -> dict | None:
+    """The art the page shows on a deck's tile: {img, artist} of its face
+    commander, from the MTGJSON deck file (`body`, the file's data). The card
+    is the one named like decks.json `commander` (a two faced card matches on
+    its front face), looked for among the display commanders, the commanders
+    and then the main board (MTGJSON puts Turtle Power!'s Leonardo there),
+    else the first display commander, else the first commander. img is that
+    printing's Scryfall id; the page builds Scryfall's art crop from it and
+    must credit the artist beside it (Scryfall's image guidelines), so a card
+    with no Scryfall id gives None. artist is left out when MTGJSON names
+    none."""
+    def board(name):
+        return [c for c in body.get(name) or [] if isinstance(c, dict)]
+    shown, commanders = board("displayCommander"), board("commander")
+    want = norm(str(deck.get("commander") or ""))
+
+    def names(c):
+        full = str(c.get("name") or "")
+        return {norm(full), norm(full.split(" // ")[0]), norm(str(c.get("faceName") or ""))}
+
+    pick = next((c for c in shown + commanders + board("mainBoard") if want and want in names(c)), None)
+    pick = pick or (shown[0] if shown else commanders[0] if commanders else None)
+    if pick is None:
+        return None
+    ids = pick.get("identifiers") if isinstance(pick.get("identifiers"), dict) else {}
+    img = str(ids.get("scryfallId") or "").lower()
+    if not _UUID_RE.match(img):
+        return None
+    artist = " ".join(str(pick.get("artist") or "").split())[:120]
+    return {"img": img, "artist": artist} if artist else {"img": img}
+
+
 def fetch_crack_values(decks: list, session: requests.Session,
                        guard: PhaseGuard | None = None) -> dict:
     """Per-deck 'crack value' = sum of every card's Near Mint retail price,
@@ -1336,7 +1368,8 @@ def fetch_crack_values(decks: list, session: requests.Session,
     figure are None when it prices fewer than VENDOR_MIN_COVERAGE of the
     copies (vendor_covers, where an unpriced nonfoil basic land copy counts
     as priced); priced and missing still count every copy.
-    Returns { deck_id: {tcg, cardkingdom, card_count, priced, missing} }.
+    Returns { deck_id: {tcg, cardkingdom, card_count, priced, missing} },
+    plus `face`, the tile art (deck_face), when the deck file has one.
     Every priced deck also gets its card list (fetch_crack_values.card_docs,
     see deck_cards_doc), built from the same decklist rows and price lookups.
     """
@@ -1360,6 +1393,7 @@ def fetch_crack_values(decks: list, session: requests.Session,
     deck_cards: dict[str, list] = {}
     deck_rows: dict[str, list] = {}   # card list rows, in step with deck_cards
     deck_ck_ids: dict[str, list] = {}  # CK product id of each card's own finish, in step
+    deck_faces: dict[str, dict] = {}   # the face commander's art for the page (deck_face)
     need_uuids: set = set()
     for d in decks:
         fn = deck_map.get(d["id"])
@@ -1376,6 +1410,9 @@ def fetch_crack_values(decks: list, session: requests.Session,
             continue
         guard.success()
         body = dj.get("data", {})
+        face = deck_face(d, body)
+        if face:
+            deck_faces[d["id"]] = face
         cards = []
         rows = []
         ck_ids = []
@@ -1522,6 +1559,8 @@ def fetch_crack_values(decks: list, session: requests.Session,
                 "missing": missing,
                 "top_cards": top_cards,
             }
+            if deck_faces.get(did):
+                results[did]["face"] = deck_faces[did]
             try:
                 card_docs[did] = deck_cards_doc(deck_by_id[did], deck_map[did], deck_rows[did],
                                                 cards, price_by_uuid, finish_by_uuid, results[did],

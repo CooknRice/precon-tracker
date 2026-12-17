@@ -115,6 +115,27 @@
             },
             "maxItems": 4
           },
+          "face": {
+            "type": "object",
+            "required": [
+              "img"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "img": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$",
+                "description": "Scryfall id of the face commander's printing in this deck (MTGJSON identifiers.scryfallId). The page shows Scryfall's art crop of it on the deck's tile."
+              },
+              "artist": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "The printing's artist (MTGJSON artist), credited beside the art crop as Scryfall's image guidelines ask."
+              }
+            },
+            "description": "The deck's face commander art for its tile (scrape_prices.deck_face): the card named like decks.json commander, preferring MTGJSON's display commander printing. Missing when the deck file names no commander with a Scryfall id."
+          },
           "profile": {
             "type": "object",
             "required": [

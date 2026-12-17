@@ -9,25 +9,31 @@ stylesheet or build step (see [Tech context](#tech-context)).
 
 ## 1. Aesthetic
 
-**Hangar Terminal: a flight deck for sealed product prices.** Isaac picked it
-on 2026-12-16 from four options on a design canvas
-(https://claude.ai/artifact/MWNM2AncRbECPZVSEpKn7F, option D). Dark,
-instrument like and dense, the opposite of a neon "deals" site: square
-panels, hairline frames, capital letter titles, monospaced figures, and two
-accents that always mean the same thing.
+**Option B: art banners in one sans.** Isaac picked it on 2026-12-16 from
+three minimal options on a design canvas
+(https://claude.ai/artifact/TEFmS1oNWncbNWkrf8GNFt, option B). He asked to
+keep the Hangar Terminal colors, go back to a grid of decks, make the page
+more minimal and give every deck a picture. It replaced Hangar Terminal
+(picked the same day, https://claude.ai/artifact/MWNM2AncRbECPZVSEpKn7F,
+option D), whose color tokens and their meanings it keeps.
 
 Principles:
-- **Data first.** Prices, ranges, counts and dates are in IBM Plex Mono and
-  line up; prose (descriptions, notes) is in IBM Plex Sans so it stays easy
-  to read.
+- **Picture, name, price.** A deck tile carries only its commander's art
+  (credited to its artist), its name, set and year, the cheapest price with
+  its store, and how far that is from MSRP. Everything else opens with the
+  tile.
+- **One sans, figures that line up.** Inter everywhere, in sentence case;
+  figures use tabular numbers. Small capitals only for section labels.
 - **Two accents with fixed meanings.** Amber marks the selection and what to
-  watch: a rise, a price over MSRP, the active control. Cyan marks what favors
-  a buyer: a discount, a fall, a good value. They differ in lightness as well
+  watch: a rise, a price over MSRP, the open tile. Cyan marks what favors a
+  buyer: a discount, a fall, a good value. They differ in lightness as well
   as hue.
-- **Square and flat.** 2px corners, 1px frames, no gradients, no shadows on
-  cards; depth comes from the frame and the ground.
+- **Soft and flat.** 10px tiles and panels, 8px controls, 1px frames, no
+  gradients, no shadows on tiles; depth comes from the frame and the ground.
 - **One look, two games.** Magic and the Gundam Card Game share every token
-  and component; a game switch decides which catalog the page shows.
+  and component; a game switch decides which catalog the page shows. Gundam
+  tiles show no Bandai art (Bandai allows no copying): the product code and
+  Bandai's colors stand in its place.
 - **Say only what is true.** Every price is labelled with its vendor and kind,
   estimates carry a note, and the movers ticker names the day its changes
   start from.
@@ -45,10 +51,9 @@ Both themes override the **same CSS custom properties**. Dark is the default
   to the active theme's `--paper`.
 - **Because every component uses `var(--token)`, it themes automatically.** A
   few light overrides remain for hover washes and link underlines on tinted
-  fills (`.card:hover`, `.dl-row:hover`, the selected row, `.view-cards`
-  borders, the Gundam color chips).
+  fills (`.card:hover`, `.view-cards` borders, the Gundam color chips).
 - **Contrast:** all text passes WCAG AA (4.5:1) on every surface in both
-  themes, the selected list row included. Check any new pairing in both.
+  themes, the open tile included. Check any new pairing in both.
 
 > **Rule for new work:** never hardcode a hex color. Use a token. If a token
 > does not fit, add it to *both* theme blocks.
@@ -91,14 +96,14 @@ Blue `#7fb2ee`, Green `#7fc78a`, Red `#f08a6e`, White `#dbe7f3`, Purple
 
 | Token | Family | Role |
 |---|---|---|
-| `--font-display` | **Chakra Petch** (500 to 700) | Site name, section heads, deck and product names, chart titles; capitals with letterspacing |
-| `--font-ui`, `--font-mono` | **IBM Plex Mono** (400 to 600) | Body, labels, controls, every figure |
-| `--font-prose` | **IBM Plex Sans** (400 to 600) | Descriptions, notes, footer prose |
+| `--font-display`, `--font-ui`, `--font-mono`, `--font-prose` | **Inter** (400 to 700) | Everything: names, labels, controls, figures and prose. The four tokens stay so a later change can split them again. |
 
-- Base: `14px / 1.55` IBM Plex Mono.
-- `h1.title` "PRECON TRACKER" is Chakra Petch 700 in capitals at
-  `clamp(22px, 2.6vw, 28px)` with `0.12em` tracking.
-- Labels and heads: uppercase with `0.06em` to `0.12em` tracking.
+- Base: `14px / 1.55` Inter, with `font-variant-numeric: tabular-nums` on the
+  page so prices and counts line up.
+- `h1.title` "Precon Tracker" is Inter 700 at 22px in sentence case, tracked
+  `-0.01em`.
+- Section heads are small capitals (13px, `0.1em` tracking); deck, product and
+  card names (`.tile-name`, `.card-name`) are sentence case.
 - Headings: one `h1`; section heads are `h2`; every deck and product name is
   an `h3`.
 
@@ -108,17 +113,21 @@ Blue `#7fb2ee`, Green `#7fc78a`, Red `#f08a6e`, White `#dbe7f3`, Purple
 
 | Token | Value | Use |
 |---|---|---|
-| `--radius`, `--radius-sm`, `--radius-pill` | `2px` | Everything: cards, buttons, chips |
+| `--radius` | `10px` | Tiles, cards, panels |
+| `--radius-sm` | `8px` | Inner blocks, buttons, inputs |
+| `--radius-pill` | `6px` | Chips |
 
 - **Page container:** `.wrap`, `max-width: 1320px`.
 - **Top bar** (`header.topbar`): site name, game switch, feed times, theme
   button in one wrapping row, the tagline, then the movers ticker.
-- **Catalog, list plus detail:** from 1,100 px wide, `.catalog` is a two
-  column grid: `.deck-list` (300 to 360 px, sticky, scrolls on its own) and
-  the grid, which shows only the selected card (`.is-selected`) as the
-  detail panel with a full width chart. Below 1,100 px the list is hidden and
-  every card shows in the familiar grid. The same structure serves both games
-  (`#catalog`, `#gCatalog`).
+- **Catalog, tiles plus detail:** at every width `.tiles` (`#deckList`,
+  `#gList`) is a grid, `repeat(auto-fill, minmax(min(232px, 100%), 1fr))`
+  with 20px gaps: five columns at 1,366 px, one on a phone. Tiles in a row
+  share a height, and their prices line up at the bottom. Opening a tile
+  shows its full card in `.detail` (`#deckDetail`, `#gDetail`), a full width
+  row that `placeDetailIn()` moves right after the last tile of the open
+  tile's row. Only the open card (`.is-selected`) shows in it, with a full
+  width chart. The same structure serves both games.
 - **Mobile:** no horizontal scroll down to 320 px; the game switch takes its
   own full width row under 720 px.
 - **Motion:** `prefers-reduced-motion` turns off transitions and the live dot
@@ -158,9 +167,9 @@ logic is in the inline `<script>`.
 ### Header and chrome
 - `header.topbar` with `.topbar-row`: `h1.title`, the game switch, `.meta-line`
   (prices updated, coverage, tracked; `.mtg-only` and `.gundam-only` lines)
-  and `.theme-toggle` (`◐`, a 44px square).
+  and `.theme-toggle` (`◐`, 44px, 8px corners).
 - `.game-switch` with two `.game-btn` (`aria-pressed`, `.game-count`): Magic or
-  Gundam. `setGame()` sets `body[data-game]`; CSS hides `.mtg-only` under
+  Gundam, drawn as tabs; the pressed one has an amber underline. `setGame()` sets `body[data-game]`; CSS hides `.mtg-only` under
   Gundam and `.gundam-only` under Magic. Kept in the address (`game=gundam`)
   and in `localStorage` (`precon-game`).
 - `.tagline`, one per game.
@@ -172,7 +181,7 @@ logic is in the inline `<script>`.
   Only a change that ends on the history file's day counts, so a product with
   no price today (or Gundam's weekly archive before its first daily price)
   never shows an old move as this week's; with no move left the ticker hides.
-  A tick selects the product in the list (wide screens) or opens its chart.
+  A tick opens the product's panel, or its chart when the filters hide it.
 - `.live-status` (`.live-dot`, `.ok`, `.offline`) inside the stats row, and
   `.stale-banner`: data freshness. `#storageBanner` reuses `.stale-banner` to
   warn when the browser blocks saving.
@@ -337,20 +346,37 @@ logic is in the inline `<script>`.
   tiles. "Decks owned" counts owned decks, with MSRP and today's price for
   one copy each; copies, boxes and bundles are in the collection panel.
 
-### Catalog list (`.deck-list`, `.dl-head`, `.dl-row`)
-- One `.dl-row` button per product the filters show, in the sort order:
-  name (with its edition badge), set or code and year (`.dl-sub`), headline
-  price and its gap to MSRP (`.dl-delta.below` cyan, `.above` amber, a true
-  minus sign, the words "below MSRP" for screen readers).
-- The selected row has `aria-current="true"`, an amber left bar and a raised
-  ground. Up, Down, Home and End move through the rows and show each product.
-- The list is one Tab stop (a roving tabindex set by `markRows()`): only the
-  selected row, or the first when none is, has `tabindex="0"`.
-- When the selected product leaves the list while a card control has focus
-  (an unwatch under "Watching only"), the product that took its place is
-  selected and gets the focus, so focus never lands on a hidden card.
-- `applyFilter()` rebuilds the Magic list after every change; `renderGundam()`
-  the Gundam one. `goToEdition()` and the ticker select a row on wide screens.
+### Tiles (`.tiles`, `.tile`, `.detail`)
+- One `.tile` per product the filters show, in the sort order. A Magic tile:
+  the face commander's art crop (`img.tile-art`, Scryfall's `art` size, 626
+  by 457, from prices.json `crack[deck].face`), the name with its edition
+  badge in `h3.tile-name > button.tile-open`, set and year (`.tile-sub`), the
+  headline price (`.tile-price`), its store (`.tile-vendor`), its gap to MSRP
+  in words (`.tile-delta`: "39% below MSRP" cyan; "12% above MSRP" or "2.0×
+  MSRP" amber; "at MSRP"; "Preorder") and "Art: <artist>" (`.tile-credit`),
+  which Scryfall requires beside an art crop.
+- No art, or art that fails to load (`onTileImageError`, remembered for the
+  visit in `TILE_BAD`): `.tile-panel` with the commander's name over the
+  deck's colors (`.tile-bars`, `.m-W` to `.m-C`).
+- A Gundam tile has no art (Bandai allows no copying): `.tile-panel` with the
+  kind (`.tile-kind`), the product code (`.tile-code`) and Bandai's colors
+  (`.tile-bars` with the `.g-blue` family). The code is also in the subline
+  for screen readers.
+- The whole tile is its button's target (`.tile-open::after`); focus draws an
+  amber ring round the tile. The open tile has an amber frame (`.is-open`) and
+  `aria-expanded="true"`; its button names the panel (`aria-controls`).
+- A click opens the tile's panel. A second click, the panel's Close button or
+  Escape (from the tile or inside the panel) shuts it and puts focus back on
+  the tile. A keyboard click (detail 0) moves focus to the card's name; a
+  pointer click leaves it on the tile. Each tile is its own Tab stop.
+- `.detail` holds the full cards (`#deckGrid`, `#gGrid`). `fillTiles()`
+  rebuilds the tiles around it without moving it, so focus in an open panel
+  survives a rebuild; a new column count (a ResizeObserver) moves it to the
+  end of the open tile's row. When the open product leaves the list the
+  panel shuts; when a card control had focus, the product that took its
+  place opens instead, or its tile takes the focus when the panel is shut.
+- `applyFilter()` rebuilds the Magic tiles after every change; `renderGundam()`
+  the Gundam ones. `goToEdition()` and the ticker open a product's panel.
 
 ### Deck card (`.card`, states `.owned`, `.deal`, `.watching`, `.target-hit`)
 - Identity: `.card-top` / `h3.card-name` / `.card-set` / `.card-setrow` /
@@ -696,8 +722,8 @@ logic is in the inline `<script>`.
 
 1. **Tokens only:** color via `var(--…)`; radius via `--radius*`; fonts via
    `--font-*`. No raw hex, no new font.
-2. **Figures and controls are mono** (`--font-mono`); longer prose is
-   `--font-prose`; names and heads are `--font-display` in capitals.
+2. **One sans in sentence case** (Inter through the `--font-*` tokens);
+   figures in tabular numbers; small capitals only for section labels.
 3. **Theme both ways:** verify AA contrast in light *and* dark. Amber behind
    dark text is `--gold-fill` with `--gold-ink`; owned state as text is
    `--sage-text`.
