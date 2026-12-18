@@ -30,8 +30,10 @@ Principles:
   as hue.
 - **Soft and flat.** 10px tiles and panels, 8px controls, 1px frames, no
   gradients, no shadows on tiles; depth comes from the frame and the ground.
-- **One look, two games.** Magic and the Gundam Card Game share every token
-  and component; a game switch decides which catalog the page shows. Gundam
+- **One look, three catalogs.** Magic, the Gundam Card Game and LEGO share
+  every token and component; a switch decides which catalog the page shows.
+  LEGO tiles lead with the set's product picture on white, so a set is
+  spotted by sight. Gundam
   tiles show no Bandai art (Bandai allows no copying): the product code and
   Bandai's colors stand in its place.
 - **Say only what is true.** Every price is labelled with its vendor and kind,
@@ -497,6 +499,34 @@ logic is in the inline `<script>`.
 - Charts reuse the chart dialog with the weekly archive points before the
   daily record and the MSRP line.
 
+### LEGO view (`#legoView`, `.l-tile`, `.l-card`)
+- Stats (`#lStats`): sets tracked, priced at BrickLink today, the biggest
+  gain over retail among retired sets and the set furthest below retail
+  (both need 3 or more sales). Filters: search, universe, product line,
+  size, status, year, sort; the universe, line and year menus are built
+  from the sets with their counts. Kept in the address (`game=lego`, `lq`,
+  `luni`, `lline`, `lsize`, `lstatus`, `lyear`, `lsort`).
+- `.l-tile`: the set's picture first (`.l-pic`, Brickset's product shot on
+  a fixed white ground, `object-fit: contain`, 4:3), the set number
+  (`.l-num`) at its foot and, unless the set is on sale, a status chip
+  (`.l-status` Retired in amber, Retiring outlined amber, Coming outlined
+  cyan) at its head; then the universe in amber (`.l-uni`, left out for
+  LEGO original sets), the name, product line and year, pieces and size
+  (`.l-meta`), the BrickLink average and the gap to LEGO's retail price in
+  words (`at retail`, `30% below retail`, `2.4× retail`, cyan below and
+  amber above, like MSRP). A set with no BrickLink price shows its retail
+  price in the muted style. Chips on the white picture use fixed colors,
+  the same in both themes.
+- Tiles come 60 at a time; `#lMore` adds 60 and moves focus to the first
+  new tile.
+- `.l-card` (the open set only, built when opened): the large picture, the
+  code line, the name, the price block, three `.l-sold` boxes (lowest sale,
+  highest sale, sales and sets), a fact list (`.l-facts`: status with its
+  date, universe, product line and subtheme, pieces, minifigures, price per
+  piece), the links (View on BrickLink, Find on LEGO.com while on sale,
+  Brickset page) and `.l-note`. No chart: BrickLink figures are shown for
+  24 hours and no history is kept, so the ticker hides on this tab.
+
 ### Sealed boxes
 - `h2.box-heading` holding `.box-toggle` (`.box-toggle-hint`), then
   `.box-body` / `.box-set` (`.box-set-name`) / `.box-grid`.
@@ -755,7 +785,9 @@ logic is in the inline `<script>`.
   Setting `LIVE_PRICES_REMOTE_URL` would also need that host in `connect-src`.
   Links built from data go through `safeUrl` (HTML) or `safeHref` (a DOM
   property), which allow only www.tcgplayer.com, www.cardkingdom.com,
-  scrycheck.com, edhrec.com and commanderspellbook.com; the fixed footer
+  scrycheck.com, edhrec.com, commanderspellbook.com, www.gundam-gcg.com,
+  and for LEGO www.bricklink.com, brickset.com and www.lego.com; images load
+  only from cards.scryfall.io and images.brickset.com; the fixed footer
   links are written into the page. The EDHREC slug is the face commander's
   name with accents stripped, lowercase, apostrophes, commas and periods
   removed and other runs of non alphanumeric characters turned into one "-".

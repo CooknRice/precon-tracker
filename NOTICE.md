@@ -88,6 +88,15 @@ Precon Tracker is unofficial and not approved or endorsed by Bandai. GUNDAM
 CARD GAME is a product of Bandai; the Gundam names belong to their owners
 (Bandai's site credits ©SUNRISE and ©SUNRISE･MBS).
 
+## LEGO (Brickset, BrickLink)
+
+The LEGO tab's set details and pictures come from [Brickset](https://brickset.com/)
+through its API, and its sold prices from the [BrickLink](https://www.bricklink.com/)
+price guide through BrickLink's API (see `DATA-SOURCES.md`, LEGO sets). Set
+pictures are loaded from Brickset's image server, not copied here. LEGO®, the
+LEGO logo and the Brick and Knob configurations are trademarks of the LEGO
+Group, which does not sponsor, authorize or endorse this site.
+
 ## Wizards of the Coast
 
 Product names, release dates and face commanders in `decks.json`,

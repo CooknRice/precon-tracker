@@ -12,7 +12,7 @@
      exact text between its opening and closing tags), or the browser refuses
      to run the app. A remote prices URL (LIVE_PRICES_REMOTE_URL) would also
      need adding to connect-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T1Kl4HiQFdyNmNsl1oFFEhz+jXaJiTvGCS59YO8GbpE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZlZbKlFB9iQyCCgCp4FywWa9prWSkvxzo34j+QmWExk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io https://images.brickset.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Precon Tracker · Commander Precon and Gundam Starter Deck Prices</title>
 <meta name="description" content="Daily prices for Magic: The Gathering Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom, with price history and buy signals.">
@@ -2525,6 +2525,38 @@ h1.title { font: 700 clamp(22px, 2.6vw, 28px)/1.1 var(--font-display); letter-sp
 .g-cards-note { font: 12px/1.55 var(--font-prose); color: var(--ink-muted); margin-top: 12px; }
 .g-stats .stat-val { overflow-wrap: anywhere; }
 
+/* LEGO view: a set's picture leads its tile (Brickset's product shot on
+   its own white ground, shown whole), with its number and status over it.
+   Prices are BrickLink's average of six months of new sales; the gap to
+   LEGO's US retail price uses the Magic MSRP colors (cyan below, amber
+   above). */
+body:not([data-game="lego"]) .lego-only { display: none !important; }
+body[data-game="lego"] .mtg-only { display: none !important; }
+.l-pic { position: relative; display: block; background: #ffffff; border-bottom: 1px solid var(--hairline); }
+.l-pic .tile-art { aspect-ratio: 4 / 3; object-fit: contain; background: #ffffff; padding: 10px; box-sizing: border-box; }
+.l-pic .tile-panel { aspect-ratio: 4 / 3; background: var(--surface-2); }
+.l-num { position: absolute; left: 8px; bottom: 8px; font: 600 11px/1.6 var(--font-mono); letter-spacing: 0.04em; padding: 0 6px; border-radius: 4px; background: #0a0e13; color: #ffffff; }
+.l-status { position: absolute; left: 8px; top: 8px; font: 600 10.5px/1.7 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; padding: 0 7px; border-radius: 4px; background: #0a0e13; color: #ffffff; }
+.l-status.retired { background: #f5b041; color: #0a0e13; }
+.l-status.retiring { background: #ffffff; color: #8a4a00; border: 1px solid #8a4a00; }
+.l-status.upcoming { background: #ffffff; color: #0b6e99; border: 1px solid #0b6e99; }
+.l-uni { font-size: 11.5px; color: var(--gold); font-weight: 600; letter-spacing: 0.02em; }
+.l-meta { font-size: 12.5px; color: var(--ink-muted); }
+.l-more-row { display: flex; justify-content: center; margin: 22px 0 6px; }
+.l-card .l-hero { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.l-card .l-hero-pic { background: #ffffff; border-radius: var(--radius-sm); border: 1px solid var(--hairline); }
+.l-card .l-hero-pic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; padding: 14px; box-sizing: border-box; }
+.l-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 10px 0 0; font-size: 13.5px; }
+.l-facts dt { color: var(--ink-muted); }
+.l-facts dd { margin: 0; color: var(--ink); }
+.l-sold { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.l-sold > div { background: var(--surface-2); border: 1px solid var(--paper-line); border-radius: var(--radius-sm); padding: 8px 10px; }
+.l-sold .k { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.l-sold .v { font-size: 17px; font-weight: 600; color: var(--ink-strong); }
+.l-note { font: 12px/1.55 var(--font-prose); color: var(--ink-muted); margin-top: 10px; }
+.l-stats .stat-val { overflow-wrap: anywhere; }
+@media (max-width: 720px) { .l-card .l-hero { grid-template-columns: minmax(0, 1fr); } .l-sold { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Option B type and controls (chosen 2026-12-16) ----------
    One sans in sentence case; small capitals only for section labels; the
    game switch as underlined tabs. Colors and their meanings are Hangar's:
@@ -2549,16 +2581,19 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
     <div class="game-switch" role="group" aria-label="Game">
       <button type="button" class="game-btn" data-game="mtg" aria-pressed="true">Magic <span class="game-count" id="gameCountMtg"></span></button>
       <button type="button" class="game-btn" data-game="gundam" aria-pressed="false">Gundam <span class="game-count" id="gameCountGundam"></span></button>
+      <button type="button" class="game-btn" data-game="lego" aria-pressed="false">LEGO <span class="game-count" id="gameCountLego"></span></button>
     </div>
     <div class="meta-line">
       <div>Prices updated · <strong id="lastUpdated">…</strong></div>
       <div class="mtg-only">Coverage · <strong id="coverageRange">…</strong></div>
       <div class="mtg-only">Tracked decks · <strong id="totalTracked">…</strong></div>
       <div class="gundam-only">Tracked · <strong id="gTracked">…</strong></div>
+      <div class="lego-only">Tracked · <strong id="lTracked">…</strong></div>
     </div>
     <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light/dark theme">◐</button>
   </div>
   <p class="tagline mtg-only">Daily prices for Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom.</p>
+  <p class="tagline lego-only">Every LEGO set since 2020 with its picture, LEGO's US retail price and what it has sold for new on BrickLink over the last six months, refreshed daily. Filter by universe, product line and size.</p>
   <p class="tagline gundam-only">Daily TCGplayer prices for every Gundam Card Game starter deck and booster box, with each deck's cards and level curve.</p>
   <div class="ticker" id="ticker" hidden></div>
 </header>
@@ -2844,6 +2879,79 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
     </div>
   </div>
 </section>
+
+<!-- LEGO sets, shown with game=lego (renderLego). -->
+<section class="lego-view lego-only" id="legoView" aria-labelledby="lHead">
+  <h2 class="sr-only" id="lHead">LEGO sets</h2>
+  <div class="stats l-stats" id="lStats"></div>
+  <div class="filters l-filters">
+    <div class="filter-group" style="grid-column: 1 / -1;">
+      <label class="filter-label" for="lSearch">Search · name · set number · theme</label>
+      <input type="text" id="lSearch" class="search-input" placeholder="Try: Millennium Falcon, 10305, Hogwarts, castle…">
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="lUniverse">Universe</label>
+      <select id="lUniverse" class="filter-select"><option value="all">All universes</option></select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="lLine">Product line</label>
+      <select id="lLine" class="filter-select"><option value="all">All product lines</option></select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="lSize">Size</label>
+      <select id="lSize" class="filter-select">
+        <option value="all">Any size</option>
+        <option value="small">Small, under 300 pieces</option>
+        <option value="medium">Medium, 300 to 999</option>
+        <option value="large">Large, 1,000 to 2,999</option>
+        <option value="huge">Huge, 3,000 and up</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="lStatus">Status</label>
+      <select id="lStatus" class="filter-select">
+        <option value="all">Any status</option>
+        <option value="available">On sale at LEGO</option>
+        <option value="retiring">Retiring soon</option>
+        <option value="retired">Retired</option>
+        <option value="upcoming">Coming soon</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="lYear">Year</label>
+      <select id="lYear" class="filter-select"><option value="all">All years</option></select>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="lSort">Sort</label>
+      <select id="lSort" class="filter-select">
+        <option value="releaseDesc">Newest first</option>
+        <option value="releaseAsc">Oldest first</option>
+        <option value="deal">Furthest below retail</option>
+        <option value="gain">Furthest above retail</option>
+        <option value="priceAsc">Price, low → high</option>
+        <option value="priceDesc">Price, high → low</option>
+        <option value="piecesDesc">Most pieces</option>
+        <option value="ppp">Price per piece, low → high</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label" style="opacity:0;" aria-hidden="true">Reset</span>
+      <button type="button" class="reset-btn" id="lReset">Reset filters</button>
+    </div>
+  </div>
+  <div class="count-line"><span id="lCount" aria-live="polite" aria-atomic="true">Loading…</span></div>
+  <div class="catalog" id="lCatalog">
+    <div class="tiles" id="lList">
+      <p class="empty tiles-empty">Loading the LEGO sets…</p>
+      <div class="detail" id="lDetail" role="region" aria-label="Set details" hidden>
+        <div class="detail-bar"><button type="button" class="cv-btn detail-close" id="lDetailClose">Close</button></div>
+        <section class="grid" id="lGrid" aria-labelledby="lHead"></section>
+      </div>
+    </div>
+  </div>
+  <div class="l-more-row"><button type="button" class="cv-btn" id="lMore" hidden>Show more</button></div>
+</section>
 </main>
 
 <footer>
@@ -2863,6 +2971,7 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
       <span class="saved-data-note">Back up saves your watchlist, owned decks, collection, price targets and settings as a JSON file; Restore reads one back after you confirm. Safari can clear a site's storage after seven days of using Safari without a visit to the site; the app added to your home screen keeps its own storage.</span>
     </div>
     <div class="footer-note">Precon Tracker is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</div>
+    <div class="footer-note lego-note">LEGO set data and pictures come from <a href="https://brickset.com/" target="_blank" rel="noopener noreferrer">Brickset</a>; sold prices from the <a href="https://www.bricklink.com/" target="_blank" rel="noopener noreferrer">BrickLink</a> price guide (new sets, US stores, last six months), shown only within 24 hours of being fetched. LEGO®, the LEGO logo and the Brick and Knob configurations are trademarks of the LEGO Group, which does not sponsor, authorize or endorse this site. Set pictures load from Brickset's image server, which sees your IP address as part of those requests.</div>
     <div class="footer-note gundam-note">Precon Tracker is also unofficial and not approved or endorsed by BANDAI. GUNDAM CARD GAME is a product of BANDAI; the Gundam names belong to their owners (©SUNRISE ©SUNRISE･MBS). No Bandai card image or card text is copied: each card links to Bandai's own card page.</div>
   </div>
   <div>Built for Isaac · <a id="reportLink" href="https://github.com/CooknRice/precon-tracker/issues/new" target="_blank" rel="noopener noreferrer">Report an error</a></div>
@@ -4137,7 +4246,9 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
   // "Commander page on EDHREC" and "Find combos" links (see edhrecUrl);
   // www.gundam-gcg.com is Bandai's official Gundam card list, where each
   // Gundam card row links (built from the card number, see gundamCardsHtml).
-  const LINK_HOSTS = new Set(["www.tcgplayer.com", "www.cardkingdom.com", "scrycheck.com", "edhrec.com", "commanderspellbook.com", "www.gundam-gcg.com"]);
+  // www.bricklink.com, brickset.com and www.lego.com: a LEGO set's links.
+  const LINK_HOSTS = new Set(["www.tcgplayer.com", "www.cardkingdom.com", "scrycheck.com", "edhrec.com", "commanderspellbook.com", "www.gundam-gcg.com",
+    "www.bricklink.com", "brickset.com", "www.lego.com"]);
   function safeUrl(u) {
     const href = safeHref(u);
     return href ? escapeHtml(href) : "#";
@@ -5522,6 +5633,8 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
   function renderTicker() {
     const el = $("ticker");
     if (!el) return;
+    // LEGO keeps no price history (BrickLink figures are shown for a day only).
+    if (GAME === "lego") { el.hidden = true; el.innerHTML = ""; return; }
     const items = GAME === "gundam"
       ? gundamMoves()
       : PRECONS.filter(d => !isPreorder(d)).map(d => ({ id: d.id, name: d.name, move: weekMove(deckPoints(d)) }));
@@ -5543,14 +5656,15 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
   }
 
   // ---------- Game switch ----------
-  // Magic or Gundam: which catalog the page shows. Kept in the address
-  // (game=gundam) and remembered in this browser.
+  // Magic, Gundam or LEGO: which catalog the page shows. Kept in the
+  // address (game=gundam, game=lego) and remembered in this browser.
   let GAME = "mtg";
   function setGame(g, { write = true } = {}) {
-    GAME = g === "gundam" ? "gundam" : "mtg";
+    GAME = g === "gundam" || g === "lego" ? g : "mtg";
     document.body.dataset.game = GAME;
     document.querySelectorAll(".game-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.game === GAME ? "true" : "false"));
     if (GAME === "gundam") safely("gundam", showGundam);
+    if (GAME === "lego") safely("lego", showLego);
     safely("ticker", renderTicker);
     if (write) { saveKey("game", GAME); writeUrlState(); }
   }
@@ -5936,6 +6050,347 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
       console.error("Gundam card list unavailable:", err);
       if (current()) $("gCardsBody").innerHTML = `<p class="g-cards-sub" role="alert">The card list could not be loaded. Refresh to retry.</p>`;
     }
+  }
+
+  // ---------- LEGO sets ----------
+  // A third catalog: every regular LEGO set since lego.config.json's start
+  // year (lego.py). Brickset gives the set, its picture and LEGO's US retail
+  // price; BrickLink gives the average, lowest and highest of six months of
+  // new sales by US stores. BrickLink figures show only within 24 hours of
+  // the run that fetched them (BrickLink's API terms limit how far shown
+  // data may lag its site), and no BrickLink history is kept, so a LEGO set
+  // has no chart and no ticker. Tiles come 60 at a time: there are thousands.
+  let LEGO = [];
+  let LEGO_DOC = null;
+  let legoLoad = null;
+  let legoMissing = false;     // lego.json not published yet
+  let lSelectedId = null;
+  let lOpen = false;
+  const L_PAGE = 60;
+  let lLimit = L_PAGE;
+  let lUrl = {};               // luni, lline, lyear from the address, applied once their options exist
+  let lFiltersFilled = false;
+  const L_ID_RE = /^[0-9A-Za-z]{1,12}-[0-9]{1,3}$/;
+  const L_IMG_RE = /^https:\/\/images\.brickset\.com\/sets\/[A-Za-z0-9_\/.-]+\.(?:jpg|jpeg|png)$/;
+  const L_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+  const L_FRESH_MS = 24 * 3600 * 1000;
+  const L_RETIRING_DAYS = 183;
+  const L_BAD_IMG = new Set();   // pictures that failed this visit
+  const L_SIZES = { small: [0, 299], medium: [300, 999], large: [1000, 2999], huge: [3000, Infinity] };
+  const L_SIZE_NAME = { small: "Small", medium: "Medium", large: "Large", huge: "Huge" };
+  const L_STATUS_NAME = { available: "On sale", retiring: "Retiring", retired: "Retired", upcoming: "Coming" };
+  const lMoney = v => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const lMoney0 = v => `$${Math.round(v).toLocaleString("en-US")}`;
+  const lStr = v => (typeof v === "string" && v.trim() ? v.trim() : "");
+  const lInt = v => (Number.isInteger(v) && v >= 0 ? v : null);
+  function normalizeLego(s) {
+    const bl = s.bl && typeof s.bl === "object" ? {
+      avg: posNum(s.bl.avg), min: posNum(s.bl.min), max: posNum(s.bl.max),
+      sales: lInt(s.bl.sales) || 0, units: lInt(s.bl.units) || 0,
+    } : null;
+    return {
+      id: s.id, number: s.id.split("-")[0], name: s.name.trim(), year: Number.isInteger(s.year) ? s.year : 0,
+      theme: lStr(s.theme) || "Other", subtheme: lStr(s.subtheme), universe: lStr(s.universe) || "LEGO original",
+      pieces: lInt(s.pieces), minifigs: lInt(s.minifigs), rrp: posNum(s.rrp),
+      launch: L_DAY_RE.test(s.launch || "") ? s.launch : "", exit: L_DAY_RE.test(s.exit || "") ? s.exit : "",
+      released: typeof s.released === "boolean" ? s.released : null,
+      thumb: L_IMG_RE.test(s.thumb || "") ? s.thumb : "", img: L_IMG_RE.test(s.img || "") ? s.img : "",
+      bl: bl && (bl.sales === 0 || bl.avg != null) ? bl : null,
+    };
+  }
+  function loadLego() {
+    if (legoLoad) return legoLoad;
+    legoLoad = (async () => {
+      const res = await fetch("./lego.json", { cache: "no-cache" });
+      if (res.status === 404) { legoMissing = true; LEGO = []; return LEGO; }
+      if (!res.ok) throw new Error(`lego.json HTTP ${res.status}`);
+      const data = await res.json();
+      LEGO_DOC = data && typeof data === "object" ? { catalog: data.catalog || {}, prices: data.prices || {}, updated_at: data.updated_at } : null;
+      LEGO = (Array.isArray(data?.sets) ? data.sets : [])
+        .filter(s => s && typeof s === "object" && L_ID_RE.test(s.id || "") && typeof s.name === "string" && s.name.trim())
+        .map(normalizeLego);
+      return LEGO;
+    })();
+    legoLoad.catch(() => { legoLoad = null; });
+    return legoLoad;
+  }
+  const lById = id => LEGO.find(s => s.id === id) || null;
+  // BrickLink's figures, only while they are under 24 hours old.
+  function legoFresh() {
+    const at = Date.parse(LEGO_DOC?.prices?.fetched_at || "");
+    const age = Date.now() - at;
+    return Number.isFinite(at) && age <= L_FRESH_MS && age > -3600 * 1000;
+  }
+  const lBl = s => (s.bl && legoFresh() ? s.bl : null);
+  const lPrice = s => { const b = lBl(s); return b && b.sales > 0 ? b.avg : null; };
+  const lRatio = s => (lPrice(s) != null && s.rrp ? lPrice(s) / s.rrp : null);
+  function lStatus(s) {
+    const today = localTodayIso();
+    if (s.released === false || (s.launch && s.launch > today)) return "upcoming";
+    if (s.exit && s.exit <= today) return "retired";
+    if (s.exit && (Date.parse(s.exit) - Date.parse(today)) / 86400000 <= L_RETIRING_DAYS) return "retiring";
+    return "available";
+  }
+  function lSize(s) {
+    if (s.pieces == null) return "";
+    return Object.keys(L_SIZES).find(k => s.pieces >= L_SIZES[k][0] && s.pieces <= L_SIZES[k][1]) || "";
+  }
+  const lPieces = n => (n == null ? "" : `${n.toLocaleString("en-US")} piece${n === 1 ? "" : "s"}`);
+  function lDeltaHtml(price, rrp) {
+    if (price == null || !rrp) return "";
+    const r = price / rrp, pct = Math.abs(r - 1) * 100;
+    if (pct < 0.5) return `<span class="tile-delta">at retail</span>`;
+    if (r < 1) return `<span class="tile-delta below">${pct.toFixed(0)}% below retail</span>`;
+    return `<span class="tile-delta above">${r >= 2 ? `${r.toFixed(1)}× retail` : `${pct.toFixed(0)}% above retail`}</span>`;
+  }
+  // What shows when a set has no picture, or its picture fails: its number.
+  function lPanelHtml(s) {
+    return `<div class="tile-art tile-panel" aria-hidden="true"><span class="tile-kind">${escapeHtml(s.theme)}</span><span class="tile-code">${escapeHtml(s.number)}</span><span class="tile-bars"><span></span></span></div>`;
+  }
+  function lTileHtml(s) {
+    const st = lStatus(s), price = lPrice(s);
+    const open = lOpen && s.id === lSelectedId;
+    const pic = s.thumb && !L_BAD_IMG.has(s.thumb)
+      ? `<img class="tile-art l-img" src="${s.thumb}" width="240" height="180" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+      : lPanelHtml(s);
+    const chip = st !== "available" ? `<span class="l-status ${st}">${L_STATUS_NAME[st]}</span>` : "";
+    const size = lSize(s);
+    let priceHtml, vendor, delta = "";
+    if (price != null) { priceHtml = `${lMoney(price)}`; vendor = "BrickLink avg sold"; delta = lDeltaHtml(price, s.rrp); }
+    else if (s.rrp) { priceHtml = `<span class="tile-none">Retail ${lMoney(s.rrp)}</span>`; vendor = lBl(s) ? "no BrickLink sales yet" : "LEGO US retail"; }
+    else { priceHtml = `<span class="tile-none">No price yet</span>`; vendor = ""; }
+    return `<article class="tile l-tile${open ? " is-open" : ""}" data-tile="${s.id}">`
+      + `<div class="l-pic">${pic}${chip}<span class="l-num" aria-hidden="true">${escapeHtml(s.number)}</span></div>`
+      + `<div class="tile-body">`
+      + (s.universe !== "LEGO original" ? `<p class="l-uni">${escapeHtml(s.universe)}</p>` : "")
+      + `<h3 class="tile-name"><button type="button" class="tile-open" data-select="${s.id}" aria-expanded="${open}" aria-controls="lDetail">${escapeHtml(s.name)}</button></h3>`
+      + `<p class="tile-sub"><span class="sr-only">Set ${escapeHtml(s.number)}, </span>${escapeHtml(s.theme)}${s.year ? ` · ${s.year}` : ""}${st !== "available" ? `<span class="sr-only">, ${L_STATUS_NAME[st]}</span>` : ""}</p>`
+      + (s.pieces != null ? `<p class="l-meta">${lPieces(s.pieces)}${size ? ` · ${L_SIZE_NAME[size]}` : ""}</p>` : "")
+      + `<p class="tile-price">${priceHtml}</p>`
+      + `<p class="tile-row"><span class="tile-vendor">${vendor}</span>${delta}</p>`
+      + `</div></article>`;
+  }
+  function lCardHtml(s) {
+    const st = lStatus(s), bl = lBl(s), price = lPrice(s);
+    const name = escapeHtml(s.name);
+    const big = s.img && !L_BAD_IMG.has(s.img) ? s.img : s.thumb && !L_BAD_IMG.has(s.thumb) ? s.thumb : "";
+    const pic = big ? `<div class="l-hero-pic"><img class="l-img" src="${big}" alt="Box picture of LEGO set ${escapeHtml(s.number)}, ${name}" decoding="async" referrerpolicy="no-referrer"></div>`
+      : `<div class="l-hero-pic">${lPanelHtml(s)}</div>`;
+    const fetched = LEGO_DOC?.prices?.fetched_at;
+    const day = fmtUtcDay(fetched);
+    let priceBlock;
+    if (price != null) {
+      let badge = "";
+      if (s.rrp) {
+        const r = price / s.rrp;
+        if (r < 0.95) badge = `<span class="discount-badge">${Math.round((1 - r) * 100)}% below retail</span>`;
+        else if (r >= 1.05) badge = `<span class="g-over">${r >= 2 ? `${r.toFixed(1)}× retail` : `${Math.round((r - 1) * 100)}% above retail`}</span>`;
+      }
+      priceBlock = `<div class="price-row"><div>
+          <div class="price-label">${day ? `${day} · ` : ""}BrickLink · average sold, new, last 6 months</div>
+          <span class="price-main">${lMoney(price)}</span>
+          <span class="price-msrp g-msrp">${s.rrp ? `LEGO US retail ${lMoney(s.rrp)}` : "No LEGO US retail price on record"}</span>
+        </div>${badge}</div>
+        <div class="l-sold">
+          <div><span class="k">Lowest sale</span><span class="v">${bl.min != null ? `${lMoney(bl.min)}` : "n/a"}</span></div>
+          <div><span class="k">Highest sale</span><span class="v">${bl.max != null ? `${lMoney(bl.max)}` : "n/a"}</span></div>
+          <div><span class="k">Sales</span><span class="v">${bl.sales.toLocaleString("en-US")}</span> <span class="l-meta">${bl.units.toLocaleString("en-US")} sets</span></div>
+        </div>`;
+    } else {
+      const why = !legoFresh() ? "No BrickLink price right now: today's daily run has not brought one in yet."
+        : bl ? "Nobody has sold this set new through a US BrickLink store in the last six months."
+        : st === "upcoming" ? "Not out yet, so there are no sales to average."
+        : "BrickLink was not checked for this set today.";
+      priceBlock = `<div class="price-row"><div><div class="price-label">${escapeHtml(why)}</div>
+          <span class="price-main">${s.rrp ? `${lMoney(s.rrp)}` : "n/a"}</span>
+          <span class="price-msrp g-msrp">${s.rrp ? "LEGO US retail price" : "No LEGO US retail price on record"}</span></div></div>`;
+    }
+    const when = d => (d ? formatDate(d) : "");
+    const statusText = st === "upcoming" ? `Coming${s.launch ? ` ${when(s.launch)}` : ""}`
+      : st === "retired" ? `Retired${s.exit ? ` ${when(s.exit)}` : ""}`
+      : st === "retiring" ? `On sale, leaving LEGO.com by ${when(s.exit)} (Brickset's date)`
+      : `On sale${s.launch ? ` since ${when(s.launch)}` : ""}`;
+    const ppp = price != null && s.pieces ? price / s.pieces : s.rrp && s.pieces ? s.rrp / s.pieces : null;
+    const facts = [
+      ["Status", escapeHtml(statusText)],
+      ["Universe", escapeHtml(s.universe)],
+      ["Product line", escapeHtml(s.theme) + (s.subtheme ? ` · ${escapeHtml(s.subtheme)}` : "")],
+      ["Pieces", s.pieces != null ? `${s.pieces.toLocaleString("en-US")}${lSize(s) ? ` (${L_SIZE_NAME[lSize(s)]})` : ""}` : "n/a"],
+      ["Minifigures", s.minifigs != null ? String(s.minifigs) : "n/a"],
+      ["Per piece", ppp != null ? `${(ppp * 100).toFixed(1)}¢ ${price != null ? "at the BrickLink average" : "at retail"}` : "n/a"],
+    ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    const bricklink = safeUrl(`https://www.bricklink.com/v2/catalog/catalogitem.page?S=${encodeURIComponent(s.id)}#T=P`);
+    const brickset = safeUrl(`https://brickset.com/sets/${encodeURIComponent(s.id)}`);
+    const legoCom = st !== "retired" ? safeUrl(`https://www.lego.com/en-us/search?q=${encodeURIComponent(s.number)}`) : null;
+    const links = [
+      bricklink ? `<a class="vendor-btn" href="${bricklink}" target="_blank" rel="noopener noreferrer">View on BrickLink<span class="sr-only">: ${name}</span></a>` : "",
+      legoCom ? `<a class="view-cards" href="${legoCom}" target="_blank" rel="noopener noreferrer">Find on LEGO.com<span class="sr-only">: ${name}</span></a>` : "",
+      brickset ? `<a class="view-cards" href="${brickset}" target="_blank" rel="noopener noreferrer">Brickset page<span class="sr-only">: ${name}</span></a>` : "",
+    ].join("");
+    return `
+      <article class="card l-card is-selected" data-lid="${s.id}">
+        <div class="l-hero">
+          ${pic}
+          <div>
+            <div class="g-code">${escapeHtml(s.number)} · ${escapeHtml(s.theme)}${s.year ? ` · ${s.year}` : ""}</div>
+            <h3 class="card-name">${name}</h3>
+            ${priceBlock}
+            <dl class="l-facts">${facts}</dl>
+            <div class="vendor-row">${links}</div>
+            <p class="l-note">BrickLink figures are new sets sold by US stores in the last six months, before shipping, fetched once a day and shown for 24 hours. Retail is LEGO's US price as Brickset records it. Picture and set details: Brickset.</p>
+          </div>
+        </div>
+      </article>`;
+  }
+  // The universe, product line and year menus, from the sets themselves.
+  function fillLegoFilters() {
+    if (lFiltersFilled) return;
+    lFiltersFilled = true;
+    const count = key => { const m = new Map(); for (const s of LEGO) m.set(s[key], (m.get(s[key]) || 0) + 1); return m; };
+    const fill = (id, map, sort, label) => {
+      const sel = $(id);
+      const keep = sel.options[0];
+      sel.innerHTML = "";
+      sel.append(keep);
+      for (const [v] of [...map.entries()].sort(sort)) {
+        const o = document.createElement("option");
+        o.value = String(v);
+        o.textContent = label(v, map.get(v));
+        sel.append(o);
+      }
+    };
+    const unis = count("universe");
+    fill("lUniverse", unis, (a, b) => (a[0] === "LEGO original") - (b[0] === "LEGO original") || b[1] - a[1] || String(a[0]).localeCompare(String(b[0])), (v, n) => `${v} (${n})`);
+    fill("lLine", count("theme"), (a, b) => String(a[0]).localeCompare(String(b[0])), (v, n) => `${v} (${n})`);
+    fill("lYear", count("year"), (a, b) => b[0] - a[0], (v, n) => `${v} (${n})`);
+    for (const [key, id] of [["luni", "lUniverse"], ["lline", "lLine"], ["lyear", "lYear"]]) {
+      const v = lUrl[key];
+      if (v && [...$(id).options].some(o => o.value === v)) $(id).value = v;
+    }
+  }
+  function legoShown() {
+    const q = $("lSearch").value.trim().toLowerCase().replace(/['’]/g, "");
+    const uni = $("lUniverse").value, line = $("lLine").value, size = $("lSize").value;
+    const status = $("lStatus").value, year = $("lYear").value, sort = $("lSort").value;
+    const list = LEGO.filter(s => {
+      if (uni !== "all" && s.universe !== uni) return false;
+      if (line !== "all" && s.theme !== line) return false;
+      if (size !== "all" && lSize(s) !== size) return false;
+      if (year !== "all" && String(s.year) !== year) return false;
+      if (status !== "all") {
+        const st = lStatus(s);
+        if (status === "available" ? st !== "available" && st !== "retiring" : st !== status) return false;
+      }
+      if (q && !`${s.name} ${s.number} ${s.id} ${s.theme} ${s.subtheme} ${s.universe}`.toLowerCase().replace(/['’]/g, "").includes(q)) return false;
+      return true;
+    });
+    const none = (a, b, f) => (f(a) == null) - (f(b) == null);
+    const ppp = s => (lPrice(s) != null && s.pieces ? lPrice(s) / s.pieces : null);
+    const num = s => (/^\d+$/.test(s.number) ? Number(s.number) : Infinity);
+    const newest = (a, b) => (b.launch || `${b.year}`).localeCompare(a.launch || `${a.year}`) || b.year - a.year || num(a) - num(b);
+    const by = {
+      releaseDesc: newest,
+      releaseAsc: (a, b) => -newest(a, b),
+      deal: (a, b) => none(a, b, lRatio) || lRatio(a) - lRatio(b),
+      gain: (a, b) => none(a, b, lRatio) || lRatio(b) - lRatio(a),
+      priceAsc: (a, b) => none(a, b, lPrice) || lPrice(a) - lPrice(b),
+      priceDesc: (a, b) => none(a, b, lPrice) || lPrice(b) - lPrice(a),
+      piecesDesc: (a, b) => (b.pieces ?? -1) - (a.pieces ?? -1),
+      ppp: (a, b) => none(a, b, ppp) || ppp(a) - ppp(b),
+      name: (a, b) => a.name.localeCompare(b.name),
+    };
+    return list.slice().sort(by[sort] || newest);
+  }
+  function renderLegoStats() {
+    const fresh = legoFresh();
+    const priced = LEGO.filter(s => lPrice(s) != null).length;
+    const lines = new Set(LEGO.map(s => s.theme)).size;
+    const solid = LEGO.filter(s => lRatio(s) != null && lBl(s).sales >= 3);
+    const gain = solid.filter(s => lStatus(s) === "retired").sort((a, b) => lRatio(b) - lRatio(a))[0];
+    const deal = solid.slice().sort((a, b) => lRatio(a) - lRatio(b))[0];
+    const pct = r => (r >= 1 ? `${Math.round((r - 1) * 100)}% above retail` : `${Math.round((1 - r) * 100)}% below retail`);
+    const stat = (label, val, sub) => `<div class="stat"><div class="stat-label">${label}</div><div class="stat-val">${val}</div><div class="stat-sub">${sub}</div></div>`;
+    const since = LEGO_DOC?.catalog?.startYear;
+    $("lStats").innerHTML = [
+      stat("Sets tracked", LEGO.length.toLocaleString("en-US"), `${lines} product lines${Number.isInteger(since) ? ` · since ${since}` : ""}`),
+      stat("Priced at BrickLink", fresh ? `${priced.toLocaleString("en-US")} of ${LEGO.length.toLocaleString("en-US")}` : "n/a",
+        fresh ? `new sales, last 6 months · ${escapeHtml(fmtUtcDay(LEGO_DOC.prices.fetched_at) || "today")}` : "waiting for today's run"),
+      stat("Biggest gain, retired", gain ? escapeHtml(gain.name) : "n/a", gain ? `${pct(lRatio(gain))} · ${lMoney0(lPrice(gain))} vs ${lMoney0(gain.rrp)}` : "no prices today"),
+      stat("Furthest below retail", deal ? escapeHtml(deal.name) : "n/a", deal ? `${pct(lRatio(deal))} · ${lMoney0(lPrice(deal))} vs ${lMoney0(deal.rrp)}` : "no prices today"),
+    ].join("");
+    $("lTracked").textContent = `${LEGO.length.toLocaleString("en-US")} sets`;
+  }
+  function renderLego() {
+    const list = $("lList"), detail = $("lDetail");
+    if (legoMissing || !LEGO.length) {
+      fillTiles(list, detail, "", `<p class="empty tiles-empty" role="status">The LEGO sets arrive with the first daily run after the Brickset and BrickLink keys are set up.</p>`, null);
+      $("lCount").textContent = "No LEGO data yet";
+      $("lTracked").textContent = "waiting for data";
+      $("lStats").innerHTML = "";
+      $("lMore").hidden = true;
+      return;
+    }
+    fillLegoFilters();
+    const shown = legoShown();
+    const page = shown.slice(0, lLimit);
+    if (lOpen && !page.some(s => s.id === lSelectedId)) { lOpen = false; detail.hidden = true; }
+    const act = document.activeElement;
+    const focused = act && act.matches && act.matches(".tile-open") && list.contains(act) ? act.dataset.select : null;
+    const html = page.map(s => { try { return lTileHtml(s); } catch (err) { console.error(`Could not render the tile of ${s.id}:`, err); return ""; } }).join("");
+    fillTiles(list, detail, html, `<p class="empty tiles-empty">No LEGO sets match these filters.</p>`, lOpen ? lSelectedId : null);
+    markTiles(list, lOpen ? lSelectedId : null);
+    if (focused) list.querySelector(`.tile-open[data-select="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+    const more = $("lMore");
+    const left = shown.length - page.length;
+    more.hidden = left <= 0;
+    more.textContent = `Show ${Math.min(L_PAGE, left).toLocaleString("en-US")} more`;
+    const n = shown.length.toLocaleString("en-US"), all = LEGO.length.toLocaleString("en-US");
+    $("lCount").textContent = (shown.length === LEGO.length ? `${all} sets` : `${n} of ${all} sets match`)
+      + (left > 0 ? `, showing the first ${page.length.toLocaleString("en-US")}` : "");
+    renderLegoStats();
+  }
+  function selectLego(id, { focusHead = false, reveal = true } = {}) {
+    const s = lById(id);
+    if (!s) return;
+    const list = $("lList"), detail = $("lDetail");
+    $("lGrid").innerHTML = lCardHtml(s);
+    lSelectedId = id;
+    lOpen = true;
+    detail.hidden = false;
+    markTiles(list, id);
+    placeDetailIn(list, detail);
+    if (reveal) revealDetail(list.querySelector(`.tile[data-tile="${CSS.escape(id)}"]`), detail);
+    if (focusHead) focusCardName($("lGrid").querySelector(".l-card"));
+  }
+  function closeLego({ focusTile = true } = {}) {
+    if (!lOpen) return;
+    const list = $("lList"), detail = $("lDetail");
+    const had = detail.contains(document.activeElement);
+    lOpen = false;
+    detail.hidden = true;
+    markTiles(list, null);
+    placeDetailIn(list, detail);
+    if (focusTile || had) list.querySelector(`.tile-open[data-select="${CSS.escape(lSelectedId)}"]`)?.focus({ preventScroll: true });
+  }
+  function showLego() {
+    loadLego().then(() => {
+      $("gameCountLego").textContent = LEGO.length ? LEGO.length.toLocaleString("en-US") : "";
+      if (GAME !== "lego") return;
+      safely("lego", renderLego);
+    }).catch(err => {
+      console.error("LEGO sets unavailable:", err);
+      fillTiles($("lList"), $("lDetail"), "", `<p class="empty tiles-empty" role="alert">The LEGO sets could not be loaded. Refresh to retry.</p>`, null);
+      $("lCount").textContent = "LEGO sets unavailable";
+      $("lTracked").textContent = "unavailable";
+    });
+  }
+  // A picture that fails gives way to the set's number, for this visit.
+  function onLegoImageError(ev) {
+    const img = ev.target;
+    if (!(img instanceof HTMLImageElement) || !img.classList.contains("l-img")) return;
+    L_BAD_IMG.add(img.getAttribute("src"));
+    const s = lById(img.closest("[data-tile]")?.dataset.tile || img.closest("[data-lid]")?.dataset.lid || "");
+    if (s) img.outerHTML = lPanelHtml(s); else img.remove();
   }
 
   // Rebuilding the grid destroys whatever control had keyboard focus (focus
@@ -8911,6 +9366,13 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
       const v = params.get(key);
       if (v && [...$(id).options].some(o => o.value === v)) $(id).value = v;
     }
+    const lq = params.get("lq");
+    if (lq) $("lSearch").value = lq;
+    for (const [key, id] of [["lsize", "lSize"], ["lstatus", "lStatus"], ["lsort", "lSort"]]) {
+      const v = params.get(key);
+      if (v && [...$(id).options].some(o => o.value === v)) $(id).value = v;
+    }
+    lUrl = { luni: params.get("luni") || "", lline: params.get("lline") || "", lyear: params.get("lyear") || "" };
     if (params.get("watching") === "1") {
       watchOnly = true;
       watchOnlyChip.classList.add("active");
@@ -8941,6 +9403,16 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
       if ($("gKind").value !== "all") params.set("gkind", $("gKind").value);
       if ($("gColor").value !== "all") params.set("gcolor", $("gColor").value);
       if ($("gSort").value !== "releaseDesc") params.set("gsort", $("gSort").value);
+    }
+    if (GAME === "lego") {
+      params.set("game", "lego");
+      const lq = $("lSearch").value.trim();
+      if (lq) params.set("lq", lq);
+      for (const [key, id, def] of [["luni", "lUniverse", "all"], ["lline", "lLine", "all"], ["lsize", "lSize", "all"],
+        ["lstatus", "lStatus", "all"], ["lyear", "lYear", "all"], ["lsort", "lSort", "releaseDesc"]]) {
+        const v = lFiltersFilled || !["luni", "lline", "lyear"].includes(key) ? $(id).value : lUrl[key] || def;
+        if (v && v !== def) params.set(key, v);
+      }
     }
     return params;
   }
@@ -9744,7 +10216,7 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
         && Object.entries(v.items).every(([key, item]) => itemKeyParts(key) && cleanItem(item)) ? v : undefined,
       theme: v => (v === "light" || v === "dark") ? v : undefined,
       cardview: v => (v === "grid" || v === "list") ? v : undefined,
-      game: v => (v === "mtg" || v === "gundam") ? v : undefined,
+      game: v => (v === "mtg" || v === "gundam" || v === "lego") ? v : undefined,
       lastvisit: v => typeof v === "string" && dayNum(v) != null && v <= localTodayIso() ? v : undefined,
     };
     for (const name of BACKUP_KEYS) {
@@ -10068,6 +10540,25 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
     $("gReset").addEventListener("click", () => {
       $("gSearch").value = ""; $("gKind").value = "all"; $("gColor").value = "all"; $("gSort").value = "releaseDesc";
       gRefresh();
+    });
+    wireTiles($("lList"), $("lDetail"), () => lOpen, () => lSelectedId, selectLego, closeLego);
+    $("lList").addEventListener("error", onLegoImageError, true);
+    const lRefresh = () => { lLimit = L_PAGE; safely("lego", renderLego); writeUrlState(); };
+    let lSearchTimer = null;
+    $("lSearch").addEventListener("input", () => { clearTimeout(lSearchTimer); lSearchTimer = setTimeout(lRefresh, 150); });
+    ["lUniverse", "lLine", "lSize", "lStatus", "lYear", "lSort"].forEach(id => $(id).addEventListener("change", lRefresh));
+    $("lReset").addEventListener("click", () => {
+      $("lSearch").value = "";
+      for (const id of ["lUniverse", "lLine", "lSize", "lStatus", "lYear"]) $(id).value = "all";
+      $("lSort").value = "releaseDesc";
+      lRefresh();
+    });
+    $("lMore").addEventListener("click", () => {
+      const first = lLimit;
+      lLimit += L_PAGE;
+      safely("lego", renderLego);
+      // Focus moves to the first new tile, so a keyboard reader goes on from there.
+      $("lList").querySelectorAll(".tile-open")[first]?.focus();
     });
     $("gCardsClose").addEventListener("click", closeModal);
     $("gCardsModal").addEventListener("click", e => { if (e.target === $("gCardsModal")) closeModal(); });
@@ -10661,6 +11152,7 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
     safely("url", readUrlState);
     $("gameCountMtg").textContent = PRECONS.length;
     loadGundam().then(() => { $("gameCountGundam").textContent = GUNDAM.length; }).catch(() => {});
+    loadLego().then(() => { $("gameCountLego").textContent = LEGO.length ? LEGO.length.toLocaleString("en-US") : ""; }).catch(() => {});
     // The address decides first: a Magic dialog link (deck, box or card)
     // opens on Magic even beside game=gundam; then game=; then any Magic
     // filter (a Gundam link always carries game=gundam); else the saved choice.
@@ -10669,7 +11161,8 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
     const magicLink = ["deck", "box", "card"].some(k => startParams.has(k));
     const savedGame = await loadKey("game");
     const magicFilter = ["q", "year", "type", "edition", "sort", "colors", "brackets", "watching"].some(k => startParams.has(k));
-    const startGame = magicLink ? "mtg" : urlGame === "gundam" ? "gundam" : urlGame || magicFilter ? "mtg" : savedGame === "gundam" ? "gundam" : "mtg";
+    const known = g => g === "gundam" || g === "lego";
+    const startGame = magicLink ? "mtg" : known(urlGame) ? urlGame : urlGame || magicFilter ? "mtg" : known(savedGame) ? savedGame : "mtg";
     safely("stale", updateStaleBanner);
     safely("stats", renderStats);
     // Deal of the Day and the feed rank by history (lows, ranges), so they

@@ -29,6 +29,7 @@ box index and the weekly history since 2024), and before that 2026-10-30
 | **[ScryCheck](https://scrycheck.com/precons)** | Power score and bracket per deck | Hand entered in `decks.json`; the scraper never calls it |
 | **Wizards of the Coast** | Product names, release dates, recent MSRPs, face commanders; the Comprehensive Rules behind the keyword glossary; the Commander Game Changers list | Hand entered in `decks.json` from Wizards product pages, buyers guides and decklists; `keywords.json` written by hand from the rules; Game Changers read from MTGJSON, which carries Wizards' list |
 | **[Scryfall](https://scryfall.com/)** image server | Card images in the card lists; the commander art crop on each deck's tile | The page links `cards.scryfall.io` directly (the tiles' art crops, and card lists when opened); the scraper never calls Scryfall |
+| **[Brickset](https://brickset.com/)** API v3 and **[BrickLink](https://www.bricklink.com/)** API | LEGO sets: the catalog, pictures and LEGO's US retail price (Brickset); six months of new sales by US stores (BrickLink price guide) | Each needs a key, kept as GitHub secrets; read by `lego.py` in its own job (see [LEGO sets](#lego-sets-legojson)) |
 | **TCGplayer** Gundam Card Game (via TCGCSV) and **Bandai** | Gundam starter deck and booster box prices, card details and prices of the verified decklists, weekly history since 2025; product names, release dates and MSRPs | TCGCSV category 86 as above; Bandai's English product pages entered by hand in `gundam.json` (see [Gundam Card Game](#gundam-card-game-gundamjson)) |
 
 Only TCGplayer and Card Kingdom are price **vendors** (places the page sends
@@ -1068,6 +1069,94 @@ data. Phase 5 of the scraper (`gundam.py`) does the work.
   (`gate_gundam_coverage`), and a sealed price outside 0.1 to 25 times its
   MSRP is a note.
 
+## LEGO sets (`lego.json`)
+
+Added 2026-12-18. A third tab beside Magic and Gundam: every regular LEGO
+set since 2020, with its picture, LEGO's US retail price and what it sold
+for new on BrickLink over the last six months. `lego.py` writes
+`lego.json` in its own job of the scrape workflow (`lego`), so it shares no
+run time, package or failure with the Magic and Gundam scrape: the commit
+job waits for it but commits without it, and a `lego.json` that fails its
+checks is left out while the Magic data still commits.
+
+- **Why these sources.** TCGplayer sells no LEGO: none of TCGCSV's 95
+  categories is LEGO (checked 2026-12-18). LEGO.com has no public API, and
+  scraping it is the kind of access this project refuses (see Amazon
+  below). BrickLink is the LEGO Group's own marketplace and has an
+  official API with a price guide; Brickset has an official API with the
+  set catalog, pictures and LEGO's retail prices.
+- **Catalog** (Brickset API v3, `getSets`, 500 sets a call, one year at a
+  time from `startYear` to next year: about 20 of the key's 100 calls a
+  day). `lego.config.json`, kept by hand, decides what counts: category
+  `Normal`, year from `startYear` (2020), at least `minPieces` (25)
+  pieces, not an `excludeThemes` theme (minifigure packs, gear, books,
+  promotional, Duplo and the like) and not an `excludePackaging` kind
+  (polybags, foil packs). Each set keeps its number and variant (`id`,
+  like `10305-1`), name, year, theme (the page calls it the product line),
+  subtheme, pieces, minifigures, LEGO's US retail price
+  (`LEGOCom.US.retailPrice`, `rrp`), launch and exit dates, whether it is
+  released, and Brickset's two picture URLs (`thumb` 240 px for tiles,
+  `img` for the open set; only `https://images.brickset.com/sets/...`
+  is kept). A Brickset failure keeps the previous catalog (`catalog.carried`).
+- **Universe.** The story world, for the Universe filter, from
+  `lego.config.json` `universes`: the first universe whose `match` equals
+  the theme or subtheme, else whose `names` appears in the set name as
+  whole words, else "LEGO original". So a Star Wars BrickHeadz figure is
+  Star Wars in the Universe filter and BrickHeadz in the Product line
+  filter. Edit the table to add a universe or fix a miss.
+- **Size** (page only): Small under 300 pieces, Medium 300 to 999, Large
+  1,000 to 2,999, Huge 3,000 and up.
+- **Status** (page only, from the dates on the reader's day): Coming
+  (not released, or launch ahead), Retired (exit date passed), Retiring
+  (exit date within six months; Brickset's date, so it can move), else On
+  sale.
+- **Prices** (BrickLink API, `GET /items/SET/<id>/price?guide_type=sold&
+  new_or_used=N&country_code=US&currency_code=USD`, OAuth 1.0 HMAC-SHA1):
+  `bl.avg`, `bl.min` and `bl.max` are BrickLink's average, lowest and
+  highest price of the last six months of new sales by US stores, before
+  shipping; `bl.sales` how many times it sold and `bl.units` how many sets.
+  A set nobody sold has `sales` 0 and no prices. One call a set, three at a
+  time, sets on sale first, then retired ones, each newest first; unreleased
+  sets are not priced; `bricklinkDailyBudget` (4,500) caps the calls, and
+  the sets past it are listed in `prices.note` and show their retail price
+  only. BrickLink is commonly said to allow 5,000 calls a day (not
+  confirmed from BrickLink's own pages, see below). A refused key, BrickLink
+  answers HTTP 200 with `meta.code` 401 (seen 2026-12-18), stops the run
+  with no BrickLink figure at all.
+- **No carrying, no history.** Every BrickLink figure in `lego.json` was
+  fetched by the run that wrote it; the page shows them only while
+  `prices.fetched_at` is under 24 hours old, and no BrickLink price history
+  is kept, so a LEGO set has no chart and the movers ticker hides on the
+  LEGO tab. Reason: excerpts of BrickLink's API Terms of Use say shown data
+  may not lag BrickLink's site by more than 24 hours and caching is limited
+  to what is reasonable. The full terms could not be read from here
+  (BrickLink's site sits behind a CAPTCHA and its help center refused the
+  request, 2026-12-18), so the owner should read them when registering and
+  this section should be updated with what they say.
+- **Keys** (GitHub repository secrets, only on the `lego` job's fetch step):
+  `BRICKSET_API_KEY` (request at brickset.com, Tools, Web services; 100
+  calls a day to start, and Brickset asks to be contacted when a site goes
+  into production); `BRICKLINK_CONSUMER_KEY`, `BRICKLINK_CONSUMER_SECRET`,
+  `BRICKLINK_TOKEN`, `BRICKLINK_TOKEN_SECRET` (BrickLink, API registration
+  under your account; BrickLink issues tokens per IP address, and GitHub's
+  runners change IP, so the token's IP and mask are both 0.0.0.0, which
+  community guides report works). Without the Brickset key nothing is
+  written; without the BrickLink keys the catalog is written with no prices.
+- **Brickset's terms**: the API "cannot be used to create 'copycat'
+  websites". The tab shows a set's name, picture, theme, pieces and retail
+  price beside its prices, and links each set to its Brickset page.
+- **Pictures**: Brickset's image server, linked directly (the CSP allows
+  `https://images.brickset.com`); a picture that fails gives way to the set
+  number. The pictures are the LEGO Group's; the footer carries the LEGO
+  trademark notice.
+- **Checks**: `test_lego.py` (offline; in `validate.yml` and twice in the
+  `lego` job): OAuth signing against the published OAuth 1.0a worked
+  example, the config filters, universes, BrickLink parsing with the
+  example from BrickLink's manual, the budget, a Brickset outage, refused
+  keys (both shapes), no keys, no secret in the file, and the shape of
+  `lego.json`. The commit job checks the file again with the standard
+  library before placing it.
+
 ---
 
 ## Share links and what stays in your browser
@@ -1358,6 +1447,17 @@ duplicates information we already have to within about 5%.
   breach.
 
 CamelCamelCamel and Keepa are independent companies (no ownership link).
+
+### LEGO.com and TCGplayer for LEGO: not possible (2026-12-18)
+
+- **LEGO.com** has no public price API; reading its store pages
+  automatically is the scraping this project refuses. Its retail price comes
+  from Brickset instead, and each set on sale links to a LEGO.com search.
+- **TCGplayer** has no LEGO category (none of TCGCSV's 95 categories).
+- **Rebrickable** offers free set lists and pictures, but its terms page
+  sits behind a Cloudflare check that could not be read from here; its set
+  list was used only on the developer's machine to size the catalog (about
+  500 to 640 regular sets a year since 2020), not published.
 
 ### Cardmarket (EU): wanted, but blocked
 

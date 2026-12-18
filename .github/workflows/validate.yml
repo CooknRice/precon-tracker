@@ -53,8 +53,13 @@ jobs:
         # that every file the manifest and the service worker name exists.
         run: python test_data_integrity.py --page
 
+      - name: Test the LEGO module and lego.json
+        # Offline: Brickset and BrickLink are faked; the committed lego.json,
+        # once there is one, is checked too.
+        run: python -I test_lego.py
+
       - name: Compile the Python
-        run: python -m py_compile scrape_prices.py gundam.py history_long.py test_data_integrity.py
+        run: python -m py_compile scrape_prices.py gundam.py history_long.py test_data_integrity.py lego.py test_lego.py
 
       - name: Check page and service worker syntax
         # Parse only: a syntax error in the inline script blanks the page for

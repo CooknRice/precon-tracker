@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "startYear": 2020,
+  "minPieces": 25,
+  "excludeThemes": [
+    "Bulk Bricks",
+    "Books",
+    "Collectable Minifigures",
+    "Duplo",
+    "Education",
+    "Gear",
+    "Key Chains",
+    "Magnets",
+    "Miscellaneous",
+    "Promotional",
+    "Service Packs",
+    "Supplemental"
+  ],
+  "excludePackaging": ["Polybag", "Foil pack", "Blister pack", "Bag"],
+  "bricklinkDailyBudget": 4500,
+  "bricklinkWorkers": 3,
+  "universes": [
+    {"name": "Star Wars", "match": ["Star Wars"], "names": ["Star Wars", "Mandalorian", "Millennium Falcon"]},
+    {"name": "Marvel", "match": ["Marvel Super Heroes", "Marvel", "Spidey"], "names": ["Marvel", "Avengers", "Spider-Man", "Iron Man", "X-Men"]},
+    {"name": "DC", "match": ["DC Comics Super Heroes", "DC Super Heroes", "DC", "Batman"], "names": ["Batman", "Batmobile", "Superman", "Wonder Woman"]},
+    {"name": "Harry Potter", "match": ["Harry Potter", "Fantastic Beasts", "Wizarding World"], "names": ["Harry Potter", "Hogwarts", "Hagrid"]},
+    {"name": "Disney", "match": ["Disney", "Disney Princess", "Disney Pixar", "Frozen", "Mickey and Friends"], "names": ["Disney", "Pixar", "Mickey Mouse", "Minnie Mouse", "Stitch"]},
+    {"name": "Jurassic World", "match": ["Jurassic World", "Jurassic Park"], "names": ["Jurassic"]},
+    {"name": "Super Mario", "match": ["Super Mario"], "names": ["Super Mario", "Mario Kart", "Bowser"]},
+    {"name": "The Legend of Zelda", "match": ["The Legend of Zelda"], "names": ["Zelda"]},
+    {"name": "Animal Crossing", "match": ["Animal Crossing"], "names": []},
+    {"name": "Minecraft", "match": ["Minecraft"], "names": ["Minecraft"]},
+    {"name": "Sonic the Hedgehog", "match": ["Sonic the Hedgehog"], "names": ["Sonic"]},
+    {"name": "The Lord of the Rings", "match": ["The Lord of the Rings", "Lord of the Rings", "The Hobbit"], "names": ["Rivendell", "Barad-d\u00fbr", "Lord of the Rings"]},
+    {"name": "Pok\u00e9mon", "match": ["Pok\u00e9mon", "Pokemon"], "names": ["Pok\u00e9mon", "Pikachu"]},
+    {"name": "Avatar", "match": ["Avatar"], "names": []},
+    {"name": "Fortnite", "match": ["Fortnite"], "names": []},
+    {"name": "Wicked", "match": ["Wicked"], "names": []},
+    {"name": "One Piece", "match": ["One Piece"], "names": []},
+    {"name": "Indiana Jones", "match": ["Indiana Jones"], "names": ["Indiana Jones"]},
+    {"name": "Ninjago", "match": ["Ninjago"], "names": []}
+  ]
+}
