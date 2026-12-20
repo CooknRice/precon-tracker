@@ -1,9 +1,9 @@
 {"product_id":"gundam-st14",
 "name":"Heavy Dominion",
 "code":"ST14",
-"updated_at":"2026-12-19T06:30:27.076111+00:00",
+"updated_at":"2026-12-20T06:37:24.786026+00:00",
 "sources":["https://www.gundam-gcg.com/en/products/st14.html","https://premium.gamepedia.jp/toreca/archives/27645","https://exburst.dev/gundam/deck/459053"],
-"totals":{"tcg":8.75},
+"totals":{"tcg":8.72},
 "cards":[
 {"number":"ST14-001","name":"The-O","type":"Unit","color":"White","level":"9","cost":"8","ap":"6","hp":"7","rarity":"Legend Rare","qty":2,"tcg_id":"716412","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST14-001"},
 {"number":"ST14-002","name":"Gundam NT-1 Full Armor","type":"Unit","color":"White","level":"5","cost":"4","ap":"4","hp":"4","rarity":"Common","qty":3,"tcg_id":"716413","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST14-002"},
@@ -35,7 +35,7 @@
 [0.14],
 [0.16],
 [0.18],
-[0.28],
+[0.27],
 [0.18],
 [0.21],
 [0.13]
