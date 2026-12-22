@@ -1,9 +1,9 @@
 {"product_id":"gundam-st10",
 "name":"Generation Pulse",
 "code":"ST10",
-"updated_at":"2026-12-20T06:37:24.786026+00:00",
+"updated_at":"2026-12-22T07:39:38.258403+00:00",
 "sources":["https://www.gundam-gcg.com/en/products/st10.html","https://premium.gamepedia.jp/toreca/archives/21140","https://exburst.dev/gundam/deck/459049"],
-"totals":{"tcg":12.86},
+"totals":{"tcg":12.91},
 "cards":[
 {"number":"ST10-001","name":"Zeta Gundam (EX)","type":"Unit","color":"Blue","level":"7","cost":"6","ap":"5","hp":"5","rarity":"Legend Rare","qty":2,"tcg_id":"701003","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST10-001"},
 {"number":"ST10-002","name":"Zeta Gundam","type":"Unit","color":"Blue","level":"5","cost":"4","ap":"4","hp":"4","rarity":"Common","qty":3,"tcg_id":"701004","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST10-002"},
@@ -23,20 +23,20 @@
 {"number":"ST10-016","name":"Luna Mana & Carry Base","type":"Base","color":"Blue","level":"4","cost":"1","ap":null,"hp":"5","rarity":"Common","qty":4,"tcg_id":"701018","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST10-016"}
 ],
 "prices":[
-[0.42],
+[0.43],
 [0.19],
 [0.17],
 [0.18],
 [0.28],
 [0.35],
-[0.19],
+[0.2],
 [0.18],
 [0.2],
 [0.18],
 [0.24],
 [0.3],
 [0.17],
-[1.14],
-[0.2],
+[1.13],
+[0.21],
 [0.15]
 ]}
