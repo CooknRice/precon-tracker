@@ -2,8 +2,8 @@
 "deck_id":"necron-dynasties-collectors-edition",
 "name":"Necron Dynasties Collector's Edition",
 "source":"NecronDynastiesCollectorSEdition_40K",
-"updated_at":"2026-12-23T07:24:01.266506+00:00",
-"totals":{"cards":100,"tcg":691.03,"cardkingdom":null,"missing":0},
+"updated_at":"2026-12-24T07:31:46.455556+00:00",
+"totals":{"cards":100,"tcg":690.81,"cardkingdom":null,"missing":0},
 "fetched":{},
 "cards":[
 {"uuid":"8d87852d-3722-551c-a85e-0a0eeef0de6b","name":"Szarekh, the Silent King","qty":1,"board":"commander","type":"Legendary Artifact Creature — Necron","mana":"{1}{B}{B}{B}","mv":4,"colors":["B"],"rarity":"mythic","set":"40K","num":"1","finish":"foil","img":"e11174b2-2423-4a6e-9dcf-ff550eee7e5a","text":"Flying\nMy Will Be Done — Whenever Szarekh attacks, mill three cards. You may put an artifact creature card or Vehicle card from among the cards milled this way into your hand.","keywords":["Flying","Mill","My Will Be Done"],"new":true,"tcg_id":"285788"},
@@ -81,8 +81,8 @@
 {"uuid":"5a7a977f-6161-5a75-b7c3-ed814fdd7aec","name":"Night Scythe","qty":1,"board":"main","type":"Artifact — Vehicle","mana":"{3}","mv":3,"colors":[],"rarity":"uncommon","set":"40K","num":"162★","finish":"foil","img":"e08d01ae-a955-411e-a6f1-91cb1b7c99e6","text":"Flying\nInvasion Beams — When this Vehicle enters, create a 2/2 black Necron Warrior artifact creature token.\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)","keywords":["Crew","Flying","Invasion Beams"],"new":true,"tcg_id":"286416"}
 ],
 "prices":[
-[11.64,6.99],
-[4.91,null],
+[11.67,6.99],
+[5.06,null],
 [12.82,null],
 [5.41,null],
 [7.66,null],
@@ -111,8 +111,8 @@
 [1.74,null],
 [11.33,null],
 [0.73,null],
-[0.52,null],
-[0.43,null],
+[0.51,null],
+[0.41,null],
 [30.56,32.99],
 [11.75,null],
 [26.72,null],
@@ -132,9 +132,9 @@
 [23.3,null],
 [5.73,null],
 [0.96,null],
-[18.75,null],
+[18.78,null],
 [0.88,null],
-[2.45,null],
+[2.41,null],
 [23.53,null],
 [29.7,null],
 [5.96,null],
@@ -147,11 +147,11 @@
 [49.08,null],
 [10.98,null],
 [2.83,null],
-[3.63,null],
+[3.6,null],
 [2.01,null],
 [4.49,null],
 [3.11,null],
 [1.54,null],
 [5.27,null],
-[2.97,null]
+[2.91,null]
 ]}
