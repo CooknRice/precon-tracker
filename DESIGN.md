@@ -540,7 +540,9 @@ logic is in the inline `<script>`.
   `edition=premium` beside the other filters, combines with them, the
   search and the sort, and Reset filters clears it.
 - Color filter: `.color-filter` / `.color-btn` / `.cb-w|u|b|r|g|c`.
-- Power filter: `.bracket-filter` / `.bracket-chip` / `.power-bracket`.
+- Power filter: `.bracket-filter` / `.bracket-chip` / `.power-bracket`; the
+  bracket's name (`BRACKET_NAMES`) follows its number on the card and is the
+  title of each filter chip.
 - Toggle buttons (color, bracket, scope, chart range) use `aria-pressed`.
 
 ### Overlays

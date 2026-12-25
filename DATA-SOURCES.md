@@ -424,8 +424,8 @@ value and the box EV use, so they add up to those numbers.
   27% of a deck's singles value; 10 decks have none (five 2022 Starter decks
   and five 2026 Foundations Commander decks); 10 Game Changer rows sit in 9
   decks, and 85 box cards are Game Changers.
-- **Game Changers do not explain a deck's bracket**: only 9 of 65 B3 decks
-  hold one. The page shows them as a fact and links ScryCheck's own
+- **Game Changers do not explain a deck's bracket**: only 9 of 76 B3 decks
+  hold one (2026-12-25). The page shows them as a fact and links ScryCheck's own
   reasoning, never as the cause of the bracket.
 - Box card details are reused from the previous file for up to 28 days, so
   details read before the flag existed were reread once (`CARD_GC_SINCE`,
@@ -647,8 +647,8 @@ Collector's Editions are catalog entries of their own (see
   as their set bundle, and the Star Trek play and collector boxes are priced.
 - **What is absent until upstream catches up**: MTGJSON has no decklists for
   them yet, so no crack value, chase cards or staple finder entries; MTGJSON
-  has no Star Trek booster model, so no box EV; ScryCheck has no pages, so no
-  power score. Each appears on the first run after its source publishes, with
+  has no Star Trek booster model, so no box EV; ScryCheck had no pages, so no
+  power score until 2026-12-25. Each appears on the first run after its source publishes, with
   no catalog edit except adding the ScryCheck fields.
 - **On the page**: the card is labelled clearly (for example "Preorder ·
   releases Nov 13"), and the deck is kept out of Deal of the Day, the best
@@ -660,16 +660,29 @@ Collector's Editions are catalog entries of their own (see
 ## ScryCheck
 
 `powerScore` (0 to 10) and `powerBracket` (B1 to B5) in `decks.json` were
-regenerated from one ScryCheck snapshot on 2026-10-07, and `scryCheckSlug`
-links each card to its ScryCheck page. They are **automated estimates**; the
+regenerated from one ScryCheck snapshot on 2026-12-25 (its precon list, 180
+decks; the one before was 2026-10-07), and `scryCheckSlug` links each card to
+its ScryCheck page. A premium edition shares its regular deck's page. They are **automated estimates**; the
 page says so and links ScryCheck's own [accuracy notes](https://scrycheck.com/about).
 The older `power` key (on 111 decks) is no longer read by anything.
 
-ScryCheck has no page yet for the four Star Trek decks (their
-`scryCheckSlug` URLs return 404 on 2026-10-30), so they carry no
-`powerScore` or `powerBracket`. The page treats a missing score as "not
-published" and still renders the card. Add both fields once ScryCheck
-publishes them.
+**Brackets since 2026-12-14**: Wizards reworked the Commander brackets
+([announcement](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026)):
+1 Exhibition, 2 Battlecruiser (was Core), 3 Clash (was Upgraded), 4 High-Power
+(a new space above 3) and 5 Unlimited (the old 4 and 5). Bracket 3 no longer
+allows any two card combo or fast mana Game Changer, and Bracket 2 is no longer
+tied to preconstructed decks. ScryCheck follows the new rules: a deck gets the
+higher of its power level's bracket (3.0 to under 5.0 is 2, 5.0 to under 6.8
+is 3, 6.8 to under 8.5 is 4) and the bracket its contents force. The page names
+the bracket next to its number (`BRACKET_NAMES`).
+
+On the 2026-12-25 snapshot all 142 decks have a score: 60 in Bracket 2, 76 in
+3 and 6 in 4. 66 scores moved (by 0.4 at most, except Multiverse Reforged,
+4.7 to 5.9), 9 decks changed bracket and the Star Trek decks got their first
+score. The 6 in Bracket 4 (World Shaper, Miracle Worker, Family Matters,
+Science! and both Creative Energy editions) score 5.2 to 5.9; a two card combo
+puts them there. The page treats a missing score as "not published" and still
+renders the card.
 
 ---
 

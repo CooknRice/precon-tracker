@@ -12,7 +12,7 @@
      exact text between its opening and closing tags), or the browser refuses
      to run the app. A remote prices URL (LIVE_PRICES_REMOTE_URL) would also
      need adding to connect-src. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T1Kl4HiQFdyNmNsl1oFFEhz+jXaJiTvGCS59YO8GbpE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-r+zp+/eR02pOREovhJ6pD2c5/W/ZJZx8wxg1qbW4dEI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cards.scryfall.io; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Precon Tracker · Commander Precon and Gundam Starter Deck Prices</title>
 <meta name="description" content="Daily prices for Magic: The Gathering Commander precons since 2021, preorders included, their set bundles, and sealed booster boxes from those sets and a few more, checked at TCGplayer and Card Kingdom, with price history and buy signals.">
@@ -2731,11 +2731,11 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
   <div class="filter-group">
     <span class="filter-label" id="bracketLabel">Power bracket</span>
     <div class="bracket-filter" id="bracketFilter" role="group" aria-labelledby="bracketLabel">
-      <button type="button" class="bracket-chip" data-bracket="B1" aria-pressed="false" aria-label="Bracket 1">B1</button>
-      <button type="button" class="bracket-chip" data-bracket="B2" aria-pressed="false" aria-label="Bracket 2">B2</button>
-      <button type="button" class="bracket-chip" data-bracket="B3" aria-pressed="false" aria-label="Bracket 3">B3</button>
-      <button type="button" class="bracket-chip" data-bracket="B4" aria-pressed="false" aria-label="Bracket 4">B4</button>
-      <button type="button" class="bracket-chip" data-bracket="B5" aria-pressed="false" aria-label="Bracket 5">B5</button>
+      <button type="button" class="bracket-chip" data-bracket="B1" aria-pressed="false" aria-label="Bracket 1, Exhibition" title="Exhibition">B1</button>
+      <button type="button" class="bracket-chip" data-bracket="B2" aria-pressed="false" aria-label="Bracket 2, Battlecruiser" title="Battlecruiser">B2</button>
+      <button type="button" class="bracket-chip" data-bracket="B3" aria-pressed="false" aria-label="Bracket 3, Clash" title="Clash">B3</button>
+      <button type="button" class="bracket-chip" data-bracket="B4" aria-pressed="false" aria-label="Bracket 4, High-Power" title="High-Power">B4</button>
+      <button type="button" class="bracket-chip" data-bracket="B5" aria-pressed="false" aria-label="Bracket 5, Unlimited" title="Unlimited">B5</button>
     </div>
   </div>
   <div class="filter-group">
@@ -4086,6 +4086,8 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
   // Changers by name. A Game Changer is a fact about a card, never shown as
   // the reason for a deck's bracket (ScryCheck's page, linked on the card,
   // explains its own rating).
+  // Wizards' bracket names since December 14, 2026.
+  const BRACKET_NAMES = { B1: "Exhibition", B2: "Battlecruiser", B3: "Clash", B4: "High-Power", B5: "Unlimited" };
   function deckProfileLine(d) {
     const p = deckEntry(LIVE_PRICES?.crack, d)?.profile;
     if (!p || typeof p !== "object" || !Number.isInteger(p.new) || p.new < 0) return "";
@@ -5002,12 +5004,13 @@ h1.title { font: 700 22px/1.2 var(--font-display); letter-spacing: -0.01em; text
     if (d.powerScore != null && d.powerBracket) {
       // Color bracket: B1 = casual/muted, B2 = mid/soft, B3 = enhanced/gold
       const bClass = { "B1": "b1", "B2": "b2", "B3": "b3", "B4": "b4", "B5": "b5" }[d.powerBracket] || "b2";
+      const bName = BRACKET_NAMES[d.powerBracket] || "";
       powerLine = `
         <div class="power-row">
           <span class="power-label">Power</span>
           <span class="power-score">${d.powerScore.toFixed(1)}</span>
           <span class="power-divider">/ 10</span>
-          <span class="power-bracket ${bClass}">${d.powerBracket}</span>
+          <span class="power-bracket ${bClass}" title="Commander bracket ${d.powerBracket.slice(1)}, ${bName}: ScryCheck's estimate under Wizards' December 2026 rules">${d.powerBracket}${bName ? ` ${bName}` : ""}</span>
           <a class="power-scan" href="${safeUrl(scryCheckUrl)}" target="_blank" rel="noopener noreferrer" title="Full ScryCheck analysis">details<span class="sr-only"> on ScryCheck${forDeck}</span> →</a>
         </div>`;
     } else {

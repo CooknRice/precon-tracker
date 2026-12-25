@@ -16,7 +16,9 @@
       "Captain Janeway, Endgame"
     ],
     "desc": "Jeskai historic and Spacecraft deck led by Picard: he draws a card whenever another historic permanent with mana value 3 or greater enters, and each turn you draw your second card he grows a creature and charges a Spacecraft. Captain Janeway leads an aggressive Officer token alternate.",
-    "msrp": 74.99
+    "msrp": 74.99,
+    "powerScore": 5.2,
+    "powerBracket": "B3"
   },
   {
     "id": "federation-fleet-collectors-edition",
@@ -37,7 +39,9 @@
       "Captain Janeway, Endgame"
     ],
     "desc": "Same decklist as the regular deck, but every card is surge foil, including the borderless face commander, and the 10 double sided tokens are surge foil on one side.",
-    "msrp": 159.99
+    "msrp": 159.99,
+    "powerScore": 5.2,
+    "powerBracket": "B3"
   },
   {
     "id": "landing-party",
@@ -56,7 +60,9 @@
       "Captain Kirk, Boldly Going"
     ],
     "desc": "Bant lands and landfall: whenever Commander Spock enters or attacks he reveals your top card and casts it for free if its mana value is no more than the number of differently named lands you control. Captain Kirk leads a Spacecraft alternate that keeps the Starship Enterprise on hand.",
-    "msrp": 74.99
+    "msrp": 74.99,
+    "powerScore": 5.5,
+    "powerBracket": "B3"
   },
   {
     "id": "landing-party-collectors-edition",
@@ -77,7 +83,9 @@
       "Captain Kirk, Boldly Going"
     ],
     "desc": "Same decklist as the regular deck, but every card is surge foil, including the borderless face commander, and the 10 double sided tokens are surge foil on one side.",
-    "msrp": 159.99
+    "msrp": 159.99,
+    "powerScore": 5.5,
+    "powerBracket": "B3"
   },
   {
     "id": "klingon-fury",
@@ -96,7 +104,9 @@
       "Kor, Cause of Vengeance"
     ],
     "desc": "Mardu Klingon Warriors that attack the whole table: Worf brings a hasty 2/1 Warrior, and his battlefront ability lets you play one card off the top of your library for each opponent you attacked. Kor leads a sacrifice alternate that pumps Klingons and Warriors.",
-    "msrp": 74.99
+    "msrp": 74.99,
+    "powerScore": 4.8,
+    "powerBracket": "B2"
   },
   {
     "id": "klingon-fury-collectors-edition",
@@ -117,7 +127,9 @@
       "Kor, Cause of Vengeance"
     ],
     "desc": "Same decklist as the regular deck, but every card is surge foil, including the borderless face commander, and the 10 double sided tokens are surge foil on one side.",
-    "msrp": 159.99
+    "msrp": 159.99,
+    "powerScore": 4.8,
+    "powerBracket": "B2"
   },
   {
     "id": "we-are-the-borg",
@@ -136,7 +148,9 @@
       "Locutus of Borg"
     ],
     "desc": "Esper artifact creatures and Borg tokens: The Borg Queen gives artifact creatures +2/+2, and whenever she enters or attacks she assimilates the first creature card off an opponent's library onto your side. Locutus of Borg leads a lifelink alternate whose artifact creatures make 1/1 Borg tokens on combat damage.",
-    "msrp": 74.99
+    "msrp": 74.99,
+    "powerScore": 5.0,
+    "powerBracket": "B3"
   },
   {
     "id": "we-are-the-borg-collectors-edition",
@@ -157,7 +171,9 @@
       "Locutus of Borg"
     ],
     "desc": "Same decklist as the regular deck, but every card is surge foil, including the borderless face commander, and the 10 double sided tokens are surge foil on one side.",
-    "msrp": 159.99
+    "msrp": 159.99,
+    "powerScore": 5.0,
+    "powerBracket": "B3"
   },
   {
     "id": "multiverse-reforged",
@@ -178,8 +194,8 @@
     ],
     "desc": "Four color planeswalker deck led by Jace: each turn he draws two cards and filters one away, he can trade one of your creatures or planeswalkers for a random new one from the top of your library, and opponents must pay a tax to attack him.",
     "msrp": 49.99,
-    "powerScore": 4.7,
-    "powerBracket": "B2"
+    "powerScore": 5.9,
+    "powerBracket": "B3"
   },
   {
     "id": "calling-all-angels",
@@ -194,7 +210,7 @@
     "commander": "Giada, Font of Hope",
     "desc": "Mono white Angels: Giada makes every Angel enter with extra +1/+1 counters for each Angel already in play, and taps for mana to cast them. A beginner friendly flying army that snowballs.",
     "msrp": 29.99,
-    "powerScore": 5.0,
+    "powerScore": 5.1,
     "powerBracket": "B3"
   },
   {
@@ -258,7 +274,7 @@
     "commander": "Ghalta, Primal Hunger",
     "desc": "Mono green stompy: Elf and Druid ramp into Dinosaurs and other big creatures, then Ghalta costs almost nothing to cast and tramples over blockers.",
     "msrp": 29.99,
-    "powerScore": 5.3,
+    "powerScore": 5.4,
     "powerBracket": "B3"
   },
   {
@@ -277,7 +293,7 @@
     "desc": "Jeskai Heroes team up: rally a squad, suit them up with Equipment, and pile on +1/+1 counters. Captain America throws his shield to repeatedly buff and protect the team.",
     "msrp": 74.99,
     "power": 3.0,
-    "powerScore": 4.6,
+    "powerScore": 4.7,
     "powerBracket": "B2"
   },
   {
@@ -298,7 +314,7 @@
     "desc": "Same cards as the regular deck, but every card is surge foil, including the borderless face commander and full art basic lands, and the 10 tokens are surge foil on one side.",
     "msrp": 159.99,
     "power": 3.0,
-    "powerScore": 4.6,
+    "powerScore": 4.7,
     "powerBracket": "B2"
   },
   {
@@ -361,7 +377,7 @@
     "desc": "Four color (no black) noncreature spell engine: Invisible Woman's Walls hold the line while you push scientific innovation, then the team launches a heavy counterattack. Pick any of the four members to lead.",
     "msrp": 74.99,
     "power": 3.0,
-    "powerScore": 4.8,
+    "powerScore": 4.7,
     "powerBracket": "B2"
   },
   {
@@ -388,7 +404,7 @@
     "desc": "Same cards as the regular deck, but every card is surge foil, including the four borderless face commanders and full art basic lands, and the 10 tokens are surge foil on one side.",
     "msrp": 159.99,
     "power": 3.0,
-    "powerScore": 4.8,
+    "powerScore": 4.7,
     "powerBracket": "B2"
   },
   {
@@ -407,7 +423,7 @@
     "desc": "Grixis villains scheme with connive to grow units and drain opponents. Loki offers an alternate build for deceptive tactics that copy the best villain.",
     "msrp": 74.99,
     "power": 3.0,
-    "powerScore": 4.7,
+    "powerScore": 4.8,
     "powerBracket": "B2"
   },
   {
@@ -428,7 +444,7 @@
     "desc": "Same cards as the regular deck, but every card is surge foil, including the borderless face commander and full art basic lands, and the 10 tokens are surge foil on one side.",
     "msrp": 159.99,
     "power": 3.0,
-    "powerScore": 4.7,
+    "powerScore": 4.8,
     "powerBracket": "B2"
   },
   {
@@ -491,7 +507,7 @@
     "desc": "Cast big instants and sorceries: at the beginning of combat on your turn, if you've cast one this turn, Rootha makes a flying, hasty X/X Elemental, where X is the greatest mana value among them. Rewards you for going big instead of going wide. Pairs with the new Prepared mechanic.",
     "msrp": 49.99,
     "power": 2.0,
-    "powerScore": 4.8,
+    "powerScore": 4.7,
     "powerBracket": "B2"
   },
   {
@@ -512,7 +528,7 @@
     "desc": "Create Spirits as cards leave your graveyard, then buff them to close out. A unique Boros graveyard strategy, not typical aggro. Heavy on first time reprints.",
     "msrp": 49.99,
     "power": 2.0,
-    "powerScore": 4.7,
+    "powerScore": 4.8,
     "powerBracket": "B2"
   },
   {
@@ -561,7 +577,7 @@
     "desc": "Five color go wide with +1/+1 counters on turtles, mutants, and ninjas. Character Select mechanic lets you partner Leonardo with any of the other three turtles or Splinter.",
     "msrp": 69.99,
     "power": 2.5,
-    "powerScore": 4.7,
+    "powerScore": 4.6,
     "powerBracket": "B2"
   },
   {
@@ -585,7 +601,7 @@
     "desc": "Cheat big Elementals in with evoke, then sacrifice and copy them for value. Includes Fury, Endurance, and the first ever reprint of Timeless Lotus.",
     "msrp": 49.99,
     "power": 2.5,
-    "powerScore": 5.7,
+    "powerScore": 5.8,
     "powerBracket": "B3"
   },
   {
@@ -607,7 +623,7 @@
     "desc": "Spread -1/-1 counters to grind opponents out, then steal their weakened creatures. Jund attrition. Necroskitter, Massacre Girl, Flourishing Defenses included.",
     "msrp": 49.99,
     "power": 2.0,
-    "powerScore": 5.8,
+    "powerScore": 5.7,
     "powerBracket": "B3"
   },
   {
@@ -651,8 +667,8 @@
     "desc": "Sacrifice lands to the seedship Hearthhull to draw cards; once fully stationed it flies and drains each opponent for 2 whenever you sacrifice a land. Szarel lets you replay those lands from your graveyard.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 6.2,
-    "powerBracket": "B3"
+    "powerScore": 5.9,
+    "powerBracket": "B4"
   },
   {
     "id": "revival-trance",
@@ -881,7 +897,7 @@
     "desc": "Spellslinger tempo in Jeskai colors, not dragon tribal despite the set. Shiko and Narset copies your second spell each turn if it targets, or draws you a card if it doesn't, fed by about 30 instants and sorceries. Elsha leads a prowess Monk token alternate.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 6.6,
+    "powerScore": 6.3,
     "powerBracket": "B3"
   },
   {
@@ -903,7 +919,7 @@
     "desc": "Abzan defenders and toughness midrange. Felothar sacrifices creatures for card draw equal to toughness. Inspired by Doran.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 6.0,
+    "powerScore": 5.9,
     "powerBracket": "B3"
   },
   {
@@ -969,7 +985,7 @@
     "desc": "Temur ramp into big dragons. Ureni is the Spirit Dragon of wisdom. The closest thing in the set to classic dragon tribal.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 6.0,
+    "powerScore": 5.9,
     "powerBracket": "B3"
   },
   {
@@ -991,7 +1007,7 @@
     "desc": "Temur energy + artifact creatures. Saheeli generates energy on artifact casts; Pia spends it on flying Aetherjet vehicle tokens. Kaladesh flavor on steroids.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 5.7,
+    "powerScore": 5.3,
     "powerBracket": "B3"
   },
   {
@@ -1035,8 +1051,8 @@
     "desc": "Esper enchantments with miracle cost reduction. Aminatou surveils each upkeep and discounts enchantments by 4 via miracle. One of the stronger precon commanders in years.",
     "msrp": 44.99,
     "power": 3.0,
-    "powerScore": 5.6,
-    "powerBracket": "B3"
+    "powerScore": 5.4,
+    "powerBracket": "B4"
   },
   {
     "id": "death-toll",
@@ -1077,7 +1093,7 @@
     "desc": "Simic manifest dread and landfall. Flip face down cards at instant speed, churn the library for value. The original Zimone, before the 2026 Quandrix version.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 6.2,
+    "powerScore": 5.8,
     "powerBracket": "B3"
   },
   {
@@ -1098,7 +1114,7 @@
     "desc": "Rakdos group slug. Constantly deal damage to everyone; Valgavoth grows and draws a card the first time each opponent loses life on their own turn. Pure attrition villainy.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 5.4,
+    "powerScore": 5.3,
     "powerBracket": "B3"
   },
   {
@@ -1120,8 +1136,8 @@
     "desc": "Jeskai Offspring go wide. Drop a little extra mana on cast for a 1/1 token copy. Zinnia makes Offspring for any creature in your deck for two mana.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 5.9,
-    "powerBracket": "B3"
+    "powerScore": 5.8,
+    "powerBracket": "B4"
   },
   {
     "id": "squirreled-away",
@@ -1141,7 +1157,7 @@
     "desc": "Golgari squirrel tribal with token mana. Tap tokens for any color to fuel bigger spells. Best reprint value of the Bloomburrow cycle: Chatterfang, Saw in Half, Beledros Witherbloom.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 5.4,
+    "powerScore": 5.3,
     "powerBracket": "B3"
   },
   {
@@ -1162,7 +1178,7 @@
     "desc": "Gruul artifact and enchantment animator. On your turn, your artifacts and enchantments with mana value 4 or more (other than Equipment and Auras) become 4/4 indestructible hasty Elementals. Novel build around.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 6.2,
+    "powerScore": 6.0,
     "powerBracket": "B3"
   },
   {
@@ -1184,7 +1200,7 @@
     "desc": "Bant group hug with +1/+1 counters. Ms. Bumbleflower gives opponents cards but counters and evasion go to you. A rare group hug deck with a real win condition.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 5.2,
+    "powerScore": 5.1,
     "powerBracket": "B3"
   },
   {
@@ -1206,8 +1222,8 @@
     "desc": "Jeskai energy + artifacts. Generate energy, spend for card draw, creatures, burn. A fresh mechanic finally in Commander.",
     "msrp": 59.99,
     "power": 2.5,
-    "powerScore": 5.6,
-    "powerBracket": "B3"
+    "powerScore": 5.2,
+    "powerBracket": "B4"
   },
   {
     "id": "creative-energy-collectors-edition",
@@ -1229,8 +1245,8 @@
     ],
     "desc": "Same 100 cards as the regular deck, all in ripple foil, a foil made only for these decks; the face and featured commanders get borderless profile art, the 13 new cards get extended art, and the display commander and the front of each token are ripple foil too.",
     "power": 2.5,
-    "powerScore": 5.6,
-    "powerBracket": "B3"
+    "powerScore": 5.2,
+    "powerBracket": "B4"
   },
   {
     "id": "eldrazi-incursion",
@@ -1253,7 +1269,7 @@
     "desc": "Five color colorless Eldrazi. Ulalek uses colorless hybrid mana and copies Eldrazi spells and triggered abilities. Ramp into apocalypse.",
     "msrp": 59.99,
     "power": 3.0,
-    "powerScore": 6.3,
+    "powerScore": 6.2,
     "powerBracket": "B3"
   },
   {
@@ -1278,7 +1294,7 @@
     ],
     "desc": "Same 100 cards as the regular deck, all in ripple foil, a foil made only for these decks; the face and featured commanders get borderless profile art, and the display commander and the front of each token are ripple foil too. Unlike the other three, its 13 new cards keep the default frame.",
     "power": 3.0,
-    "powerScore": 6.3,
+    "powerScore": 6.2,
     "powerBracket": "B3"
   },
   {
@@ -1300,7 +1316,7 @@
     "desc": "Jund Lhurgoyf tribal. Disa makes Tarmogoyf tokens from your graveyard. Many players prefer Coram as commander for flexibility.",
     "msrp": 59.99,
     "power": 2.5,
-    "powerScore": 5.2,
+    "powerScore": 5.1,
     "powerBracket": "B3"
   },
   {
@@ -1323,7 +1339,7 @@
     ],
     "desc": "Same 100 cards as the regular deck, all in ripple foil, a foil made only for these decks; the face and featured commanders get borderless profile art, the 13 new cards get extended art, and the display commander and the front of each token are ripple foil too.",
     "power": 2.5,
-    "powerScore": 5.2,
+    "powerScore": 5.1,
     "powerBracket": "B3"
   },
   {
@@ -1344,7 +1360,7 @@
     "desc": "Simic lands matter with 'everything counters.' Omo puts a counter that gives a land all land types. Urzatron and gates synergy.",
     "msrp": 59.99,
     "power": 2.0,
-    "powerScore": 5.7,
+    "powerScore": 5.8,
     "powerBracket": "B3"
   },
   {
@@ -1366,7 +1382,7 @@
     ],
     "desc": "Same 100 cards as the regular deck, all in ripple foil, a foil made only for these decks; the face and featured commanders get borderless profile art, the 13 new cards get extended art, and the display commander and the front of each token are ripple foil too.",
     "power": 2.0,
-    "powerScore": 5.7,
+    "powerScore": 5.8,
     "powerBracket": "B3"
   },
   {
@@ -1453,7 +1469,7 @@
     "desc": "Naya Desert lands matter. Discard lands early, bring them back, create Plant armies. Yuma gets cheaper for every land in your graveyard.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 5.3,
+    "powerScore": 5.2,
     "powerBracket": "B3"
   },
   {
@@ -1497,7 +1513,7 @@
     "desc": "Sultai rad counters and proliferate. Distribute rad to opponents to mill them and buff your mutants. New mechanic exclusive to this set.",
     "msrp": 59.99,
     "power": 3.0,
-    "powerScore": 5.2,
+    "powerScore": 5.0,
     "powerBracket": "B3"
   },
   {
@@ -1519,7 +1535,7 @@
     "desc": "Mardu go wide aggro with Caesar's Legion theme. Human soldier tribal, token armies, modal combat triggers.",
     "msrp": 59.99,
     "power": 2.5,
-    "powerScore": 5.3,
+    "powerScore": 5.2,
     "powerBracket": "B3"
   },
   {
@@ -1541,8 +1557,8 @@
     "desc": "Jeskai energy + artifacts. Generate energy on artifact casts, play prewar technology, assemble Liberty Prime and crush the enemy.",
     "msrp": 59.99,
     "power": 2.5,
-    "powerScore": 5.8,
-    "powerBracket": "B3"
+    "powerScore": 5.7,
+    "powerBracket": "B4"
   },
   {
     "id": "deep-clue-sea",
@@ -1563,7 +1579,7 @@
     "desc": "Bant Clues and card draw: Morska investigates every upkeep, has no maximum hand size and gets two +1/+1 counters whenever you draw your second card in a turn.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 5.3,
+    "powerScore": 5.4,
     "powerBracket": "B3"
   },
   {
@@ -1584,7 +1600,7 @@
     "desc": "Dimir surveil + finality counter reanimator. Cards with finality counters recurse in new ways. Grave interaction without infinite loops.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 5.6,
+    "powerScore": 5.7,
     "powerBracket": "B3"
   },
   {
@@ -1627,7 +1643,7 @@
     "desc": "Naya face down matters: disguise, morph, megamorph, manifest. Flip creatures up for combat blowouts.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 5.1,
+    "powerScore": 5.2,
     "powerBracket": "B3"
   },
   {
@@ -1671,7 +1687,7 @@
     "desc": "Naya Dinosaurs with discover: whenever Pantlaza or another Dinosaur enters, discover X equal to its toughness once each turn, casting free spells off the top of your library.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 5.8,
+    "powerScore": 5.7,
     "powerBracket": "B3"
   },
   {
@@ -1692,7 +1708,7 @@
     "desc": "Orzhov Vampires. Sacrifice fodder for Vampire tokens, Clavileño turns creatures into a growing army.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 5.3,
+    "powerScore": 5.4,
     "powerBracket": "B3"
   },
   {
@@ -1713,7 +1729,7 @@
     "desc": "Simic Merfolk and explore: Hakbal makes every Merfolk explore at the start of combat, and each attack puts an extra land onto the battlefield or draws a card.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 5.8,
+    "powerScore": 6.1,
     "powerBracket": "B3"
   },
   {
@@ -1837,7 +1853,7 @@
     "desc": "Dimir Faeries in the air: Tegwyll has flying and deathtouch, pumps your other Faeries, and draws you a card whenever one of them dies.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 6.1,
+    "powerScore": 6.0,
     "powerBracket": "B3"
   },
   {
@@ -1861,7 +1877,7 @@
     "desc": "Five color sliver tribal with graveyard recursion. Sliver Gravemother gives every Sliver creature card in your graveyard encore, and the legend rule doesn't apply to your Slivers. Contains staples; priced accordingly.",
     "msrp": 74.99,
     "power": 3.0,
-    "powerScore": 4.8,
+    "powerScore": 4.9,
     "powerBracket": "B2"
   },
   {
@@ -1881,7 +1897,7 @@
     "desc": "Colorless eldrazi ramp. Wastes tribal that swings into Annihilator. Includes Eldrazi Temple, Sensei's Divining Top.",
     "msrp": 74.99,
     "power": 2.5,
-    "powerScore": 4.7,
+    "powerScore": 4.8,
     "powerBracket": "B2"
   },
   {
@@ -1903,7 +1919,7 @@
     "desc": "Abzan enchantments: Anikthea gives your enchantment creatures menace and, whenever she enters or attacks, returns an enchantment from your graveyard as a 3/3 Zombie copy.",
     "msrp": 74.99,
     "power": 3.0,
-    "powerScore": 4.7,
+    "powerScore": 4.8,
     "powerBracket": "B2"
   },
   {
@@ -1925,7 +1941,7 @@
     "desc": "Jeskai superfriends. Planeswalker tribal with emblems and ultimate triggers as a core theme.",
     "msrp": 74.99,
     "power": 2.5,
-    "powerScore": 4.7,
+    "powerScore": 5.0,
     "powerBracket": "B3"
   },
   {
@@ -2032,7 +2048,7 @@
     "desc": "Naya +1/+1 counters with the Backup mechanic. Shalai and Hallar turn counter placement into direct damage.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 4.6,
+    "powerScore": 4.4,
     "powerBracket": "B2"
   },
   {
@@ -2054,7 +2070,7 @@
     "desc": "Jeskai convoke + creature tokens. Tap tiny creatures to cast big spells. Saint Traft is often the better commander option.",
     "msrp": 44.99,
     "power": 2.5,
-    "powerScore": 4.4,
+    "powerScore": 4.3,
     "powerBracket": "B2"
   },
   {
@@ -2156,7 +2172,7 @@
     "desc": "Abzan poison: toxic creatures and proliferate push toward 10 poison counters, and Ixhel lets you play cards from the libraries of opponents with three or more poison counters.",
     "msrp": 44.99,
     "power": 2.0,
-    "powerScore": 5.0,
+    "powerScore": 5.1,
     "powerBracket": "B3"
   },
   {
@@ -2177,8 +2193,8 @@
     "desc": "Azorius flying tribal. Beginner friendly with a clear game plan: fly over, swing through the air, and Isperia draws you a card whenever a creature attacks you.",
     "msrp": 24.99,
     "power": 1.5,
-    "powerScore": 5.0,
-    "powerBracket": "B3"
+    "powerScore": 4.9,
+    "powerBracket": "B2"
   },
   {
     "id": "grave-danger",
@@ -2404,7 +2420,7 @@
     "desc": "Temur counters and big creatures: the Swarmlord draws you a card whenever a creature with a counter on it dies, and comes back bigger each time you recast it.",
     "msrp": 49.99,
     "power": 2.5,
-    "powerScore": 4.9,
+    "powerScore": 4.8,
     "powerBracket": "B2"
   },
   {
@@ -2427,7 +2443,7 @@
     ],
     "desc": "Same 100 card list as the regular deck, but every card is surge foil, where the regular deck has only its 2 legendary cards in traditional foil; the display commander and the 10 double sided tokens are surge foil too, and this edition was printed in English only.",
     "power": 2.5,
-    "powerScore": 4.9,
+    "powerScore": 4.8,
     "powerBracket": "B2"
   },
   {
@@ -2512,7 +2528,7 @@
     "desc": "Five color all colors matters: Jared Carthalion makes 3/3 Kavu tokens that are every color, backed by converge, cascade and payoffs for multicolored spells.",
     "msrp": 39.99,
     "power": 2.0,
-    "powerScore": 5.5,
+    "powerScore": 5.4,
     "powerBracket": "B3"
   },
   {
@@ -2533,8 +2549,8 @@
     "desc": "Orzhov party: Nalia casts Clerics, Rogues, Warriors and Wizards off the top of your library, and a full party gives every creature a +1/+1 counter and deathtouch each combat.",
     "msrp": 39.99,
     "power": 2.5,
-    "powerScore": 4.8,
-    "powerBracket": "B4"
+    "powerScore": 5.0,
+    "powerBracket": "B3"
   },
   {
     "id": "mind-flayarrrs",
@@ -2575,7 +2591,7 @@
     "desc": "Gruul wolves that cast from exile: Faldorn makes a 2/2 Wolf whenever you cast a spell or play a land from exile, and can discard a card to exile your top card and play it that turn.",
     "msrp": 39.99,
     "power": 2.0,
-    "powerScore": 5.3,
+    "powerScore": 5.4,
     "powerBracket": "B3"
   },
   {
@@ -2596,7 +2612,7 @@
     "desc": "Izzet Dragons and goad: Firkraag goads a creature whenever your Dragons attack, then grows and draws you a card when forced attackers hit your opponents.",
     "msrp": 39.99,
     "power": 2.0,
-    "powerScore": 5.0,
+    "powerScore": 5.1,
     "powerBracket": "B3"
   },
   {
@@ -2640,7 +2656,7 @@
     "desc": "Grixis spellslinger with casualty. Sacrifice creatures on cast to copy instants and sorceries.",
     "msrp": 39.99,
     "power": 2.0,
-    "powerScore": 4.6,
+    "powerScore": 4.5,
     "powerBracket": "B2"
   },
   {
@@ -2748,7 +2764,7 @@
     "desc": "Azorius Vehicles and Equipment: Kotori sets every Vehicle's crew to 2 and gives an artifact creature lifelink and vigilance each combat. Crew things, swing things, go tall in a deck type that rarely gets love.",
     "msrp": 39.99,
     "power": 1.5,
-    "powerScore": 5.4,
+    "powerScore": 5.3,
     "powerBracket": "B3"
   },
   {
@@ -2857,7 +2873,7 @@
     "desc": "Bant voltron with Auras and Equipment. Galea lets you look at the top card of your library any time and cast Aura and Equipment spells from there, and Equipment cast that way attaches as it enters.",
     "msrp": 39.99,
     "power": 2.5,
-    "powerScore": 4.7,
+    "powerScore": 4.6,
     "powerBracket": "B2"
   },
   {
@@ -2879,7 +2895,7 @@
     "desc": "Esper dungeon crawl: Sefris ventures into the dungeon whenever creature cards hit your graveyard, and completing a dungeon reanimates a creature.",
     "msrp": 39.99,
     "power": 2.0,
-    "powerScore": 5.2,
+    "powerScore": 5.0,
     "powerBracket": "B3"
   },
   {
@@ -2900,7 +2916,7 @@
     "desc": "Gruul dragon tribal: whenever Vrondiss is dealt damage it makes a 5/4 Dragon Spirit, and every dice roll lets it damage itself for another. Brute force over finesse.",
     "msrp": 39.99,
     "power": 2.0,
-    "powerScore": 5.3,
+    "powerScore": 5.0,
     "powerBracket": "B3"
   },
   {
@@ -2921,7 +2937,7 @@
     "desc": "Rakdos impulse draw and treasure. Prosper exiles cards from top of library, casts them, pays with treasures.",
     "msrp": 39.99,
     "power": 2.5,
-    "powerScore": 4.7,
+    "powerScore": 4.8,
     "powerBracket": "B2"
   },
   {
@@ -2942,7 +2958,7 @@
     "desc": "Orzhov political. Breena draws cards and doubles counters when opponents attack each other. The OG Strixhaven precon.",
     "msrp": 39.99,
     "power": 2.5,
-    "powerScore": 4.5,
+    "powerScore": 4.6,
     "powerBracket": "B2"
   },
   {
