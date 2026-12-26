@@ -1,9 +1,9 @@
 {"product_id":"gundam-st02",
 "name":"Wings of Advance",
 "code":"ST02",
-"updated_at":"2026-12-25T07:46:22.332461+00:00",
+"updated_at":"2026-12-26T07:24:32.091836+00:00",
 "sources":["https://www.gundam-gcg.com/en/products/st02.html","https://premium.gamepedia.jp/toreca/archives/6632","https://cardsrealm.com/en-us/articles/gundam-tcg-starter-decks-review"],
-"totals":{"tcg":25.63},
+"totals":{"tcg":25.15},
 "cards":[
 {"number":"ST02-001","name":"Wing Gundam","type":"Unit","color":"Green","level":"6","cost":"4","ap":"4","hp":"5","rarity":"Legend Rare","qty":2,"tcg_id":"641468","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST02-001"},
 {"number":"ST02-002","name":"Wing Gundam (Bird Mode)","type":"Unit","color":"Green","level":"3","cost":"3","ap":"2","hp":"2","rarity":"Common","qty":4,"tcg_id":"641469","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST02-002"},
@@ -38,5 +38,5 @@
 [0.21],
 [0.52],
 [0.17],
-[3.76]
+[3.6]
 ]}
