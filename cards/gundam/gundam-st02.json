@@ -1,9 +1,9 @@
 {"product_id":"gundam-st02",
 "name":"Wings of Advance",
 "code":"ST02",
-"updated_at":"2026-12-28T08:22:02.706500+00:00",
+"updated_at":"2026-12-30T08:02:56.660727+00:00",
 "sources":["https://www.gundam-gcg.com/en/products/st02.html","https://premium.gamepedia.jp/toreca/archives/6632","https://cardsrealm.com/en-us/articles/gundam-tcg-starter-decks-review"],
-"totals":{"tcg":25.17},
+"totals":{"tcg":24.76},
 "cards":[
 {"number":"ST02-001","name":"Wing Gundam","type":"Unit","color":"Green","level":"6","cost":"4","ap":"4","hp":"5","rarity":"Legend Rare","qty":2,"tcg_id":"641468","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST02-001"},
 {"number":"ST02-002","name":"Wing Gundam (Bird Mode)","type":"Unit","color":"Green","level":"3","cost":"3","ap":"2","hp":"2","rarity":"Common","qty":4,"tcg_id":"641469","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST02-002"},
@@ -23,20 +23,20 @@
 {"number":"ST02-016","name":"Corsica Base","type":"Base","color":"Blue","level":"3","cost":"3","ap":"0","hp":"5","rarity":"Common","qty":3,"tcg_id":"641483","bandai":"https://www.gundam-gcg.com/en/cards/detail.php?detailSearch=ST02-016"}
 ],
 "prices":[
-[0.93],
+[0.84],
 [0.47],
 [0.13],
 [0.15],
 [0.16],
-[0.6],
-[0.15],
+[0.58],
+[0.14],
 [0.18],
 [0.17],
-[0.34],
-[0.48],
+[0.33],
+[0.45],
 [0.22],
 [0.21],
-[0.52],
+[0.51],
 [0.17],
-[3.67]
+[3.68]
 ]}
